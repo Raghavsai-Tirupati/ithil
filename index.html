@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ithil Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      background: #1b2326;
+      overflow-x: hidden;
+      font-family: "Times New Roman", Times, serif;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: url("hero-mountains.png") center / cover no-repeat;
+    }
+    /* Dark wash so the white logo reads, like the reference */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(18,24,28,.35) 0%, rgba(18,24,28,0) 25%);
+      pointer-events: none;
+    }
+    .hero > * { position: relative; }
+    /* Fade the photo's bottom edge into its own deep teal-black (#050d11)
+       so it meets the section below without a seam, whatever the crop */
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 18vh;
+      background: linear-gradient(180deg, rgba(5,13,17,0) 0%, #050d11 100%);
+      pointer-events: none;
+    }
+
+    /* Logo is black-on-white: invert to white-on-black, then screen drops the black */
+    .logo {
+      display: block;
+      height: 37px;
+      width: auto;
+      filter: invert(1);
+      mix-blend-mode: screen;
+      user-select: none;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px clamp(16px, 2.5vw, 40px);
+    }
+
+    /* Three-bar menu */
+    .menu { position: relative; }
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .menu-btn span {
+      display: block;
+      width: 26px;
+      height: 1.5px;
+      background: #fff;
+      transition: transform .25s cubic-bezier(.2,.7,.2,1), opacity .2s ease;
+    }
+    .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+    .menu-btn:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 2px; }
+
+    /* Button sits above the sidebar so it doubles as the close (×) control */
+    .menu-btn { position: relative; z-index: 20; }
+
+    /* Black sidebar that slides in from the right */
+    .menu-list {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: min(320px, 82vw);
+      z-index: 15;
+      list-style: none;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: #000;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s;
+    }
+    .menu.open .menu-list {
+      transform: none;
+      visibility: visible;
+      transition: transform .35s cubic-bezier(.2,.7,.2,1);
+    }
+    .menu-list a {
+      display: block;
+      padding: 14px 0;
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      font-size: 22px;
+      transition: color .15s ease;
+    }
+    .menu-list a:hover,
+    .menu-list a:focus-visible { color: #fff; outline: none; }
+
+    .hero > main { flex: 1; position: static; } /* copy positions against the full hero */
+
+    /* Copy placement follows the golden-ratio guide (?grid):
+       headline + supporting line in the open sky, ending at the 38.2% column
+       and above the left ridge; CTA in the dark foreground band. */
+    .pad { left: clamp(16px, 2.5vw, 40px); }
+    .intro {
+      position: absolute;
+      bottom: 58%;               /* block ends ~42% down, above the left ridge */
+      width: 35.7%;              /* margin → 38.2% vertical */
+      color: #fff;
+    }
+    .intro h1 {
+      font-family: "Instrument Serif", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(32px, 2.9vw, 50px);
+      line-height: 1.02;
+      letter-spacing: -0.005em;
+      text-wrap: balance;
+    }
+    .intro p {
+      margin-top: clamp(12px, 1.2vw, 18px);
+      max-width: 30ch;
+      font-size: clamp(15px, 1.05vw, 18px);
+      line-height: 1.4;
+      color: rgba(255,255,255,.82);
+      text-wrap: pretty;
+    }
+    .cta {
+      position: absolute;
+      z-index: 1;               /* sit above the bottom fade */
+      bottom: 7%;
+      color: #fff;
+    }
+    .cta a {
+      font-size: clamp(18px, 1.35vw, 22px);
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,.35);
+      text-underline-offset: 6px;
+      transition: text-decoration-color .2s ease;
+    }
+    .cta a:hover,
+    .cta a:focus-visible { text-decoration-color: #fff; outline: none; }
+    .cta a span { display: inline-block; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
+    .cta a:hover span { transform: translateX(4px); }
+    .cta small {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,.55);
+    }
+
+    @media (max-width: 760px) {
+      .intro { bottom: auto; top: 16%; width: calc(100% - 32px); }
+    }
+    @media (max-width: 560px) {
+      .logo { height: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu-btn span, .menu-list { transition: none; }
+    }
+
+    /* ---------- About: "What we do" ---------- */
+    .ith-about {
+      /* starts at the hero's bottom colour and settles into the section black */
+      background: linear-gradient(180deg, #050d11 0%, #0b0f12 70%);
+      color: #e9ecee;
+      height: 50vh;               /* exactly half the screen */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6vw;
+      text-align: center;
+    }
+    .ith-about__inner { max-width: 960px; }
+    .ith-about__logo {
+      display: block;
+      height: 34px;
+      width: auto;
+      margin: 0 auto 4vh;
+    }
+    .ith-about__eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a9399;
+      margin: 0 0 2.4vh;
+    }
+    .ith-about__statement {
+      font-weight: 400;
+      font-size: clamp(20px, min(2.6vw, 4.2vh), 40px);
+      line-height: 1.3;
+      margin: 0;
+    }
+    /* Words start dim and brighten as the reader scrolls */
+    .ith-about__statement .w { color: #4a5257; transition: color 0.35s ease; }
+    .ith-about__statement .w.on { color: #e9ecee; }
+
+    /* ---------- Diagram (placeholder for now) ---------- */
+    .ith-diagram {
+      background: #0b0f12;        /* black for now, continues the section above */
+      height: 50vh;               /* exactly half the screen */
+      display: flex;
+      flex-direction: column;     /* label on top, diagram panel fills the rest */
+      align-items: center;
+      justify-content: center;
+      padding: 4vh 6vw 5vh;
+    }
+    /* "How it works" label, styled like "What we do" */
+    .ith-diagram__eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a9399;
+      margin: 0 0 2.4vh;
+    }
+    /* Panel that holds the diagram */
+    .ith-diagram__panel {
+      width: 100%;
+      max-width: 960px;
+      flex: 1;                    /* fill what's left under the label */
+      min-height: 0;
+      background: #161b1f;        /* dark grey panel */
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5vh 3vw;
+    }
+    .ith-diagram__panel .ith-dg {
+      width: auto;              /* fit the panel's height, keep the 1200×640 shape */
+      height: 100%;
+      max-width: 100%;
+      overflow: hidden;         /* keep the streaks inside the panel */
+    }
+
+    /* ---------- Dark recolour of the diagram (overrides the light originals below) ---------- */
+    .ith-diagram__panel .ith-dg .substrate { fill: #20272c; stroke: #8a9399; }
+    .ith-diagram__panel .ith-dg .pin { fill: #3a444b; }
+    .ith-diagram__panel .ith-dg .die { fill: #0b0f12; }
+    .ith-diagram__panel .ith-dg .die-inner { stroke: #3a444b; }
+    .ith-diagram__panel .ith-dg .stack { fill: #2a3237; stroke: #8a9399; }
+    .ith-diagram__panel .ith-dg .hatch { stroke: #46525b; }
+    .ith-diagram__panel .ith-dg .guide { stroke: #3a444b; }
+    .ith-diagram__panel .ith-dg .lens-bg { fill: #1b2125; }
+    .ith-diagram__panel .ith-dg .lens-ring { stroke: #c9ced2; }
+    .ith-diagram__panel .ith-dg .cell { fill: #252c31; stroke: #46525b; }
+    .ith-diagram__panel .ith-dg .bit { fill: #e9ecee; }
+    .ith-diagram__panel .ith-dg .connector { stroke: #6b7378; }
+    .ith-diagram__panel .ith-dg .out-label { fill: #8a9399; }
+    .ith-diagram__panel .ith-dg .tag { fill: #0f1418; stroke: #c9ced2; }
+    .ith-diagram__panel .ith-dg .tag-text { fill: #e9ecee; }
+    .ith-diagram__panel .ith-dg .cap { fill: #a3abb0; }
+    /* brighter teal so the highlights read on dark */
+    .ith-diagram__panel .ith-dg .pB,
+    .ith-diagram__panel .ith-dg .tag-bad,
+    .ith-diagram__panel .ith-dg .guard,
+    .ith-diagram__panel .ith-dg .check { stroke: #6fa8b4; }
+    .ith-diagram__panel .ith-dg .flash-bad,
+    .ith-diagram__panel .ith-dg .flip-fill,
+    .ith-diagram__panel .ith-dg .t-cloud { fill: #6fa8b4; }
+    .ith-diagram__panel .ith-dg .bit-one { fill: #0b0f12; }
+    .ith-diagram__panel .ith-dg .bit-zero { animation-name: ith-zero-dark; }
+    @keyframes ith-zero-dark { 0%, 35% { opacity: 1; fill: #e9ecee; } 36%, 63% { opacity: 0; fill: #6fa8b4; } 65%, 94% { opacity: 1; fill: #6fa8b4; } 98%, 100% { opacity: 1; fill: #e9ecee; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ith-diagram__panel .ith-dg .bit-zero { fill: #6fa8b4; }
+    }
+
+    /* ---------- Animated diagram (from the supplied preview) ---------- */
+.ith-dg { width: 100%; max-width: 1100px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+.ith-dg * { animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-fill-mode: both; }
+
+.ith-dg .substrate { fill: #f5f6f7; stroke: #0b0f12; stroke-width: 2; }
+.ith-dg .pin { fill: #C9CED2; }
+.ith-dg .die { fill: #1b2227; }
+.ith-dg .die-inner { fill: none; stroke: #3a444b; stroke-width: 1; }
+.ith-dg .stack { fill: #e4e7e9; stroke: #0b0f12; stroke-width: 1.5; }
+.ith-dg .hatch { stroke: #b8bec3; stroke-width: 1; }
+.ith-dg .guide { stroke: #C9CED2; stroke-width: 1.5; }
+.ith-dg .lens-bg { fill: #fbfbfc; }
+.ith-dg .lens-ring { fill: none; stroke: #0b0f12; stroke-width: 2; }
+.ith-dg .cell { fill: #eef0f2; stroke: #aab1b6; stroke-width: 1; }
+.ith-dg .bit { font: 500 22px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #0b0f12; text-anchor: middle; }
+.ith-dg .connector { stroke: #9aa1a6; stroke-width: 1.5; }
+.ith-dg .out-label { font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .18em; fill: #9aa1a6; text-anchor: middle; }
+.ith-dg .tag { fill: #fff; stroke: #0b0f12; stroke-width: 1.5; }
+.ith-dg .tag-text { font: 500 22px ui-monospace, Menlo, monospace; fill: #0b0f12; text-anchor: middle; }
+.ith-dg .cap { font-family: inherit; font-size: 22px; fill: #4a5257; text-anchor: middle; }
+
+/* ---------- timeline (8s loop; 1% = 0.08s) ---------- */
+.ith-dg .p { fill: none; stroke: #7d868c; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .22 3; }
+.ith-dg .pA { animation-name: ith-pA; }
+.ith-dg .pC { animation-name: ith-pC; }
+.ith-dg .pB { animation-name: ith-pB; stroke: #4E7F8A; }
+@keyframes ith-pA { 0%, 5% { stroke-dashoffset: .22; opacity: 0; } 5.5% { opacity: 1; } 12% { stroke-dashoffset: -.78; opacity: 1; } 13.5%, 100% { stroke-dashoffset: -.78; opacity: 0; } }
+@keyframes ith-pC { 0%, 13% { stroke-dashoffset: .22; opacity: 0; } 13.5% { opacity: 1; } 20% { stroke-dashoffset: -.78; opacity: 1; } 21.5%, 100% { stroke-dashoffset: -.78; opacity: 0; } }
+@keyframes ith-pB { 0%, 27% { stroke-dashoffset: .22; opacity: 0; } 27.5% { opacity: 1; } 34% { stroke-dashoffset: -.78; opacity: 1; } 35.5%, 100% { stroke-dashoffset: -.78; opacity: 0; } }
+
+.ith-dg .flash { fill: #7d868c; transform-box: fill-box; transform-origin: center; opacity: 0; }
+.ith-dg .flash-bad { fill: #4E7F8A; }
+.ith-dg .fA { animation-name: ith-fA; }
+.ith-dg .fC { animation-name: ith-fC; }
+.ith-dg .fB { animation-name: ith-fB; }
+@keyframes ith-fA { 0%, 12% { transform: scale(.1); opacity: 0; } 12.5% { opacity: .7; } 19%, 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes ith-fC { 0%, 20% { transform: scale(.1); opacity: 0; } 20.5% { opacity: .7; } 27%, 100% { transform: scale(1.4); opacity: 0; } }
+@keyframes ith-fB { 0%, 34% { transform: scale(.1); opacity: 0; } 34.5% { opacity: .8; } 43%, 100% { transform: scale(1.8); opacity: 0; } }
+
+/* the flipped bit: 0 -> teal 1 -> back to 0 */
+.ith-dg .flip-fill { fill: #4E7F8A; opacity: 0; animation-name: ith-flipfill; }
+.ith-dg .bit-one { fill: #fff; opacity: 0; animation-name: ith-one; }
+.ith-dg .bit-zero { animation-name: ith-zero; }
+@keyframes ith-flipfill { 0%, 35% { opacity: 0; } 37%, 62% { opacity: 1; } 65%, 100% { opacity: 0; } }
+@keyframes ith-one { 0%, 35% { opacity: 0; } 37%, 62% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes ith-zero { 0%, 35% { opacity: 1; fill: #0b0f12; } 36%, 63% { opacity: 0; fill: #4E7F8A; } 65%, 94% { opacity: 1; fill: #4E7F8A; } 98%, 100% { opacity: 1; fill: #0b0f12; } }
+
+/* answer tag: Ship -> Cloud -> Ship ✓ */
+.ith-dg .tag-bad { stroke: #4E7F8A; stroke-width: 2.5; opacity: 0; animation-name: ith-tagbad; }
+.ith-dg .t-ship { animation-name: ith-tship; }
+.ith-dg .t-cloud { fill: #4E7F8A; opacity: 0; animation-name: ith-tcloud; }
+.ith-dg .t-ok { opacity: 0; animation-name: ith-tok; }
+@keyframes ith-tagbad { 0%, 38% { opacity: 0; } 40%, 62% { opacity: 1; } 64%, 100% { opacity: 0; } }
+@keyframes ith-tship { 0%, 38% { opacity: 1; } 39.5%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
+@keyframes ith-tcloud { 0%, 38% { opacity: 0; } 40%, 62% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
+@keyframes ith-tok { 0%, 63.5% { opacity: 0; } 65.5%, 95% { opacity: 1; } 97%, 100% { opacity: 0; } }
+
+/* the guard snaps in, then the check draws */
+.ith-dg .guard { fill: none; stroke: #4E7F8A; stroke-width: 2.5; stroke-dasharray: 7 6; transform-box: fill-box; transform-origin: center; opacity: 0; animation-name: ith-guard; }
+@keyframes ith-guard { 0%, 54% { opacity: 0; transform: scale(1.25); } 58%, 95% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; transform: scale(1); } }
+.ith-dg .check { fill: none; stroke: #4E7F8A; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: ith-check; }
+@keyframes ith-check { 0%, 64% { stroke-dashoffset: 1; opacity: 1; } 68%, 95% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+
+/* captions */
+.ith-dg .cap1 { animation-name: ith-cap1; }
+.ith-dg .cap2 { opacity: 0; animation-name: ith-cap2; }
+.ith-dg .cap3 { opacity: 0; animation-name: ith-cap3; }
+@keyframes ith-cap1 { 0%, 28% { opacity: 1; } 31%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ith-cap2 { 0%, 31% { opacity: 0; } 34%, 55% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes ith-cap3 { 0%, 59% { opacity: 0; } 62%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
+
+/* Visitors who prefer reduced motion see the final, protected state */
+@media (prefers-reduced-motion: reduce) {
+  .ith-dg * { animation: none !important; }
+  .ith-dg .p, .ith-dg .flash, .ith-dg .flip-fill, .ith-dg .bit-one, .ith-dg .tag-bad,
+  .ith-dg .t-ship, .ith-dg .t-cloud, .ith-dg .cap1, .ith-dg .cap2 { opacity: 0; }
+  .ith-dg .guard, .ith-dg .t-ok, .ith-dg .cap3 { opacity: 1; }
+  .ith-dg .bit-zero { fill: #4E7F8A; }
+  .ith-dg .check { stroke-dashoffset: 0; }
+}
+
+    @media (max-width: 560px) {
+      .ith-about__logo { height: 28px; }
+      .ith-about { height: auto; min-height: 50vh; padding: 6vh 6vw; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <nav>
+      <img class="logo" src="logo.png" alt="Ithil Labs">
+      <div class="menu">
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-list">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="menu-list" id="menu-list">
+          <li><a href="#what-we-do">About</a></li>
+          <li><a href="#">Work</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <main>
+      <div class="intro pad">
+        <h1>Reliable AI<br>for space.</h1>
+        <p>Radiation silently corrupts AI running in space. We find what it can break and protect it, on any chip.</p>
+      </div>
+      <div class="cta pad">
+        <a href="request.html">Request a stress test <span aria-hidden="true">→</span></a>
+        <small>Now accepting design partners.</small>
+      </div>
+    </main>
+  </section>
+
+  <section class="ith-about" id="what-we-do">
+    <div class="ith-about__inner">
+      <img class="ith-about__logo" src="logo-white.png" alt="Ithil Labs">
+      <p class="ith-about__eyebrow">What we do</p>
+      <p class="ith-about__statement" data-reveal>
+        Every chip in orbit is hit by radiation. Most hits do nothing. A few quietly flip the bits that change what an AI decides. We find those bits before launch and guard them in flight.
+      </p>
+    </div>
+  </section>
+
+  <section class="ith-diagram" id="how-it-works">
+    <p class="ith-diagram__eyebrow">How it works</p>
+    <div class="ith-diagram__panel">
+<svg class="ith-dg" viewBox="0 0 1200 640" role="img" aria-labelledby="ith-dg-title ith-dg-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="ith-dg-title">How Ithil protects AI in orbit</title>
+  <desc id="ith-dg-desc">Radiation streaks hit an AI chip. Most hits do nothing. One flips a bit in memory and the AI's answer changes from Ship to Cloud without warning. Ithil's guard catches the flipped bit, restores it, and the answer returns to Ship.</desc>
+  <defs>
+    <clipPath id="ith-lens"><circle cx="880" cy="290" r="168"/></clipPath>
+    <marker id="ith-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9aa1a6"/>
+    </marker>
+  </defs>
+
+  <!-- chip -->
+  <rect x="180" y="110" width="380" height="380" rx="18" class="substrate"/>
+  <rect x="196.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="196.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="218.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="218.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="240.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="240.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="262.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="262.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="284.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="284.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="306.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="306.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="328.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="328.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="350.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="350.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="372.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="372.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="394.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="394.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="416.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="416.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="438.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="438.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="460.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="460.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="482.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="482.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="504.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="504.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="526.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="526.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="126.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="126.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="148.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="148.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="170.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="170.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="192.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="192.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="214.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="214.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="236.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="236.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="258.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="258.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="280.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="280.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="302.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="302.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="324.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="324.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="346.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="346.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="368.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="368.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="390.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="390.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="412.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="412.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="434.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="434.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="188" y="456.0" width="8" height="8" rx="1.5" class="pin"/>
+<rect x="544" y="456.0" width="8" height="8" rx="1.5" class="pin"/>
+  <rect x="290" y="220" width="160" height="160" rx="6" class="die"/>
+  <rect x="304" y="234" width="132" height="132" rx="3" class="die-inner"/>
+  <rect x="290" y="150" width="160" height="50" rx="4" class="stack"/><line x1="296" y1="158.3" x2="444" y2="158.3" class="hatch"/><line x1="296" y1="166.7" x2="444" y2="166.7" class="hatch"/><line x1="296" y1="175.0" x2="444" y2="175.0" class="hatch"/><line x1="296" y1="183.3" x2="444" y2="183.3" class="hatch"/><line x1="296" y1="191.7" x2="444" y2="191.7" class="hatch"/><rect x="290" y="400" width="160" height="50" rx="4" class="stack"/><line x1="296" y1="408.3" x2="444" y2="408.3" class="hatch"/><line x1="296" y1="416.7" x2="444" y2="416.7" class="hatch"/><line x1="296" y1="425.0" x2="444" y2="425.0" class="hatch"/><line x1="296" y1="433.3" x2="444" y2="433.3" class="hatch"/><line x1="296" y1="441.7" x2="444" y2="441.7" class="hatch"/><rect x="220" y="220" width="50" height="160" rx="4" class="stack"/><line x1="228.3" y1="226" x2="228.3" y2="374" class="hatch"/><line x1="236.7" y1="226" x2="236.7" y2="374" class="hatch"/><line x1="245.0" y1="226" x2="245.0" y2="374" class="hatch"/><line x1="253.3" y1="226" x2="253.3" y2="374" class="hatch"/><line x1="261.7" y1="226" x2="261.7" y2="374" class="hatch"/><rect x="470" y="220" width="50" height="160" rx="4" class="stack"/><line x1="478.3" y1="226" x2="478.3" y2="374" class="hatch"/><line x1="486.7" y1="226" x2="486.7" y2="374" class="hatch"/><line x1="495.0" y1="226" x2="495.0" y2="374" class="hatch"/><line x1="503.3" y1="226" x2="503.3" y2="374" class="hatch"/><line x1="511.7" y1="226" x2="511.7" y2="374" class="hatch"/>
+
+  <!-- callout from the struck memory stack to the magnified view -->
+  <line x1="495" y1="330" x2="818" y2="132" class="guide"/>
+  <line x1="495" y1="330" x2="818" y2="448" class="guide"/>
+  <circle cx="880" cy="290" r="170" class="lens-bg"/>
+  <g clip-path="url(#ith-lens)">
+    <rect x="751.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
+<text x="774.0" y="218.0" class="bit">1</text>
+<rect x="804.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
+<text x="827.0" y="218.0" class="bit">0</text>
+<rect x="857.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
+<text x="880.0" y="218.0" class="bit">1</text>
+<rect x="910.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
+<text x="933.0" y="218.0" class="bit">1</text>
+<rect x="963.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
+<text x="986.0" y="218.0" class="bit">0</text>
+<rect x="751.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
+<text x="774.0" y="271.0" class="bit">0</text>
+<rect x="804.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
+<text x="827.0" y="271.0" class="bit">1</text>
+<rect x="857.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
+<text x="880.0" y="271.0" class="bit">0</text>
+<rect x="910.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
+<text x="933.0" y="271.0" class="bit">0</text>
+<rect x="963.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
+<text x="986.0" y="271.0" class="bit">1</text>
+<rect x="751.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
+<text x="774.0" y="324.0" class="bit">1</text>
+<rect x="804.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
+<text x="827.0" y="324.0" class="bit">0</text>
+<rect x="857.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
+<rect x="910.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
+<text x="933.0" y="324.0" class="bit">1</text>
+<rect x="963.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
+<text x="986.0" y="324.0" class="bit">0</text>
+<rect x="751.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
+<text x="774.0" y="377.0" class="bit">0</text>
+<rect x="804.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
+<text x="827.0" y="377.0" class="bit">1</text>
+<rect x="857.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
+<text x="880.0" y="377.0" class="bit">1</text>
+<rect x="910.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
+<text x="933.0" y="377.0" class="bit">0</text>
+<rect x="963.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
+<text x="986.0" y="377.0" class="bit">1</text>
+    <!-- the bit that flips -->
+    <rect x="857.0" y="293.5" width="46" height="46" rx="5" class="flip-fill"/>
+    <text x="880.0" y="324.0" class="bit bit-zero">0</text>
+    <text x="880.0" y="324.0" class="bit bit-one">1</text>
+    <!-- Ithil's guard around the fragile cells -->
+    <rect x="849.0" y="285.5" width="115.0" height="62.0" rx="9" class="guard"/>
+  </g>
+  <circle cx="880" cy="290" r="170" class="lens-ring"/>
+
+  <!-- AI output -->
+  <line x1="880" y1="464" x2="880" y2="494" class="connector" marker-end="url(#ith-arrow)"/>
+  <text x="880" y="518" class="out-label">AI OUTPUT</text>
+  <rect x="800" y="530" width="160" height="48" rx="10" class="tag"/>
+  <rect x="800" y="530" width="160" height="48" rx="10" class="tag tag-bad"/>
+  <text x="880" y="561" class="tag-text t-ship">Ship</text>
+  <text x="880" y="561" class="tag-text t-cloud">Cloud</text>
+  <text x="866" y="561" class="tag-text t-ok">Ship</text>
+  <path d="M906,554 l6,6 l12,-13" pathLength="1" class="check"/>
+
+  <!-- radiation streaks (pathLength=1 lets the dash travel along each line) -->
+  <path d="M 40 20 L 395 280" pathLength="1" class="p pA"/>
+  <path d="M 150 -10 L 350 175" pathLength="1" class="p pC"/>
+  <path d="M 330 -10 L 495 330" pathLength="1" class="p pB"/>
+  <circle cx="395" cy="280" r="16" class="flash fA"/>
+  <circle cx="350" cy="175" r="16" class="flash fC"/>
+  <circle cx="495" cy="330" r="18" class="flash flash-bad fB"/>
+
+  <!-- step captions -->
+  <text x="600" y="622" class="cap cap1">Radiation hits every chip in orbit. Most hits do nothing.</text>
+  <text x="600" y="622" class="cap cap2">One flipped bit silently changes the AI's answer.</text>
+  <text x="600" y="622" class="cap cap3">Ithil catches it and puts it back.</text>
+</svg>
+    </div>
+  </section>
+  <script>
+    const menu = document.querySelector('.menu');
+    const btn = menu.querySelector('.menu-btn');
+    const setOpen = (open) => {
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    };
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!menu.classList.contains('open'));
+    });
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { setOpen(false); btn.focus(); }
+    });
+    // Close the sidebar after choosing a link (e.g. About scrolls down the page)
+    menu.querySelectorAll('.menu-list a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+    /* "What we do" statement: words brighten as the reader scrolls */
+    (() => {
+      const el = document.querySelector('.ith-about__statement[data-reveal]');
+      if (!el) return;
+      const words = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      words.forEach((word, i) => {
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.textContent = word;
+        el.appendChild(span);
+        if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+      const spans = el.querySelectorAll('.w');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const update = () => {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const start = vh * 0.85;  // first word lights when the text's top reaches 85% down the screen
+        const end = vh * 0.45;    // last word lights when the text's bottom reaches 45% down the screen
+        const progress = reduceMotion
+          ? 1
+          : Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
+        const lit = Math.round(progress * spans.length);
+        spans.forEach((s, i) => s.classList.toggle('on', i < lit));
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    /* Golden-ratio layout guide: open the page with ?grid to see it */
+    if (new URLSearchParams(location.search).has('grid')) {
+      const W = 1618, H = 1000;
+      let x = 0, y = 0, w = W, h = H, d = `M ${W} ${H}`, squares = '';
+      for (let i = 0; i < 9; i++) {
+        let s, ex, ey;
+        switch (i % 4) {
+          case 0: s = h; ex = x + w - s; ey = y;         squares += `<rect x="${ex}" y="${y}" width="${s}" height="${s}"/>`; w -= s; break;
+          case 1: s = w; ex = x;         ey = y + s;     squares += `<rect x="${x}" y="${y}" width="${s}" height="${s}"/>`; y += s; h -= s; break;
+          case 2: s = h; ex = x + s;     ey = y + h;     squares += `<rect x="${x}" y="${y}" width="${s}" height="${s}"/>`; x += s; w -= s; break;
+          case 3: s = w; ex = x + w;     ey = y + h - s; squares += `<rect x="${x}" y="${y + h - s}" width="${s}" height="${s}"/>`; h -= s; break;
+        }
+        d += ` A ${s} ${s} 0 0 0 ${ex} ${ey}`;
+      }
+      const guide = document.createElement('div');
+      guide.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"
+             style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30">
+          <g transform="translate(${W} ${H}) scale(-1 -1)" fill="none" vector-effect="non-scaling-stroke">
+            <g stroke="rgba(255,255,255,.35)" stroke-width="1" vector-effect="non-scaling-stroke">${squares}</g>
+            <path d="${d}" stroke="#ffd36e" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          </g>
+          <g stroke="rgba(120,200,255,.6)" stroke-dasharray="6 6" vector-effect="non-scaling-stroke">
+            <line x1="${W*.382}" y1="0" x2="${W*.382}" y2="${H}"/>
+            <line x1="${W*.618}" y1="0" x2="${W*.618}" y2="${H}"/>
+            <line x1="0" y1="${H*.382}" x2="${W}" y2="${H*.382}"/>
+            <line x1="0" y1="${H*.618}" x2="${W}" y2="${H*.618}"/>
+          </g>
+        </svg>
+        <style>
+          .zone{position:fixed;z-index:31;pointer-events:none;border:1.5px dashed #ff7ab6;
+                color:#ff9cc8;font:13px/1.2 "Times New Roman",serif;padding:6px 8px;background:rgba(255,122,182,.08)}
+        </style>
+        <div class="zone" style="left:2.5%;top:20%;width:35.7%;height:14%">1 · Headline</div>
+        <div class="zone" style="left:2.5%;top:35.5%;width:30%;height:5%">2 · Supporting line</div>
+        <div class="zone" style="left:2.5%;bottom:7%;width:35.7%;height:6%">3 · CTA / footnote</div>`;
+      document.body.appendChild(guide);
+    }
+  </script>
+</body>
+</html>

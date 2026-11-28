@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request a stress test · Ithil Labs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+      font-family: "Times New Roman", Times, serif;
+      color: #fff;
+      background: #0b1216 url("hero-mountains.png") center / cover no-repeat fixed;
+      position: relative;
+    }
+    /* Dim the mountains so the card reads first */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 11, 14, .62);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 36px 32px;
+      background: rgba(8, 14, 18, .72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    /* Close (×) back to the homepage */
+    .close {
+      position: fixed;     /* top-right of the screen, same spot as the homepage menu */
+      top: 22px;
+      right: clamp(16px, 2.5vw, 40px);
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      opacity: .4;
+      transition: opacity .15s ease;
+    }
+    .close:hover, .close:focus-visible { opacity: .8; outline: none; }
+    .close:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 2px; }
+    .close::before, .close::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 1px;
+      background: #fff;
+    }
+    .close::before { transform: rotate(45deg); }
+    .close::after { transform: rotate(-45deg); }
+
+    .logo-link { display: block; width: fit-content; margin: 0 auto 32px; }
+    .logo {
+      display: block;
+      height: 30px;
+      width: auto;
+    }
+
+    h1 {
+      font-family: "Instrument Serif", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: 38px;
+      line-height: 1.05;
+    }
+    .lede {
+      margin-top: 10px;
+      font-size: 17px;
+      line-height: 1.4;
+      color: rgba(255,255,255,.75);
+    }
+
+    form { margin-top: 28px; }
+    .field + .field { margin-top: 20px; }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+      color: rgba(255,255,255,.9);
+    }
+    label .opt { color: rgba(255,255,255,.5); }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 17px;
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 0;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
+    input:hover, textarea:hover { border-color: rgba(255,255,255,.38); }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #fff;
+      background: rgba(255,255,255,.09);
+    }
+    [aria-invalid="true"] { border-color: #ff9d8f; }
+    .error {
+      margin-top: 6px;
+      font-size: 15px;
+      color: #ffb3a8;
+    }
+    .error:empty { display: none; }
+
+    /* Honeypot: off-screen for people, still in the DOM for bots */
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    button {
+      width: 100%;
+      margin-top: 28px;
+      padding: 14px 18px;
+      font: inherit;
+      font-size: 18px;
+      color: #0b1216;
+      background: #fff;
+      border: 0;
+      cursor: pointer;
+      transition: background .15s ease, transform .1s ease;
+    }
+    button:hover { background: #e6eef0; }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    button[aria-busy="true"] { cursor: progress; opacity: .75; }
+
+    .privacy {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: rgba(255,255,255,.55);
+      text-align: center;
+    }
+    .form-error {
+      margin-top: 14px;
+      font-size: 15px;
+      color: #ffb3a8;
+      text-align: center;
+    }
+    .form-error:empty { display: none; }
+
+    .success { display: none; }
+    .card.done form, .card.done .intro { display: none; }
+    .card.done .success { display: block; }
+    .success h1:focus { outline: none; }
+    .success p {
+      margin-top: 12px;
+      font-size: 17px;
+      line-height: 1.45;
+      color: rgba(255,255,255,.75);
+    }
+    .back {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: 16px;
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,.35);
+      text-underline-offset: 5px;
+    }
+    .back:hover { text-decoration-color: #fff; }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 22px 24px; }
+      h1 { font-size: 34px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="close" href="index.html" aria-label="Close and return home"></a>
+  <main class="card" id="card">
+    <a class="logo-link" href="index.html" aria-label="Ithil Labs home">
+      <img class="logo" src="logo-white.png" alt="Ithil Labs">
+    </a>
+
+    <div class="intro">
+      <h1>Request a stress test</h1>
+      <p class="lede">See how radiation could affect your model before it flies.</p>
+    </div>
+
+    <!--
+      Backend: create a free form at https://formspree.io, then paste its
+      endpoint (e.g. https://formspree.io/f/abcdwxyz) into FORM_ENDPOINT below.
+      Until then, submissions are simulated locally so the flow can be tested.
+    -->
+    <form id="request-form" novalidate>
+      <div class="field">
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
+               required aria-describedby="email-error">
+        <p class="error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="company">Company</label>
+        <input id="company" name="company" type="text" autocomplete="organization"
+               required aria-describedby="company-error">
+        <p class="error" id="company-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="workload">What are you running in orbit? <span class="opt">(optional)</span></label>
+        <textarea id="workload" name="workload" rows="3"></textarea>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit" id="submit">Request stress test</button>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <p class="privacy">We'll only use this to contact you about your test.</p>
+    </form>
+
+    <div class="success" role="status">
+      <h1 tabindex="-1" id="success-title">You're on the list.</h1>
+      <p>We'll email you within 2 business days to set up a short call.</p>
+      <a class="back" href="index.html">Back to home</a>
+    </div>
+  </main>
+
+  <script>
+    // Clicking the dimmed background (outside the card) goes home.
+    // Only when the press also started outside, so dragging to select text
+    // in a field and releasing outside the card doesn't throw away input.
+    let downOutside = false;
+    document.addEventListener('pointerdown', (e) => { downOutside = !card.contains(e.target); });
+    document.addEventListener('click', (e) => {
+      if (downOutside && !card.contains(e.target)) location.href = 'index.html';
+    });
+
+    // Escape closes the page too
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') location.href = 'index.html'; });
+
+    const FORM_ENDPOINT = ''; // ← paste your Formspree endpoint here
+
+    const form = document.getElementById('request-form');
+    const card = document.getElementById('card');
+    const btn = document.getElementById('submit');
+    const formError = document.getElementById('form-error');
+
+    const rules = {
+      email: (el) => {
+        if (!el.value.trim()) return 'Enter your work email.';
+        if (el.validity.typeMismatch || !/\S+@\S+\.\S+/.test(el.value)) return 'Enter an email like name@company.com.';
+        return '';
+      },
+      company: (el) => el.value.trim() ? '' : 'Enter your company name.',
+    };
+
+    // Gentle inline validation: check on blur (only once something's typed),
+    // and once a field has shown an error, re-check as they type so it clears.
+    const shown = new Set();
+    const check = (name) => {
+      const el = form.elements[name];
+      const msg = rules[name](el);
+      document.getElementById(name + '-error').textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg) shown.add(name); else shown.delete(name);
+      return !msg;
+    };
+    Object.keys(rules).forEach((name) => {
+      const el = form.elements[name];
+      el.addEventListener('blur', () => { if (el.value.trim() || shown.has(name)) check(name); });
+      el.addEventListener('input', () => { if (shown.has(name)) check(name); });
+    });
+
+    let sending = false;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      formError.textContent = '';
+
+      const results = Object.keys(rules).map(check);
+      if (results.includes(false)) {
+        form.querySelector('[aria-invalid="true"]').focus();
+        return;
+      }
+
+      // Honeypot filled → silently pretend success for bots
+      if (form.elements._gotcha.value) { showSuccess(); return; }
+
+      sending = true;
+      btn.setAttribute('aria-busy', 'true');
+      btn.textContent = 'Sending…';
+      try {
+        if (FORM_ENDPOINT) {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error('Request failed');
+        } else {
+          console.info('[demo] No FORM_ENDPOINT set; simulated submission:', Object.fromEntries(new FormData(form)));
+          await new Promise((r) => setTimeout(r, 600));
+        }
+        showSuccess();
+      } catch {
+        formError.textContent = "That didn't go through. Please try again.";
+      } finally {
+        sending = false;
+        btn.removeAttribute('aria-busy');
+        btn.textContent = 'Request stress test';
+      }
+    });
+
+    function showSuccess() {
+      card.classList.add('done');
+      document.getElementById('success-title').focus();
+    }
+  </script>
+</body>
+</html>
