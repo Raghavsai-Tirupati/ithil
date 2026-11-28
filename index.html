@@ -12,7 +12,7 @@
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
-      background: #1b2326;
+      background: #050d11;        /* same deep teal-black the photo fades in from */
       overflow-x: hidden;
       font-family: "Times New Roman", Times, serif;
     }
@@ -22,7 +22,33 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      isolation: isolate;         /* keeps the photo layer behind everything in the hero */
+    }
+    /* The photo lives on its own layer so it can fade in before the text */
+    .hero > .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background: url("hero-mountains.png") center / cover no-repeat;
+    }
+
+    /* ---------- Entrance on load: photo first, then the text rises in ---------- */
+    @keyframes bg-in {
+      from { opacity: 0; transform: scale(1.04); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .hero-bg      { animation: bg-in 1.8s cubic-bezier(.2,.7,.2,1) both; }
+    nav .logo,
+    nav .menu     { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) .6s both; }
+    .intro h1     { animation: rise-in 1s  cubic-bezier(.2,.7,.2,1) .9s both; }
+    .intro p      { animation: rise-in 1s  cubic-bezier(.2,.7,.2,1) 1.15s both; }
+    .cta          { animation: rise-in 1s  cubic-bezier(.2,.7,.2,1) 1.45s both; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg, nav .logo, nav .menu, .intro h1, .intro p, .cta { animation: none; }
     }
     /* Dark wash so the white logo reads, like the reference */
     .hero::before {
@@ -383,6 +409,7 @@
 </head>
 <body>
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <nav>
       <img class="logo" src="logo.png" alt="Ithil Labs">
       <div class="menu">
