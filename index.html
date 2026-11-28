@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }  /* the off-screen sidebar must not widen the page on phones */
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     body {
       background: #050d11;        /* same deep teal-black the photo fades in from */
@@ -405,10 +405,117 @@
       .ith-about__logo { height: 28px; }
       .ith-about { height: auto; min-height: 50vh; padding: 6vh 6vw; }
     }
+
+    /* ---------- Closing CTA: design partners ---------- */
+    .ith-cta {
+      background: #0b0f12;
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10vh 6vw;
+      color: #e9ecee;
+    }
+    .ith-container { width: 100%; max-width: 960px; }   /* same width as the diagram panel above */
+    .ith-cta__eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a9399;
+      margin: 0 0 2.4vh;
+    }
+    .ith-cta__title {
+      font-family: "Instrument Serif", "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(32px, 3.6vw, 56px);
+      line-height: 1.08;
+      max-width: 18em;
+    }
+    .ith-cta__body {
+      margin-top: 18px;
+      max-width: 40em;
+      font-size: clamp(16px, 1.15vw, 19px);
+      line-height: 1.5;
+      color: rgba(233,236,238,.78);
+    }
+    .ith-cta__actions { margin-top: 36px; }
+    /* Same solid button as the stress-test form */
+    .ith-btn {
+      display: inline-block;
+      padding: 14px 26px;
+      font-size: 18px;
+      color: #0b0f12;
+      background: #fff;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .ith-btn:hover { background: #e6eef0; }
+    .ith-btn span { display: inline-block; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
+    .ith-btn:hover span { transform: translateX(4px); }
+    .ith-cta__alt {
+      display: block;
+      margin-top: 16px;
+      font-size: 15px;
+      color: #8a9399;
+    }
+    .ith-cta__alt a {
+      color: #e9ecee;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,.3);
+      text-underline-offset: 4px;
+      transition: text-decoration-color .15s ease;
+    }
+    .ith-cta__alt a:hover { text-decoration-color: #4E7F8A; }
+
+    /* ---------- Footer ---------- */
+    .ith-footer {
+      background: #0b0f12;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding: 40px 6vw 32px;
+      display: flex;
+      justify-content: center;
+    }
+    .ith-footer__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .ith-footer__logo { display: block; height: 22px; width: auto; }
+    .ith-footer nav { display: block; padding: 0; }   /* undo the hero top-bar nav styles */
+    .ith-footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 28px;
+      list-style: none;
+    }
+    .ith-footer__links a,
+    .ith-footer__copy {
+      font-size: 14px;
+      color: #8a9399;
+    }
+    .ith-footer__links a { text-decoration: none; transition: color .15s ease; }
+    .ith-footer__links a:hover { color: #e9ecee; }
+    .ith-footer__copy { margin-top: 28px; }
+
+    /* Visible keyboard focus in the site's teal */
+    .ith-cta a:focus-visible,
+    .ith-footer a:focus-visible {
+      outline: 2px solid #4E7F8A;
+      outline-offset: 4px;
+    }
+    .cta a:focus-visible,
+    .menu-list a:focus-visible { outline: 2px solid #4E7F8A; outline-offset: 4px; }
+
+    @media (max-width: 640px) {
+      .ith-btn { display: block; width: 100%; text-align: center; }
+      .ith-footer__top { flex-direction: column; align-items: flex-start; }
+      .ith-footer__links { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; }
+    }
   </style>
 </head>
 <body>
-  <section class="hero">
+  <section class="hero" id="top">
     <div class="hero-bg" aria-hidden="true"></div>
     <nav>
       <img class="logo" src="logo.png" alt="Ithil Labs">
@@ -606,6 +713,35 @@
 </svg>
     </div>
   </section>
+
+  <section class="ith-cta" id="design-partners">
+    <div class="ith-container">
+      <p class="ith-cta__eyebrow">Design partners</p>
+      <h2 class="ith-cta__title">Putting AI in orbit?<br>Let's find what radiation can break.</h2>
+      <p class="ith-cta__body">We're working with a small group of satellite operators, orbital compute teams, and chip makers.</p>
+      <div class="ith-cta__actions">
+        <a class="ith-btn" href="request.html">Request a stress test <span aria-hidden="true">→</span></a>
+        <span class="ith-cta__alt">or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ith-footer">
+    <div class="ith-container">
+      <div class="ith-footer__top">
+        <a href="#top" aria-label="Ithil Labs, back to top"><img class="ith-footer__logo" src="logo-white.png" alt="Ithil Labs"></a>
+        <nav aria-label="Footer">
+          <ul class="ith-footer__links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#what-we-do">What we do</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="request.html">Request a stress test</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="ith-footer__copy">© 2026 Ithil Labs</p>
+    </div>
+  </footer>
   <script>
     const menu = document.querySelector('.menu');
     const btn = menu.querySelector('.menu-btn');
