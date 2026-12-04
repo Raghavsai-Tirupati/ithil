@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ithil Labs</title>
+  <title>Ithil Labs · Task-specific language model post-training</title>
+  <meta name="description" content="Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.">
+  <link rel="canonical" href="https://www.ithillabs.com/">
+  <meta property="og:url" content="https://www.ithillabs.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Ithil Labs · Task-specific language model post-training">
+  <meta property="og:description" content="Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ithil Labs · Task-specific language model post-training">
+  <meta name="twitter:description" content="Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
@@ -249,7 +259,7 @@
     .ith-about__statement .w { color: #4a5257; transition: color 0.35s ease; }
     .ith-about__statement .w.on { color: #e9ecee; }
 
-    /* ---------- Diagram (placeholder for now) ---------- */
+    /* ---------- Diagram ---------- */
     .ith-diagram {
       background: #0b0f12;        /* black for now, continues the section above */
       height: 50vh;               /* exactly half the screen */
@@ -282,126 +292,93 @@
       padding: 2.5vh 3vw;
     }
     .ith-diagram__panel .ith-dg {
-      width: auto;              /* fit the panel's height, keep the 1200×640 shape */
+      width: auto;              /* fit the panel's height while keeping the illustration in proportion */
       height: 100%;
       max-width: 100%;
-      overflow: hidden;         /* keep the streaks inside the panel */
+      overflow: hidden;         /* keep the illustration inside the panel */
     }
 
-    /* ---------- Dark recolour of the diagram (overrides the light originals below) ---------- */
-    .ith-diagram__panel .ith-dg .substrate { fill: #20272c; stroke: #8a9399; }
-    .ith-diagram__panel .ith-dg .pin { fill: #3a444b; }
-    .ith-diagram__panel .ith-dg .die { fill: #0b0f12; }
-    .ith-diagram__panel .ith-dg .die-inner { stroke: #3a444b; }
-    .ith-diagram__panel .ith-dg .stack { fill: #2a3237; stroke: #8a9399; }
-    .ith-diagram__panel .ith-dg .hatch { stroke: #46525b; }
-    .ith-diagram__panel .ith-dg .guide { stroke: #3a444b; }
-    .ith-diagram__panel .ith-dg .lens-bg { fill: #1b2125; }
-    .ith-diagram__panel .ith-dg .lens-ring { stroke: #c9ced2; }
-    .ith-diagram__panel .ith-dg .cell { fill: #252c31; stroke: #46525b; }
-    .ith-diagram__panel .ith-dg .bit { fill: #e9ecee; }
-    .ith-diagram__panel .ith-dg .connector { stroke: #6b7378; }
-    .ith-diagram__panel .ith-dg .out-label { fill: #8a9399; }
-    .ith-diagram__panel .ith-dg .tag { fill: #0f1418; stroke: #c9ced2; }
-    .ith-diagram__panel .ith-dg .tag-text { fill: #e9ecee; }
-    .ith-diagram__panel .ith-dg .cap { fill: #a3abb0; }
-    /* brighter teal so the highlights read on dark */
-    .ith-diagram__panel .ith-dg .pB,
-    .ith-diagram__panel .ith-dg .tag-bad,
-    .ith-diagram__panel .ith-dg .guard,
-    .ith-diagram__panel .ith-dg .check { stroke: #6fa8b4; }
-    .ith-diagram__panel .ith-dg .flash-bad,
-    .ith-diagram__panel .ith-dg .flip-fill,
-    .ith-diagram__panel .ith-dg .t-cloud { fill: #6fa8b4; }
-    .ith-diagram__panel .ith-dg .bit-one { fill: #0b0f12; }
-    .ith-diagram__panel .ith-dg .bit-zero { animation-name: ith-zero-dark; }
-    @keyframes ith-zero-dark { 0%, 35% { opacity: 1; fill: #e9ecee; } 36%, 63% { opacity: 0; fill: #6fa8b4; } 65%, 94% { opacity: 1; fill: #6fa8b4; } 98%, 100% { opacity: 1; fill: #e9ecee; } }
+    /* ---------- Animated specialization diagram ---------- */
+    .ith-dg { display: block; margin: 0 auto; }
+    .ith-dg text { text-anchor: middle; }
+    .ith-dg .model-frame { fill: #20272c; stroke: #8a9399; stroke-width: 2; }
+    .ith-dg .model-card { fill: #2a3237; stroke: #46525b; stroke-width: 1.5; }
+    .ith-dg .lens-bg { fill: #1b2125; stroke: #c9ced2; stroke-width: 2; }
+    .ith-dg .lens-cell { fill: #252c31; stroke: #46525b; stroke-width: 1.5; }
+    .ith-dg .label {
+      fill: #e9ecee;
+      font: 500 26px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    .ith-dg .eyebrow {
+      fill: #a3abb0;
+      font: 600 22px ui-monospace, Menlo, monospace;
+      letter-spacing: .09em;
+    }
+    .ith-dg .connector { fill: none; stroke: #6b7378; stroke-width: 2; }
+    .ith-dg .guide { stroke: #3a444b; stroke-width: 2; }
+    .ith-dg .tag { fill: #0f1418; stroke: #c9ced2; stroke-width: 1.5; }
+    .ith-dg .caption { fill: #a3abb0; font-family: inherit; font-size: 32px; }
+    .ith-dg .static-caption { display: none; }
+    .ith-dg .flow, .ith-dg .eval-highlight, .ith-dg .check {
+      fill: none;
+      stroke: #6fa8b4;
+      stroke-width: 3;
+    }
+    .ith-dg .flow { stroke-dasharray: .22 3; stroke-linecap: round; }
+    .ith-dg .eval-highlight { stroke-dasharray: 7 6; }
+    .ith-dg .check { stroke-linecap: round; stroke-linejoin: round; }
+    .ith-dg .flow, .ith-dg .eval-highlight, .ith-dg .check, .ith-dg .step {
+      animation: 8s ease-in-out infinite both;
+    }
+    .ith-dg .training-flow { animation-name: ith-train-flow; }
+    .ith-dg .evaluation-flow { animation-name: ith-eval-flow; }
+    .ith-dg .eval-highlight, .ith-dg .check { animation-name: ith-eval-highlight; }
+    .ith-dg .step-1 { animation-name: ith-step-1; }
+    .ith-dg .step-2 { animation-name: ith-step-2; }
+    .ith-dg .step-3 { animation-name: ith-step-3; }
+
+    @keyframes ith-train-flow {
+      0%, 6% { stroke-dashoffset: .22; opacity: 0; }
+      8% { opacity: 1; }
+      24% { stroke-dashoffset: -.78; opacity: 1; }
+      27%, 100% { stroke-dashoffset: -.78; opacity: 0; }
+    }
+    @keyframes ith-eval-flow {
+      0%, 34% { stroke-dashoffset: .22; opacity: 0; }
+      37% { opacity: 1; }
+      56% { stroke-dashoffset: -.78; opacity: 1; }
+      60%, 100% { stroke-dashoffset: -.78; opacity: 0; }
+    }
+    @keyframes ith-eval-highlight {
+      0%, 57% { opacity: 0; }
+      63%, 94% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+    @keyframes ith-step-1 {
+      0%, 28% { opacity: 1; }
+      31%, 97% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes ith-step-2 {
+      0%, 31% { opacity: 0; }
+      34%, 55% { opacity: 1; }
+      58%, 100% { opacity: 0; }
+    }
+    @keyframes ith-step-3 {
+      0%, 59% { opacity: 0; }
+      62%, 95% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .ith-diagram__panel .ith-dg .bit-zero { fill: #6fa8b4; }
+      .ith-dg .flow, .ith-dg .step { display: none; }
+      .ith-dg .eval-highlight, .ith-dg .check { animation: none; }
+      .ith-dg .static-caption { display: block; }
     }
-
-    /* ---------- Animated diagram (from the supplied preview) ---------- */
-.ith-dg { width: 100%; max-width: 1100px; height: auto; display: block; margin: 0 auto; overflow: visible; }
-.ith-dg * { animation-duration: 8s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-fill-mode: both; }
-
-.ith-dg .substrate { fill: #f5f6f7; stroke: #0b0f12; stroke-width: 2; }
-.ith-dg .pin { fill: #C9CED2; }
-.ith-dg .die { fill: #1b2227; }
-.ith-dg .die-inner { fill: none; stroke: #3a444b; stroke-width: 1; }
-.ith-dg .stack { fill: #e4e7e9; stroke: #0b0f12; stroke-width: 1.5; }
-.ith-dg .hatch { stroke: #b8bec3; stroke-width: 1; }
-.ith-dg .guide { stroke: #C9CED2; stroke-width: 1.5; }
-.ith-dg .lens-bg { fill: #fbfbfc; }
-.ith-dg .lens-ring { fill: none; stroke: #0b0f12; stroke-width: 2; }
-.ith-dg .cell { fill: #eef0f2; stroke: #aab1b6; stroke-width: 1; }
-.ith-dg .bit { font: 500 22px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #0b0f12; text-anchor: middle; }
-.ith-dg .connector { stroke: #9aa1a6; stroke-width: 1.5; }
-.ith-dg .out-label { font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .18em; fill: #9aa1a6; text-anchor: middle; }
-.ith-dg .tag { fill: #fff; stroke: #0b0f12; stroke-width: 1.5; }
-.ith-dg .tag-text { font: 500 22px ui-monospace, Menlo, monospace; fill: #0b0f12; text-anchor: middle; }
-.ith-dg .cap { font-family: inherit; font-size: 22px; fill: #4a5257; text-anchor: middle; }
-
-/* ---------- timeline (8s loop; 1% = 0.08s) ---------- */
-.ith-dg .p { fill: none; stroke: #7d868c; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .22 3; }
-.ith-dg .pA { animation-name: ith-pA; }
-.ith-dg .pC { animation-name: ith-pC; }
-.ith-dg .pB { animation-name: ith-pB; stroke: #4E7F8A; }
-@keyframes ith-pA { 0%, 5% { stroke-dashoffset: .22; opacity: 0; } 5.5% { opacity: 1; } 12% { stroke-dashoffset: -.78; opacity: 1; } 13.5%, 100% { stroke-dashoffset: -.78; opacity: 0; } }
-@keyframes ith-pC { 0%, 13% { stroke-dashoffset: .22; opacity: 0; } 13.5% { opacity: 1; } 20% { stroke-dashoffset: -.78; opacity: 1; } 21.5%, 100% { stroke-dashoffset: -.78; opacity: 0; } }
-@keyframes ith-pB { 0%, 27% { stroke-dashoffset: .22; opacity: 0; } 27.5% { opacity: 1; } 34% { stroke-dashoffset: -.78; opacity: 1; } 35.5%, 100% { stroke-dashoffset: -.78; opacity: 0; } }
-
-.ith-dg .flash { fill: #7d868c; transform-box: fill-box; transform-origin: center; opacity: 0; }
-.ith-dg .flash-bad { fill: #4E7F8A; }
-.ith-dg .fA { animation-name: ith-fA; }
-.ith-dg .fC { animation-name: ith-fC; }
-.ith-dg .fB { animation-name: ith-fB; }
-@keyframes ith-fA { 0%, 12% { transform: scale(.1); opacity: 0; } 12.5% { opacity: .7; } 19%, 100% { transform: scale(1.4); opacity: 0; } }
-@keyframes ith-fC { 0%, 20% { transform: scale(.1); opacity: 0; } 20.5% { opacity: .7; } 27%, 100% { transform: scale(1.4); opacity: 0; } }
-@keyframes ith-fB { 0%, 34% { transform: scale(.1); opacity: 0; } 34.5% { opacity: .8; } 43%, 100% { transform: scale(1.8); opacity: 0; } }
-
-/* the flipped bit: 0 -> teal 1 -> back to 0 */
-.ith-dg .flip-fill { fill: #4E7F8A; opacity: 0; animation-name: ith-flipfill; }
-.ith-dg .bit-one { fill: #fff; opacity: 0; animation-name: ith-one; }
-.ith-dg .bit-zero { animation-name: ith-zero; }
-@keyframes ith-flipfill { 0%, 35% { opacity: 0; } 37%, 62% { opacity: 1; } 65%, 100% { opacity: 0; } }
-@keyframes ith-one { 0%, 35% { opacity: 0; } 37%, 62% { opacity: 1; } 64%, 100% { opacity: 0; } }
-@keyframes ith-zero { 0%, 35% { opacity: 1; fill: #0b0f12; } 36%, 63% { opacity: 0; fill: #4E7F8A; } 65%, 94% { opacity: 1; fill: #4E7F8A; } 98%, 100% { opacity: 1; fill: #0b0f12; } }
-
-/* answer tag: Ship -> Cloud -> Ship ✓ */
-.ith-dg .tag-bad { stroke: #4E7F8A; stroke-width: 2.5; opacity: 0; animation-name: ith-tagbad; }
-.ith-dg .t-ship { animation-name: ith-tship; }
-.ith-dg .t-cloud { fill: #4E7F8A; opacity: 0; animation-name: ith-tcloud; }
-.ith-dg .t-ok { opacity: 0; animation-name: ith-tok; }
-@keyframes ith-tagbad { 0%, 38% { opacity: 0; } 40%, 62% { opacity: 1; } 64%, 100% { opacity: 0; } }
-@keyframes ith-tship { 0%, 38% { opacity: 1; } 39.5%, 97% { opacity: 0; } 99%, 100% { opacity: 1; } }
-@keyframes ith-tcloud { 0%, 38% { opacity: 0; } 40%, 62% { opacity: 1; } 63.5%, 100% { opacity: 0; } }
-@keyframes ith-tok { 0%, 63.5% { opacity: 0; } 65.5%, 95% { opacity: 1; } 97%, 100% { opacity: 0; } }
-
-/* the guard snaps in, then the check draws */
-.ith-dg .guard { fill: none; stroke: #4E7F8A; stroke-width: 2.5; stroke-dasharray: 7 6; transform-box: fill-box; transform-origin: center; opacity: 0; animation-name: ith-guard; }
-@keyframes ith-guard { 0%, 54% { opacity: 0; transform: scale(1.25); } 58%, 95% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; transform: scale(1); } }
-.ith-dg .check { fill: none; stroke: #4E7F8A; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation-name: ith-check; }
-@keyframes ith-check { 0%, 64% { stroke-dashoffset: 1; opacity: 1; } 68%, 95% { stroke-dashoffset: 0; opacity: 1; } 98%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-
-/* captions */
-.ith-dg .cap1 { animation-name: ith-cap1; }
-.ith-dg .cap2 { opacity: 0; animation-name: ith-cap2; }
-.ith-dg .cap3 { opacity: 0; animation-name: ith-cap3; }
-@keyframes ith-cap1 { 0%, 28% { opacity: 1; } 31%, 97% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes ith-cap2 { 0%, 31% { opacity: 0; } 34%, 55% { opacity: 1; } 58%, 100% { opacity: 0; } }
-@keyframes ith-cap3 { 0%, 59% { opacity: 0; } 62%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
-
-/* Visitors who prefer reduced motion see the final, protected state */
-@media (prefers-reduced-motion: reduce) {
-  .ith-dg * { animation: none !important; }
-  .ith-dg .p, .ith-dg .flash, .ith-dg .flip-fill, .ith-dg .bit-one, .ith-dg .tag-bad,
-  .ith-dg .t-ship, .ith-dg .t-cloud, .ith-dg .cap1, .ith-dg .cap2 { opacity: 0; }
-  .ith-dg .guard, .ith-dg .t-ok, .ith-dg .cap3 { opacity: 1; }
-  .ith-dg .bit-zero { fill: #4E7F8A; }
-  .ith-dg .check { stroke-dashoffset: 0; }
-}
 
     @media (max-width: 560px) {
+      .ith-dg .label { font-size: 32px; }
+      .ith-dg .eyebrow { font-size: 25px; }
+      .ith-dg .caption { font-size: 38px; }
       .ith-about__logo { height: 28px; }
       .ith-about { height: auto; min-height: 50vh; padding: 6vh 6vw; }
     }
@@ -439,7 +416,7 @@
       color: rgba(233,236,238,.78);
     }
     .ith-cta__actions { margin-top: 36px; }
-    /* Same solid button as the stress-test form */
+    /* Same solid button as the design partner form */
     .ith-btn {
       display: inline-block;
       padding: 14px 26px;
@@ -525,18 +502,18 @@
         </button>
         <ul class="menu-list" id="menu-list">
           <li><a href="#what-we-do">About</a></li>
-          <li><a href="#">Work</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="#how-it-works">Work</a></li>
+          <li><a href="#design-partners">Contact</a></li>
         </ul>
       </div>
     </nav>
     <main>
       <div class="intro pad">
-        <h1>Reliable AI<br>for space.</h1>
-        <p>Radiation silently corrupts AI running in space. We find what it can break and protect it, on any chip.</p>
+        <h1>Smaller models.<br>Tuned for your task.</h1>
+        <p>Replace expensive frontier models with smaller, open-weight models verified on your workload.</p>
       </div>
       <div class="cta pad">
-        <a href="request.html">Request a stress test <span aria-hidden="true">→</span></a>
+        <a href="request.html">Apply as a design partner <span aria-hidden="true">→</span></a>
         <small>Now accepting design partners.</small>
       </div>
     </main>
@@ -547,7 +524,7 @@
       <img class="ith-about__logo" src="logo-white.png" alt="Ithil Labs">
       <p class="ith-about__eyebrow">What we do</p>
       <p class="ith-about__statement" data-reveal>
-        Every chip in orbit is hit by radiation. Most hits do nothing. A few quietly flip the bits that change what an AI decides. We find those bits before launch and guard them in flight.
+        We post-train smaller, open-weight language models on examples from your existing workload. Before deployment, we test each candidate against your frontier model on held-out tasks and compare inference costs.
       </p>
     </div>
   </section>
@@ -555,172 +532,59 @@
   <section class="ith-diagram" id="how-it-works">
     <p class="ith-diagram__eyebrow">How it works</p>
     <div class="ith-diagram__panel">
-<svg class="ith-dg" viewBox="0 0 1200 640" role="img" aria-labelledby="ith-dg-title ith-dg-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="ith-dg-title">How Ithil protects AI in orbit</title>
-  <desc id="ith-dg-desc">Radiation streaks hit an AI chip. Most hits do nothing. One flips a bit in memory and the AI's answer changes from Ship to Cloud without warning. Ithil's guard catches the flipped bit, restores it, and the answer returns to Ship.</desc>
-  <defs>
-    <clipPath id="ith-lens"><circle cx="880" cy="290" r="168"/></clipPath>
-    <marker id="ith-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0,0 L10,5 L0,10 z" fill="#9aa1a6"/>
-    </marker>
-  </defs>
+      <svg class="ith-dg" viewBox="80 0 1000 640" role="img" aria-labelledby="ith-dg-title ith-dg-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="ith-dg-title">Task-specific model specialization and evaluation</title>
+        <desc id="ith-dg-desc">Post-train a smaller open-weight model on workload examples. Compare it with the current frontier model on held-out tasks for quality and inference cost. Deploy only if the candidate meets the workload’s quality requirements and lowers inference costs.</desc>
+        <defs>
+          <marker id="ith-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0,0 L10,5 L0,10 z" fill="#9aa1a6"/>
+          </marker>
+        </defs>
 
-  <!-- chip -->
-  <rect x="180" y="110" width="380" height="380" rx="18" class="substrate"/>
-  <rect x="196.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="196.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="218.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="218.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="240.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="240.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="262.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="262.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="284.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="284.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="306.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="306.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="328.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="328.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="350.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="350.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="372.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="372.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="394.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="394.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="416.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="416.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="438.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="438.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="460.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="460.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="482.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="482.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="504.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="504.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="526.0" y="118" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="526.0" y="474" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="126.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="126.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="148.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="148.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="170.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="170.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="192.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="192.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="214.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="214.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="236.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="236.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="258.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="258.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="280.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="280.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="302.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="302.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="324.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="324.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="346.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="346.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="368.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="368.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="390.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="390.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="412.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="412.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="434.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="434.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="188" y="456.0" width="8" height="8" rx="1.5" class="pin"/>
-<rect x="544" y="456.0" width="8" height="8" rx="1.5" class="pin"/>
-  <rect x="290" y="220" width="160" height="160" rx="6" class="die"/>
-  <rect x="304" y="234" width="132" height="132" rx="3" class="die-inner"/>
-  <rect x="290" y="150" width="160" height="50" rx="4" class="stack"/><line x1="296" y1="158.3" x2="444" y2="158.3" class="hatch"/><line x1="296" y1="166.7" x2="444" y2="166.7" class="hatch"/><line x1="296" y1="175.0" x2="444" y2="175.0" class="hatch"/><line x1="296" y1="183.3" x2="444" y2="183.3" class="hatch"/><line x1="296" y1="191.7" x2="444" y2="191.7" class="hatch"/><rect x="290" y="400" width="160" height="50" rx="4" class="stack"/><line x1="296" y1="408.3" x2="444" y2="408.3" class="hatch"/><line x1="296" y1="416.7" x2="444" y2="416.7" class="hatch"/><line x1="296" y1="425.0" x2="444" y2="425.0" class="hatch"/><line x1="296" y1="433.3" x2="444" y2="433.3" class="hatch"/><line x1="296" y1="441.7" x2="444" y2="441.7" class="hatch"/><rect x="220" y="220" width="50" height="160" rx="4" class="stack"/><line x1="228.3" y1="226" x2="228.3" y2="374" class="hatch"/><line x1="236.7" y1="226" x2="236.7" y2="374" class="hatch"/><line x1="245.0" y1="226" x2="245.0" y2="374" class="hatch"/><line x1="253.3" y1="226" x2="253.3" y2="374" class="hatch"/><line x1="261.7" y1="226" x2="261.7" y2="374" class="hatch"/><rect x="470" y="220" width="50" height="160" rx="4" class="stack"/><line x1="478.3" y1="226" x2="478.3" y2="374" class="hatch"/><line x1="486.7" y1="226" x2="486.7" y2="374" class="hatch"/><line x1="495.0" y1="226" x2="495.0" y2="374" class="hatch"/><line x1="503.3" y1="226" x2="503.3" y2="374" class="hatch"/><line x1="511.7" y1="226" x2="511.7" y2="374" class="hatch"/>
+        <rect x="100" y="90" width="425" height="420" rx="18" class="model-frame"/>
+        <text x="312" y="133" class="eyebrow">EXISTING WORKLOAD</text>
+        <rect x="137" y="161" width="351" height="66" rx="6" class="model-card"/>
+        <text x="312" y="202" class="label">Frontier model</text>
+        <rect x="137" y="251" width="351" height="66" rx="6" class="model-card"/>
+        <text x="312" y="292" class="label">Workload examples</text>
+        <path d="M312 317 V399" class="connector" marker-end="url(#ith-arrow)"/>
+        <path d="M312 317 V399" class="flow training-flow" pathLength="1"/>
+        <rect x="321" y="343" width="160" height="30" rx="5" class="model-frame"/>
+        <text x="401" y="366" class="eyebrow">POST-TRAIN</text>
+        <rect x="137" y="401" width="351" height="66" rx="6" class="model-card"/>
+        <text x="312" y="442" class="label">Open-weight model</text>
 
-  <!-- callout from the struck memory stack to the magnified view -->
-  <line x1="495" y1="330" x2="818" y2="132" class="guide"/>
-  <line x1="495" y1="330" x2="818" y2="448" class="guide"/>
-  <circle cx="880" cy="290" r="170" class="lens-bg"/>
-  <g clip-path="url(#ith-lens)">
-    <rect x="751.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
-<text x="774.0" y="218.0" class="bit">1</text>
-<rect x="804.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
-<text x="827.0" y="218.0" class="bit">0</text>
-<rect x="857.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
-<text x="880.0" y="218.0" class="bit">1</text>
-<rect x="910.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
-<text x="933.0" y="218.0" class="bit">1</text>
-<rect x="963.0" y="187.5" width="46" height="46" rx="5" class="cell"/>
-<text x="986.0" y="218.0" class="bit">0</text>
-<rect x="751.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
-<text x="774.0" y="271.0" class="bit">0</text>
-<rect x="804.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
-<text x="827.0" y="271.0" class="bit">1</text>
-<rect x="857.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
-<text x="880.0" y="271.0" class="bit">0</text>
-<rect x="910.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
-<text x="933.0" y="271.0" class="bit">0</text>
-<rect x="963.0" y="240.5" width="46" height="46" rx="5" class="cell"/>
-<text x="986.0" y="271.0" class="bit">1</text>
-<rect x="751.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
-<text x="774.0" y="324.0" class="bit">1</text>
-<rect x="804.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
-<text x="827.0" y="324.0" class="bit">0</text>
-<rect x="857.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
-<rect x="910.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
-<text x="933.0" y="324.0" class="bit">1</text>
-<rect x="963.0" y="293.5" width="46" height="46" rx="5" class="cell"/>
-<text x="986.0" y="324.0" class="bit">0</text>
-<rect x="751.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
-<text x="774.0" y="377.0" class="bit">0</text>
-<rect x="804.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
-<text x="827.0" y="377.0" class="bit">1</text>
-<rect x="857.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
-<text x="880.0" y="377.0" class="bit">1</text>
-<rect x="910.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
-<text x="933.0" y="377.0" class="bit">0</text>
-<rect x="963.0" y="346.5" width="46" height="46" rx="5" class="cell"/>
-<text x="986.0" y="377.0" class="bit">1</text>
-    <!-- the bit that flips -->
-    <rect x="857.0" y="293.5" width="46" height="46" rx="5" class="flip-fill"/>
-    <text x="880.0" y="324.0" class="bit bit-zero">0</text>
-    <text x="880.0" y="324.0" class="bit bit-one">1</text>
-    <!-- Ithil's guard around the fragile cells -->
-    <rect x="849.0" y="285.5" width="115.0" height="62.0" rx="9" class="guard"/>
-  </g>
-  <circle cx="880" cy="290" r="170" class="lens-ring"/>
+        <path d="M488 194 H561 L700 232 M488 434 H561 L700 386" class="connector"/>
+        <path d="M488 194 H561 L700 232" class="flow evaluation-flow" pathLength="1"/>
+        <path d="M488 434 H561 L700 386" class="flow evaluation-flow" pathLength="1"/>
+        <circle cx="875" cy="300" r="186" class="lens-bg"/>
+        <text x="875" y="213" class="eyebrow">HELD-OUT TASKS</text>
+        <rect x="740" y="237" width="270" height="138" rx="8" class="lens-cell"/>
+        <path d="M740 306 H1010" class="guide"/>
+        <text x="875" y="281" class="label">Task quality</text>
+        <text x="875" y="350" class="label">Inference cost</text>
+        <rect x="731" y="228" width="288" height="156" rx="12" class="eval-highlight"/>
+        <path d="M875 487 V509" class="connector" marker-end="url(#ith-arrow)"/>
+        <rect x="715" y="520" width="320" height="48" rx="10" class="tag"/>
+        <text x="858" y="552" class="label">Deploy if ready</text>
+        <path d="M993 545 l6 6 12 -13" class="check"/>
 
-  <!-- AI output -->
-  <line x1="880" y1="464" x2="880" y2="494" class="connector" marker-end="url(#ith-arrow)"/>
-  <text x="880" y="518" class="out-label">AI OUTPUT</text>
-  <rect x="800" y="530" width="160" height="48" rx="10" class="tag"/>
-  <rect x="800" y="530" width="160" height="48" rx="10" class="tag tag-bad"/>
-  <text x="880" y="561" class="tag-text t-ship">Ship</text>
-  <text x="880" y="561" class="tag-text t-cloud">Cloud</text>
-  <text x="866" y="561" class="tag-text t-ok">Ship</text>
-  <path d="M906,554 l6,6 l12,-13" pathLength="1" class="check"/>
-
-  <!-- radiation streaks (pathLength=1 lets the dash travel along each line) -->
-  <path d="M 40 20 L 395 280" pathLength="1" class="p pA"/>
-  <path d="M 150 -10 L 350 175" pathLength="1" class="p pC"/>
-  <path d="M 330 -10 L 495 330" pathLength="1" class="p pB"/>
-  <circle cx="395" cy="280" r="16" class="flash fA"/>
-  <circle cx="350" cy="175" r="16" class="flash fC"/>
-  <circle cx="495" cy="330" r="18" class="flash flash-bad fB"/>
-
-  <!-- step captions -->
-  <text x="600" y="622" class="cap cap1">Radiation hits every chip in orbit. Most hits do nothing.</text>
-  <text x="600" y="622" class="cap cap2">One flipped bit silently changes the AI's answer.</text>
-  <text x="600" y="622" class="cap cap3">Ithil catches it and puts it back.</text>
-</svg>
+        <text x="600" y="620" class="caption step step-1">Post-train a smaller model on workload examples.</text>
+        <text x="600" y="620" class="caption step step-2">Compare both models on held-out tasks.</text>
+        <text x="600" y="620" class="caption step step-3">Deploy if it meets quality targets and costs less.</text>
+        <text x="600" y="620" class="caption static-caption">Post-train on examples, then verify before deployment.</text>
+      </svg>
     </div>
   </section>
 
+  <!-- Add published research results here after the methodology diagram. -->
   <section class="ith-cta" id="design-partners">
     <div class="ith-container">
       <p class="ith-cta__eyebrow">Design partners</p>
-      <h2 class="ith-cta__title">Putting AI in orbit?<br>Let's find what radiation can break.</h2>
-      <p class="ith-cta__body">We're working with a small group of satellite operators, orbital compute teams, and chip makers.</p>
+      <h2 class="ith-cta__title">Running a frontier model?<br>Test a smaller replacement.</h2>
+      <p class="ith-cta__body">We’re looking for design partners with an existing language model workload and a clear way to measure quality.</p>
       <div class="ith-cta__actions">
-        <a class="ith-btn" href="request.html">Request a stress test <span aria-hidden="true">→</span></a>
+        <a class="ith-btn" href="request.html">Apply as a design partner <span aria-hidden="true">→</span></a>
         <span class="ith-cta__alt">or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></span>
       </div>
     </div>
@@ -735,7 +599,7 @@
             <li><a href="#top">Home</a></li>
             <li><a href="#what-we-do">What we do</a></li>
             <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="request.html">Request a stress test</a></li>
+            <li><a href="request.html">Apply as a design partner</a></li>
           </ul>
         </nav>
       </div>

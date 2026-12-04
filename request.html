@@ -3,7 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Request a stress test · Ithil Labs</title>
+  <title>Apply as a Design Partner · Ithil Labs</title>
+  <meta name="description" content="Apply to work with Ithil Labs on post-training and evaluating a smaller open-weight model for an existing language model workload.">
+  <link rel="canonical" href="https://www.ithillabs.com/request.html">
+  <meta property="og:url" content="https://www.ithillabs.com/request.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Apply as a Design Partner · Ithil Labs">
+  <meta property="og:description" content="Apply to work with Ithil Labs on post-training and evaluating a smaller open-weight model for an existing language model workload.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Apply as a Design Partner · Ithil Labs">
+  <meta name="twitter:description" content="Apply to work with Ithil Labs on post-training and evaluating a smaller open-weight model for an existing language model workload.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
@@ -120,9 +130,6 @@
     }
     .error:empty { display: none; }
 
-    /* Honeypot: off-screen for people, still in the DOM for bots */
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-
     button {
       width: 100%;
       margin-top: 28px;
@@ -138,7 +145,6 @@
     button:hover { background: #e6eef0; }
     button:active { transform: translateY(1px); }
     button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-    button[aria-busy="true"] { cursor: progress; opacity: .75; }
 
     .privacy {
       margin-top: 14px;
@@ -147,34 +153,8 @@
       color: rgba(255,255,255,.55);
       text-align: center;
     }
-    .form-error {
-      margin-top: 14px;
-      font-size: 15px;
-      color: #ffb3a8;
-      text-align: center;
-    }
-    .form-error:empty { display: none; }
-
-    .success { display: none; }
-    .card.done form, .card.done .intro { display: none; }
-    .card.done .success { display: block; }
-    .success h1:focus { outline: none; }
-    .success p {
-      margin-top: 12px;
-      font-size: 17px;
-      line-height: 1.45;
-      color: rgba(255,255,255,.75);
-    }
-    .back {
-      display: inline-block;
-      margin-top: 28px;
-      font-size: 16px;
-      color: #fff;
-      text-decoration: underline;
-      text-decoration-color: rgba(255,255,255,.35);
-      text-underline-offset: 5px;
-    }
-    .back:hover { text-decoration-color: #fff; }
+    .privacy a { color: inherit; text-underline-offset: 3px; }
+    .privacy a:hover, .privacy a:focus-visible { color: #fff; }
 
     @media (max-width: 480px) {
       .card { padding: 28px 22px 24px; }
@@ -193,16 +173,11 @@
     </a>
 
     <div class="intro">
-      <h1>Request a stress test</h1>
-      <p class="lede">See how radiation could affect your model before it flies.</p>
+      <h1>Apply as a design partner</h1>
+      <p class="lede">Tell us about a workload where you’d like to replace a frontier model.</p>
     </div>
 
-    <!--
-      Backend: create a free form at https://formspree.io, then paste its
-      endpoint (e.g. https://formspree.io/f/abcdwxyz) into FORM_ENDPOINT below.
-      Until then, submissions are simulated locally so the flow can be tested.
-    -->
-    <form id="request-form" novalidate>
+    <form id="request-form" action="mailto:hello@ithillabs.com" method="post" enctype="text/plain">
       <div class="field">
         <label for="email">Work email</label>
         <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
@@ -218,25 +193,14 @@
       </div>
 
       <div class="field">
-        <label for="workload">What are you running in orbit? <span class="opt">(optional)</span></label>
-        <textarea id="workload" name="workload" rows="3"></textarea>
+        <label for="workload">Workload and current model <span class="opt">(optional)</span></label>
+        <textarea id="workload" name="workload" rows="3"
+                  placeholder="What task does your model handle, and how do you measure quality?"></textarea>
       </div>
 
-      <div class="hp" aria-hidden="true">
-        <label for="website">Leave this field empty</label>
-        <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
-      </div>
-
-      <button type="submit" id="submit">Request stress test</button>
-      <p class="form-error" id="form-error" role="alert"></p>
-      <p class="privacy">We'll only use this to contact you about your test.</p>
+      <button type="submit">Open email draft</button>
+      <p class="privacy">Send the draft from your email app or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.</p>
     </form>
-
-    <div class="success" role="status">
-      <h1 tabindex="-1" id="success-title">You're on the list.</h1>
-      <p>We'll email you within 2 business days to set up a short call.</p>
-      <a class="back" href="index.html">Back to home</a>
-    </div>
   </main>
 
   <script>
@@ -252,12 +216,9 @@
     // Escape closes the page too
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') location.href = 'index.html'; });
 
-    const FORM_ENDPOINT = ''; // ← paste your Formspree endpoint here
-
     const form = document.getElementById('request-form');
     const card = document.getElementById('card');
-    const btn = document.getElementById('submit');
-    const formError = document.getElementById('form-error');
+    form.noValidate = true;
 
     const rules = {
       email: (el) => {
@@ -285,50 +246,29 @@
       el.addEventListener('input', () => { if (shown.has(name)) check(name); });
     });
 
-    let sending = false;
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (sending) return;
-      formError.textContent = '';
-
       const results = Object.keys(rules).map(check);
       if (results.includes(false)) {
         form.querySelector('[aria-invalid="true"]').focus();
         return;
       }
 
-      // Honeypot filled → silently pretend success for bots
-      if (form.elements._gotcha.value) { showSuccess(); return; }
-
-      sending = true;
-      btn.setAttribute('aria-busy', 'true');
-      btn.textContent = 'Sending…';
-      try {
-        if (FORM_ENDPOINT) {
-          const res = await fetch(FORM_ENDPOINT, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' },
-          });
-          if (!res.ok) throw new Error('Request failed');
-        } else {
-          console.info('[demo] No FORM_ENDPOINT set; simulated submission:', Object.fromEntries(new FormData(form)));
-          await new Promise((r) => setTimeout(r, 600));
-        }
-        showSuccess();
-      } catch {
-        formError.textContent = "That didn't go through. Please try again.";
-      } finally {
-        sending = false;
-        btn.removeAttribute('aria-busy');
-        btn.textContent = 'Request stress test';
+      const { email, company, workload } = form.elements;
+      const lines = [
+        `Work email: ${email.value.trim()}`,
+        `Company: ${company.value.trim()}`,
+      ];
+      if (workload.value.trim()) {
+        lines.push('', 'Workload and current model:', workload.value.trim());
       }
-    });
 
-    function showSuccess() {
-      card.classList.add('done');
-      document.getElementById('success-title').focus();
-    }
+      const subject = encodeURIComponent('Ithil Labs design partner application');
+      const body = encodeURIComponent(lines.join('\r\n').replace(/\r?\n/g, '\r\n'));
+      const draft = document.createElement('a');
+      draft.href = `${form.action}?subject=${subject}&body=${body}`;
+      draft.click();
+    });
   </script>
 </body>
 </html>
