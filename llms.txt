@@ -8,6 +8,8 @@ Ithil Labs is currently accepting design partners: teams with an existing langua
 
 - [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
 - [Apply as a design partner](https://www.ithillabs.com/request.html): describe a workload where you'd like to replace a frontier model
+- [FAQ](https://www.ithillabs.com/faq.html): common questions about replacing frontier models with fine-tuned smaller models
+- [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model.html): checklist, when not to, and how to test before switching
 
 ## Facts
 

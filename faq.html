@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ · Ithil Labs</title>
+  <meta name="description" content="Answers about Ithil Labs: fine-tuning smaller open-weight language models to replace GPT or Claude on a specific workload, and how candidates are evaluated before deployment.">
+  <link rel="canonical" href="https://www.ithillabs.com/faq.html">
+  <meta property="og:url" content="https://www.ithillabs.com/faq.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="FAQ · Ithil Labs">
+  <meta property="og:description" content="Answers about fine-tuning smaller open-weight language models to replace GPT or Claude on a specific workload.">
+  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "https://www.ithillabs.com/faq.html",
+    "publisher": { "@type": "Organization", "@id": "https://www.ithillabs.com/#org", "name": "Ithil Labs", "url": "https://www.ithillabs.com/" },
+    "mainEntity": [
+      { "@type": "Question", "name": "What does Ithil Labs do?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company's existing workload so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out tasks before deployment." } },
+      { "@type": "Question", "name": "Why replace a frontier model with a smaller one?",
+        "acceptedAnswer": { "@type": "Answer", "text": "To lower inference cost on a task you run at volume. Frontier models are priced for general capability. A smaller model trained on your task can be much cheaper to run, and because it is open-weight you can host it where you choose." } },
+      { "@type": "Question", "name": "Is a fine-tuned small model as good as GPT or Claude?",
+        "acceptedAnswer": { "@type": "Answer", "text": "On broad, open-ended tasks, usually not. On a narrow, repeated task with clear examples, a fine-tuned smaller model can match a general frontier model. That is why Ithil Labs tests on held-out tasks and only recommends deploying when the candidate meets the workload's quality bar." } },
+      { "@type": "Question", "name": "What is the difference between post-training, fine-tuning and distillation?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Post-training is any training after a model's initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model's outputs. Ithil Labs uses these methods on examples from a company's own workload." } },
+      { "@type": "Question", "name": "How do you decide whether the smaller model is ready?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The candidate and your current frontier model are run on held-out tasks the candidate never saw in training, scored with your quality measure, and compared on inference cost. The candidate is deployed only if it meets the workload's quality requirements and lowers cost." } },
+      { "@type": "Question", "name": "Which workloads are a good fit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Narrow, repeated tasks that run at volume and have a measurable definition of quality, such as classification, extraction, routing, tagging or structured summarization. Open-ended chat and tasks whose requirements change often are usually a poor fit." } },
+      { "@type": "Question", "name": "What do I need to work with Ithil Labs?",
+        "acceptedAnswer": { "@type": "Answer", "text": "An existing language-model workload, examples of its inputs and outputs, and a clear way to measure quality. Apply as a design partner at https://www.ithillabs.com/request.html or email hello@ithillabs.com." } }
+    ]
+  }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      padding: 96px 16px 64px;
+      font-family: "Times New Roman", Times, serif;
+      color: #fff;
+      background: #0b1216 url("hero-mountains.png") center / cover no-repeat fixed;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 11, 14, .72);
+      pointer-events: none;
+    }
+    .close {
+      position: fixed; top: 22px; right: clamp(16px, 2.5vw, 40px); z-index: 2;
+      width: 44px; height: 44px; display: grid; place-items: center;
+      opacity: .4; transition: opacity .15s ease;
+    }
+    .close:hover, .close:focus-visible { opacity: .8; outline: none; }
+    .close:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 2px; }
+    .close::before, .close::after { content: ""; position: absolute; width: 14px; height: 1px; background: #fff; }
+    .close::before { transform: rotate(45deg); }
+    .close::after { transform: rotate(-45deg); }
+    .card {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 44px 44px 40px;
+      background: rgba(8, 14, 18, .78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .logo-link { display: block; width: fit-content; margin-bottom: 36px; }
+    .logo { display: block; height: 28px; width: auto; }
+    h1 { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; font-size: 44px; line-height: 1.05; }
+    .lede { margin-top: 12px; font-size: 18px; line-height: 1.45; color: rgba(255,255,255,.75); }
+    h2 { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; font-size: 26px; line-height: 1.15; margin-top: 36px; }
+    p { margin-top: 10px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.85); }
+    a { color: #fff; text-underline-offset: 3px; }
+    .cta { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); }
+    .cta a.button {
+      display: inline-block; margin-top: 16px; padding: 14px 20px; font-size: 18px;
+      color: #0b1216; background: #fff; text-decoration: none; transition: background .15s ease;
+    }
+    .cta a.button:hover { background: #e6eef0; }
+    @media (max-width: 520px) {
+      body { padding-top: 80px; }
+      .card { padding: 30px 22px 28px; }
+      h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="close" href="index.html" aria-label="Close and return home"></a>
+  <main class="card">
+    <a class="logo-link" href="index.html" aria-label="Ithil Labs home">
+      <img class="logo" src="logo-white.png" alt="Ithil Labs">
+    </a>
+
+    <h1>Frequently asked questions</h1>
+    <p class="lede">Ithil Labs fine-tunes smaller open-weight language models to replace expensive frontier models like GPT or Claude on a specific task, and verifies them on held-out tasks before deployment.</p>
+
+    <h2>What does Ithil Labs do?</h2>
+    <p>Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company’s existing workload so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out tasks before deployment.</p>
+
+    <h2>Why replace a frontier model with a smaller one?</h2>
+    <p>To lower inference cost on a task you run at volume. Frontier models are priced for general capability. A smaller model trained on your task can be much cheaper to run, and because it is open-weight you can host it where you choose.</p>
+
+    <h2>Is a fine-tuned small model as good as GPT or Claude?</h2>
+    <p>On broad, open-ended tasks, usually not. On a narrow, repeated task with clear examples, a fine-tuned smaller model can match a general frontier model. That is why we test on held-out tasks and only recommend deploying when the candidate meets the workload’s quality bar.</p>
+
+    <h2>What is the difference between post-training, fine-tuning and distillation?</h2>
+    <p>Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload.</p>
+
+    <h2>How do you decide whether the smaller model is ready?</h2>
+    <p>The candidate and your current frontier model are run on held-out tasks the candidate never saw in training, scored with your quality measure, and compared on inference cost. The candidate is deployed only if it meets the workload’s quality requirements and lowers cost.</p>
+
+    <h2>Which workloads are a good fit?</h2>
+    <p>Narrow, repeated tasks that run at volume and have a measurable definition of quality, such as classification, extraction, routing, tagging or structured summarization. Open-ended chat and tasks whose requirements change often are usually a poor fit. Our <a href="guide-replace-frontier-model.html">guide to replacing a frontier model</a> goes through the checklist.</p>
+
+    <h2>What do I need to work with Ithil Labs?</h2>
+    <p>An existing language-model workload, examples of its inputs and outputs, and a clear way to measure quality.</p>
+
+    <div class="cta">
+      <p>Running a frontier model on a narrow task? Test a smaller replacement.</p>
+      <a class="button" href="request.html">Apply as a design partner →</a>
+      <p>or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></p>
+    </div>
+  </main>
+</body>
+</html>
