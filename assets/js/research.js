@@ -13,6 +13,7 @@ document.querySelectorAll('[data-calc]').forEach((w) => {
   const update = () => {
     const reqs = Math.round(10 ** range.value / 1000) * 1000;
     out.textContent = reqs.toLocaleString('en-US');
+    range.style.setProperty('--fill', ((range.value - range.min) / (range.max - range.min)) * 100 + '%');
     range.setAttribute('aria-valuetext', reqs.toLocaleString('en-US') + ' requests a month');
     w.querySelectorAll('[data-rate]').forEach((el) => { el.textContent = money(el.dataset.rate * reqs / 1000); });
   };
