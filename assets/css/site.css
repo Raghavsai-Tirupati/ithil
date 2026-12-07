@@ -263,9 +263,11 @@ h1 .line, h2 .line { display: block; }
 }
 .person__name { margin-top: 22px; font-size: 28px; line-height: 1.15; }
 .person__school { margin-top: 4px; font-size: 15px; color: var(--teal); }
-.person__bio { margin-top: 14px; color: var(--muted); font-size: 16px; }
+.person__roles { margin: 16px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 16px; }
+.person__roles li { padding: 9px 0; border-top: 1px solid var(--line); }
+.person__roles li:last-child { border-bottom: 1px solid var(--line); }
 .person__links { margin-top: 14px; display: flex; gap: 18px; font-size: 15px; }
-.team--compact .person__bio, .team--compact .person__links { display: none; }
+.team--compact .person__roles, .team--compact .person__links { display: none; }
 
 /* Closing call to action */
 .closer { text-align: left; }
