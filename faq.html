@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ · Ithil Labs</title>
+  <meta name="description" content="Answers about Ithil Labs: fine-tuning smaller open-weight models to replace GPT or Claude on a specific workload, how pilots work, and what happens after.">
+  <link rel="canonical" href="https://www.ithillabs.com/faq">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/faq">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="FAQ · Ithil Labs">
+  <meta property="og:description" content="Answers about Ithil Labs: fine-tuning smaller open-weight models to replace GPT or Claude on a specific workload, how pilots work, and what happens after.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og/faq.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FAQ · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ · Ithil Labs">
+  <meta name="twitter:description" content="Answers about Ithil Labs: fine-tuning smaller open-weight models to replace GPT or Claude on a specific workload, how pilots work, and what happens after.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og/faq.jpg">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Ithil Labs do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We post-train (fine-tune) smaller open-weight language models on a company’s existing workload and build the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why replace a frontier model with a smaller one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because it’s open-weight you can run it where you choose instead of depending on one provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a fine-tuned small model as good as GPT or Claude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That’s why we test on held-out work and only recommend going live when it meets your bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does a pilot work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A pilot runs for one month. You cover the compute. We train a smaller model on your workload and set up the system around it, and your team tests it on real work against what you use today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after the pilot?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a pilot cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "During the pilot you pay for the compute it uses. The flat purchase price or lease depends on the workload, and we agree on it with you before the pilot starts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which workloads are a good fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Narrow, repeated tasks that run at steady volume and have a clear measure of quality, such as classification, extraction, routing, tagging or structured summaries. Open-ended chat and tasks whose requirements change every week are usually a poor fit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between post-training, fine-tuning and distillation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do we need to get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Start at ithillabs.com/request or email hello@ithillabs.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/approach">Approach</a></li>
+          <li><a href="/use-cases">Use cases</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq" aria-current="page">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/request">Start a pilot</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Questions, answered</h1>
+        <p class="lede">What we do, how pilots work, and when a smaller model is the right call.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap"><div class="faq">
+        <details>
+          <summary>What does Ithil Labs do?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>We post-train (fine-tune) smaller open-weight language models on a company’s existing workload and build the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live.</p></div>
+        </details>
+        <details>
+          <summary>Why replace a frontier model with a smaller one?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because it’s open-weight you can run it where you choose instead of depending on one provider.</p></div>
+        </details>
+        <details>
+          <summary>Is a fine-tuned small model as good as GPT or Claude?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That’s why we test on held-out work and only recommend going live when it meets your bar.</p></div>
+        </details>
+        <details>
+          <summary>How does a pilot work?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>A pilot runs for one month. You cover the compute. We train a smaller model on your workload and set up the system around it, and your team tests it on real work against what you use today.</p></div>
+        </details>
+        <details>
+          <summary>What happens after the pilot?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today.</p></div>
+        </details>
+        <details>
+          <summary>What does a pilot cost?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>During the pilot you pay for the compute it uses. The flat purchase price or lease depends on the workload, and we agree on it with you before the pilot starts.</p></div>
+        </details>
+        <details>
+          <summary>Which workloads are a good fit?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>Narrow, repeated tasks that run at steady volume and have a clear measure of quality, such as classification, extraction, routing, tagging or structured summaries. Open-ended chat and tasks whose requirements change every week are usually a poor fit.</p></div>
+        </details>
+        <details>
+          <summary>What is the difference between post-training, fine-tuning and distillation?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload.</p></div>
+        </details>
+        <details>
+          <summary>What do we need to get started?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Start at ithillabs.com/request or email hello@ithillabs.com.</p></div>
+        </details>
+      </div></div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/approach">Approach</a></li>
+            <li><a href="/use-cases">Use cases</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

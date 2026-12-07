@@ -1,0 +1,641 @@
+"""Generate the Ithil Labs static pages with a shared header, footer and head.
+
+Edit content here, then run from the repo root:  python3 tools/build.py
+Preview locally:                                 python3 tools/serve.py   (http://localhost:4321)
+Writes every *.html page and sitemap.xml. llms.txt and assets are edited by hand."""
+import json, sys, pathlib, html, re
+
+ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
+HERE = pathlib.Path(__file__).parent
+SITE = "https://www.ithillabs.com"
+PAGES = []  # filled by page(); used for sitemap.xml
+UPDATED = "2026-12-07"
+
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "url": f"{SITE}/",
+       "logo": f"{SITE}/logo.png", "email": "hello@ithillabs.com",
+       "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+       "knowsAbout": ["language model post-training", "LLM fine-tuning", "model distillation",
+                      "open-weight language models", "LLM evaluation", "AI automation", "inference cost reduction"]}
+
+ARROW = '<span class="arrow" aria-hidden="true">→</span>'
+CHECK = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CROSS = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
+PLUS = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+
+NAV = [("approach.html", "Approach"), ("use-cases.html", "Use cases"), ("pilots.html", "Pilots"), ("team.html", "Team"), ("faq.html", "FAQ")]
+
+def header(current, overlay=False):
+    links = "\n".join(
+        f'          <li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+    cls = "site-header site-header--overlay" if overlay else "site-header"
+    return f'''  <a class="skip" href="#main">Skip to content</a>
+  <header class="{cls}">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+{links}
+        </ul>
+        <a class="btn" href="request.html">Start a pilot</a>
+      </nav>
+    </div>
+  </header>'''
+
+FOOTER = '''  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="approach.html">Approach</a></li>
+            <li><a href="use-cases.html">Use cases</a></li>
+            <li><a href="pilots.html">Pilots</a></li>
+            <li><a href="team.html">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="request.html">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>'''
+
+def head(path, title, desc, schema=None, og_type="website"):
+    url = f"{SITE}/" if path == "index.html" else f"{SITE}/{path[:-5]}"
+    slug = path[:-5]
+    has_og = (ROOT / "assets/img/og" / f"{slug}.jpg").exists()
+    og = f"{SITE}/assets/img/og/{slug}.jpg" if has_og else f"{SITE}/assets/img/og.jpg"
+    og_h = 630 if has_og else 750
+    graph = [ORG] + (schema or [])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
+    t, d = html.escape(title), html.escape(desc)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{t}</title>
+  <meta name="description" content="{d}">
+  <link rel="canonical" href="{url}">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="{url}">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="{t}">
+  <meta property="og:description" content="{d}">
+  <meta property="og:image" content="{og}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="{og_h}">
+  <meta property="og:image:alt" content="{t}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{t}">
+  <meta name="twitter:description" content="{d}">
+  <meta name="twitter:image" content="{og}">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{ld}
+  </script>
+</head>'''
+
+def page(path, title, desc, body, current=None, schema=None, og_type="website", overlay=False):
+    out = f"{head(path, title, desc, schema, og_type)}\n<body>\n{header(current, overlay)}\n{body}\n{FOOTER}\n</body>\n</html>\n"
+    out = re.sub(r'href="/?([a-z0-9-]+)\.html(#[a-z0-9-]+)?"', r'href="/\1\2"', out)
+    out = out.replace('href="/index"', 'href="/"')
+    (ROOT / path).write_text(out)
+    if path != "404.html":
+        PAGES.append(path)
+
+def closer(heading="<span class=\"line\">Running a frontier model?</span> <em class=\"line\">Test a smaller replacement.</em>",
+           lede="Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like."):
+    return f'''    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2>{heading}</h2>
+        <p class="lede">{lede}</p>
+        <div class="btn-row">
+          <a class="btn" href="request.html">Start a pilot {ARROW}</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>'''
+
+# ---------------------------------------------------------------- team data
+TEAM = [
+    dict(name="Shivam Kanodia", initials="SK", photo="/assets/img/team/shivam.webp",
+         school="Industrial Eng. + M.S. Finance, Texas A&amp;M",
+         roles=['Incoming Commercial S&amp;O Intern @ Zipline', 'SWE @ Matic', 'Analyst @ Legends'],
+         links=[("LinkedIn", "https://www.linkedin.com/in/shivamkanodia19/")]),
+    dict(name="Amritaraj Nair", initials="AN", photo="/assets/img/team/amrit.webp",
+         school="Computer Science + Math, Texas A&amp;M",
+         roles=['SWE @ Matic', 'SWE @ MagNet Agents', 'CTO @ ClinicalHours'],
+         links=[("LinkedIn", "https://www.linkedin.com/in/amritnair1/"), ("GitHub", "https://github.com/amritnair")]),
+    dict(name="Raghavsai Tirupati", initials="RT", photo="/assets/img/team/raghav.webp",
+         school="Computer Science + Applied Math, Texas A&amp;M",
+         roles=['Incoming MLE Intern @ Gulfstream', 'Founding SWE @ Althais (Antler)', 'SWE @ Brinks Home'],
+         links=[("LinkedIn", "https://www.linkedin.com/in/raghavsait/"), ("GitHub", "https://github.com/Raghavsai-Tirupati")]),
+]
+
+def person(p, compact=False, hl="h3"):
+    img = (f'<img src="{p["photo"]}" alt="{p["name"]}" width="560" height="560" loading="lazy" decoding="async">' if p["photo"]
+           else f'<span class="person__initials" aria-hidden="true">{p["initials"]}</span>')
+    links = " ".join(f'<a class="link" href="{u}" rel="noopener">{t}</a>' for t, u in p["links"])
+    return f'''        <article class="person">
+          <div class="person__photo">{img}</div>
+          <{hl} class="person__name">{p["name"]}</{hl}>
+          <p class="person__school">{p["school"]}</p>
+          <ul class="person__roles">{"".join(f"<li>{r}</li>" for r in p["roles"])}</ul>
+          <p class="person__links">{links}</p>
+        </article>'''
+
+def team_grid(compact=False, hl="h3"):
+    cls = "team team--compact" if compact else "team"
+    return f'      <div class="{cls}">\n' + "\n".join(person(p, compact, hl) for p in TEAM) + "\n      </div>"
+
+def crew():
+    items = "\n".join(f'''            <li><img src="{p["photo"]}" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>{p["name"]}</strong>{p["roles"][0]}</span></li>''' for p in TEAM)
+    return f'          <ul class="crew">\n{items}\n          </ul>'
+
+# ---------------------------------------------------------------- FAQ data
+FAQ = [
+    ("What does Ithil Labs do?",
+     "We post-train (fine-tune) smaller open-weight language models on a company’s existing workload and build the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live."),
+    ("Why replace a frontier model with a smaller one?",
+     "Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because it’s open-weight you can run it where you choose instead of depending on one provider."),
+    ("Is a fine-tuned small model as good as GPT or Claude?",
+     "On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That’s why we test on held-out work and only recommend going live when it meets your bar."),
+    ("How does a pilot work?",
+     "A pilot runs for one month. You cover the compute. We train a smaller model on your workload and set up the system around it, and your team tests it on real work against what you use today."),
+    ("What happens after the pilot?",
+     "If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today."),
+    ("What does a pilot cost?",
+     "During the pilot you pay for the compute it uses. The flat purchase price or lease depends on the workload, and we agree on it with you before the pilot starts."),
+    ("Which workloads are a good fit?",
+     "Narrow, repeated tasks that run at steady volume and have a clear measure of quality, such as classification, extraction, routing, tagging or structured summaries. Open-ended chat and tasks whose requirements change every week are usually a poor fit."),
+    ("What is the difference between post-training, fine-tuning and distillation?",
+     "Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload."),
+    ("What do we need to get started?",
+     "Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Start at ithillabs.com/request or email hello@ithillabs.com."),
+]
+
+# ================================================================= HOME
+home = f'''  <main id="main">
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__body">
+        <h1><span class="line">Smaller models.</span> <em class="line">Tuned for your task.</em></h1>
+        <p class="lede">We replace expensive frontier models with smaller open-weight models trained on your own workload, and we prove they hold up before anything ships.</p>
+        <div class="btn-row">
+          <a class="btn" href="request.html">Start a pilot {ARROW}</a>
+          <a class="btn btn--ghost" href="approach.html">How it works</a>
+        </div>
+      </div>
+      <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Now taking pilot partners</div>
+    </section>
+
+    <section class="section" id="what-we-do">
+      <div class="wrap statement">
+        <h2>Most AI in production does one job, <em>over and over.</em></h2>
+        <div class="prose">
+          <p>Frontier models are priced to do anything. We train a smaller open-weight model on the work yours already does, build what it needs to run, and only switch you over once it matches on work it has never seen.</p>
+          <p><a class="link" href="approach.html">Our approach</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="pilots">
+      <div class="wrap">
+        <h2 class="terms">Pilots run for one month. <span>You cover the compute, we build the model and the system around it, and your team tests it on real work.</span> If it earns its place, buy it outright or lease it from us.</h2>
+        <p class="after-terms"><a class="link" href="pilots.html">How pilots work</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="fit">
+      <div class="wrap split">
+        <h2>Where it fits</h2>
+        <div class="prose">
+          <p class="fit-line">Narrow tasks that repeat at volume and have a clear right answer: sorting tickets, pulling fields from documents, routing messages, writing structured summaries.</p>
+          <p><a class="link" href="guide-replace-frontier-model.html">Guide to replacing a frontier model</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="team">
+      <div class="wrap split">
+        <h2>Who we are</h2>
+        <div>
+{crew()}
+          <p style="margin-top:28px"><a class="link" href="team.html">Meet the team</a></p>
+        </div>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+page("index.html", "Ithil Labs · Smaller language models, tuned for your task",
+     "Ithil Labs fine-tunes smaller open-weight language models on your workload to replace costly frontier models like GPT or Claude, verified before deployment.",
+     home, schema=[
+        {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Ithil Labs", "publisher": {"@id": f"{SITE}/#org"}},
+        {"@type": "Service", "@id": f"{SITE}/#service", "name": "Task-specific language model post-training",
+         "serviceType": "LLM fine-tuning, distillation, evaluation and automation", "provider": {"@id": f"{SITE}/#org"},
+         "description": "A one-month pilot in which Ithil Labs post-trains a smaller open-weight model on a company's workload, builds the system around it and tests it against the current frontier model. Afterwards the client can buy the system for a flat fee or lease it.",
+         "areaServed": "Worldwide"}], overlay=True)
+
+# ================================================================= APPROACH
+approach = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Smaller models, <em>proven on your own work.</em></h1>
+        <p class="lede">Task-specific models, and the systems that run them, measured against what you use today.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <h2>Why smaller</h2>
+          <div class="prose">
+            <p>A frontier model charges for range you never use. A smaller model trained on your one task can match it there, cost far less to run, and stay wherever you put it, with your data in your own environment.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>What we build</h2>
+          <div class="prose">
+            <p>The model, and everything it needs to do real work: the pipeline that feeds it, the tests that check it, and the automation that fits it into how your team already works.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>How we decide</h2>
+          <div class="prose">
+            <p>Before training, we agree with you on what good looks like. At the end, both models run on real work the new one has never seen. The results decide whether it goes live, not our opinion.</p>
+            <p><a class="link" href="pilots.html">How pilots work</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+page("approach.html", "Approach · Ithil Labs",
+     "How Ithil Labs builds task-specific language models: post-training smaller open-weight models on your workload, building the system around them, and testing against your current model before going live.",
+     approach, current="approach.html")
+
+# ================================================================= PILOTS
+pilots = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>One month to <em>find out.</em></h1>
+        <p class="lede">Every engagement starts with a pilot, so you see it work before you commit.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2 class="terms">You cover a month of compute. <span>We train a smaller model on your workload and build the system around it.</span> Your team uses it on real work, next to what you run today.</h2>
+      </div>
+    </section>
+
+    <section class="section section--ink">
+      <div class="wrap">
+        <h2 class="options__title">Then keep it your way.</h2>
+        <div class="options">
+          <div><h3>Buy it</h3><p>One flat fee. The system is yours to run wherever you like.</p></div>
+          <div><h3>Lease it</h3><p>A recurring fee, and we keep it running for you.</p></div>
+        </div>
+        <p class="options__note">Pricing depends on the workload. We agree on it with you before the pilot starts, and if the system isn’t right, you keep what you have.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>What we need from you</h2>
+        <div class="prose">
+          <p>Examples of the work, a way to tell a good output from a bad one, and one person who knows the workload.</p>
+        </div>
+      </div>
+    </section>
+
+{closer(heading="<span class=\"line\">Have a workload in mind?</span> <em class=\"line\">Let’s scope a pilot.</em>")}
+  </main>'''
+page("pilots.html", "Pilots · Ithil Labs",
+     "Ithil Labs pilots run for one month: you cover compute, we train a smaller model and system on your workload, you test it, then buy it for a flat fee or lease it.",
+     pilots, current="pilots.html")
+
+# ================================================================= TEAM
+founders = [{"@type": "Person", "name": p["name"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Texas A&M University"},
+             "sameAs": [u for _, u in p["links"]], "worksFor": {"@id": f"{SITE}/#org"}} for p in TEAM]
+team = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>The team</h1>
+        <p class="lede">Ithil Labs is built by three engineers at Texas A&amp;M. We’ve built AI that physicians use at Matic, and data systems for startups in legal tech and clinic billing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+{team_grid(hl="h2")}
+      </div>
+    </section>
+
+{closer(heading="<span class=\"line\">Want to work with us?</span> <em class=\"line\">Start with a pilot.</em>", lede="Tell us about the workload, and we’ll get back to you about next steps.")}
+  </main>'''
+page("team.html", "Team · Ithil Labs",
+     "Meet the Ithil Labs team: Shivam Kanodia, Amritaraj Nair and Raghavsai Tirupati, engineers at Texas A&M building task-specific language models.",
+     team, current="team.html", schema=[{"@type": "AboutPage", "url": f"{SITE}/team", "about": {"@id": f"{SITE}/#org"}, "mentions": founders}])
+
+# ================================================================= FAQ
+faq_items = "\n".join(
+    f'''        <details>
+          <summary>{html.escape(q)}{PLUS}</summary>
+          <div><p>{html.escape(a)}</p></div>
+        </details>''' for q, a in FAQ)
+faq = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Questions, answered</h1>
+        <p class="lede">What we do, how pilots work, and when a smaller model is the right call.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap"><div class="faq">
+{faq_items}
+      </div></div>
+    </section>
+
+{closer()}
+  </main>'''
+page("faq.html", "FAQ · Ithil Labs",
+     "Answers about Ithil Labs: fine-tuning smaller open-weight models to replace GPT or Claude on a specific workload, how pilots work, and what happens after.",
+     faq, current="faq.html", schema=[{"@type": "FAQPage", "url": f"{SITE}/faq", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}])
+
+# ================================================================= GUIDE
+guide_title = "When to replace GPT or Claude with a smaller fine-tuned model"
+guide_desc = "A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching."
+guide = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>{guide_title}</h1>
+        <p class="lede">A smaller open-weight model fine-tuned on your task can replace a frontier model when the task is narrow, repeated, high-volume and measurable. If any of those is missing, keep the frontier model. Either way, test the replacement on held-out examples before you switch.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta">Ithil Labs · Updated December 7, 2026</p>
+
+          <h2>The short answer</h2>
+          <p>Frontier models like GPT, Claude and Gemini are built to handle almost anything, and their price reflects that. Most production workloads don’t need almost anything. They need one job done the same way thousands or millions of times. For that kind of job, a smaller model trained on examples of the job is often enough, and it is much cheaper to run.</p>
+
+          <h2>Is your workload a good candidate?</h2>
+          <ol>
+            <li><strong>It’s one narrow task.</strong> Classification, extraction, routing, tagging, structured summarization or a fixed transformation. Not open-ended conversation.</li>
+            <li><strong>It runs at volume.</strong> Inference spend is a real line item, so a lower cost per request adds up. Low-volume tasks rarely repay the effort.</li>
+            <li><strong>You can measure quality.</strong> You have labeled examples, a scoring rubric or an existing evaluation that tells you whether an output is right.</li>
+            <li><strong>You have examples.</strong> Logged inputs and outputs from the current model, or examples you can label, to train on and to hold out for testing.</li>
+            <li><strong>The task is stable.</strong> Requirements don’t change every week. A trained model learns the task as it was when the examples were collected.</li>
+          </ol>
+          <p>Latency, privacy and vendor independence are extra reasons to switch. An open-weight model can run on infrastructure you choose.</p>
+
+          <h2>When not to replace your frontier model</h2>
+          <ul>
+            <li>The task needs broad world knowledge or open-ended reasoning across many topics.</li>
+            <li>You have no reliable way to tell a good output from a bad one.</li>
+            <li>Volume is low enough that the frontier bill doesn’t matter.</li>
+            <li>The prompt and requirements are still changing quickly.</li>
+          </ul>
+
+          <h2>How to test a replacement before switching</h2>
+          <ol>
+            <li><strong>Hold out a test set.</strong> Set aside real workload examples that the smaller model never sees during training.</li>
+            <li><strong>Score both models the same way.</strong> Run your current frontier model and the candidate on the held-out set, and score both with your quality measure.</li>
+            <li><strong>Compare cost per request.</strong> Include hosting and serving, not just token prices.</li>
+            <li><strong>Set the bar first.</strong> Decide what quality is acceptable before you see the results, and go live only if the candidate meets it and costs less.</li>
+          </ol>
+
+          <h2>Post-training, fine-tuning and distillation</h2>
+          <p><strong>Post-training</strong> is any training after a model’s initial pre-training. <strong>Fine-tuning</strong> on examples of your task is one form of it. <strong>Distillation</strong> trains a smaller model on a larger model’s outputs, which is a natural fit when a frontier model is already doing the job.</p>
+
+          <h2>How Ithil Labs does this</h2>
+          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. Engagements start with a <a class="link" href="pilots.html">one-month pilot</a>. See the <a class="link" href="faq.html">FAQ</a> for more.</p>
+        </article>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+page("guide-replace-frontier-model.html", f"{guide_title} · Ithil Labs", guide_desc, guide, og_type="article", schema=[{
+    "@type": "Article", "headline": guide_title, "description": guide_desc,
+    "url": f"{SITE}/guide-replace-frontier-model", "datePublished": "2026-12-06", "dateModified": UPDATED,
+    "image": f"{SITE}/assets/img/og.jpg", "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"},
+    "about": ["LLM fine-tuning", "model distillation", "inference cost reduction", "open-weight language models"]}])
+
+# ================================================================= CONTACT (request.html)
+contact = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Start a pilot</h1>
+        <p class="lede">Tell us about a workload where you’d like to replace a frontier model. We’ll follow up to set up a short call.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap form-grid">
+        <form class="form" id="pilot-form" action="/api/pilot" method="post" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error">
+            <p class="error" id="company-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="workload">What does your model do today? <span class="opt">(optional)</span></label>
+            <textarea id="workload" name="workload" placeholder="The task, the model you use, and how you judge a good output."></textarea>
+          </div>
+          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit">Send {ARROW}</button>
+          <p class="note" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="contact-aside">
+          <h2 class="h3" style="font-size:30px">Prefer email?</h2>
+          <p class="lede" style="font-size:18px;margin-top:14px">Write to us directly. A sentence or two about the workload is plenty to start.</p>
+          <dl>
+            <div><dt>Email</dt><dd><a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></dd></div>
+            <div><dt>How pilots work</dt><dd><a class="link" href="pilots.html">One month, then buy or lease</a></dd></div>
+            <div><dt>Common questions</dt><dd><a class="link" href="faq.html">FAQ</a></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {{
+      const form = document.getElementById('pilot-form');
+      const rules = {{
+        name: (el) => el.value.trim() ? '' : 'Enter your name.',
+        email: (el) => !el.value.trim() ? 'Enter your work email.' : (!/^\\S+@\\S+\\.\\S+$/.test(el.value.trim()) ? 'Enter an email like name@company.com.' : ''),
+        company: (el) => el.value.trim() ? '' : 'Enter your company name.',
+      }};
+      const shown = new Set();
+      const check = (name) => {{
+        const el = form.elements[name];
+        const msg = rules[name](el);
+        document.getElementById(name + '-error').textContent = msg;
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        msg ? shown.add(name) : shown.delete(name);
+        return !msg;
+      }};
+      Object.keys(rules).forEach((name) => {{
+        const el = form.elements[name];
+        el.addEventListener('blur', () => {{ if (el.value.trim() || shown.has(name)) check(name); }});
+        el.addEventListener('input', () => {{ if (shown.has(name)) check(name); }});
+      }});
+      form.addEventListener('submit', (e) => {{
+        e.preventDefault();
+        const ok = Object.keys(rules).map(check);
+        if (ok.includes(false)) {{ form.querySelector('[aria-invalid="true"]').focus(); return; }}
+        const f = form.elements;
+        const btn = form.querySelector('button[type="submit"]');
+        const status = document.getElementById('form-status');
+        const data = {{ name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), workload: f.workload.value.trim(), website: f.website.value }};
+        btn.disabled = true; status.textContent = 'Sending…';
+        fetch('/api/pilot', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: JSON.stringify(data) }})
+          .then((r) => {{ if (!r.ok) throw new Error(); form.innerHTML = '<h2 class="h3" style="font-size:30px">Thanks, ' + data.name.replace(/[<>&"]/g, '') + '.</h2><p class="lede" style="font-size:18px;margin-top:14px">We have your note and will reply by email.</p>'; }})
+          .catch(() => {{ btn.disabled = false; status.innerHTML = 'That didn’t send. Please email us at <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.'; }});
+      }});
+    }})();
+  </script>'''
+page("request.html", "Start a pilot · Ithil Labs",
+     "Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.",
+     contact, current="request.html", schema=[{"@type": "ContactPage", "url": f"{SITE}/request", "about": {"@id": f"{SITE}/#org"}}])
+
+# ================================================================= USE CASES
+use_cases = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Where a smaller model <em>pays off.</em></h1>
+        <p class="lede">Narrow work that repeats at volume. These are the places we see it most.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split" id="healthcare">
+          <h2>Clinics and health systems</h2>
+          <div class="prose">
+            <p class="fit-line">Sorting patient messages, drafting replies for staff to review, and pulling fields from notes for billing.</p>
+            <p>Our team has built AI that physicians use at Matic and agents for clinic billing at Althais.</p>
+          </div>
+        </div>
+        <div class="split" id="legal">
+          <h2>Legal</h2>
+          <div class="prose">
+            <p class="fit-line">Reading intake forms, extracting parties and dates from documents, and routing matters to the right team.</p>
+            <p>We’ve built data pipelines and LLM tooling for legal tech at MagNet Agents.</p>
+          </div>
+        </div>
+        <div class="split" id="support">
+          <h2>Support and operations</h2>
+          <div class="prose">
+            <p class="fit-line">Tagging and routing tickets, summarizing conversations into a fixed format, and checking outputs against a policy.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>Not on the list?</h2>
+          <div class="prose">
+            <p>If the task is narrow, repeats, and has a clear right answer, it’s worth a look. <a class="link" href="guide-replace-frontier-model.html">How to tell</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+page("use-cases.html", "Use cases · Ithil Labs",
+     "Where Ithil Labs replaces frontier models with smaller fine-tuned ones: patient message triage and billing extraction for clinics, legal intake and document extraction, and support ticket routing.",
+     use_cases, current="use-cases.html")
+
+# ================================================================= PRIVACY
+privacy = f'''  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Privacy</h1>
+        <p class="lede">The short version: we only collect what you send us, and we only use it to talk to you about working together.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta">Last updated December 7, 2026</p>
+          <h2>What we collect</h2>
+          <p>When you contact us by email or through the pilot form, we receive what you choose to send: usually your name, work email, company and a description of your workload. The pilot form doesn’t store anything on this website; it opens an email in your own mail app.</p>
+          <p>This site doesn’t use analytics or advertising cookies. Like most websites, our hosting provider (Vercel) keeps standard server logs, such as IP addresses and the pages requested, to run and secure the site.</p>
+          <h2>How we use it</h2>
+          <p>We use what you send to reply to you, understand your workload and scope a pilot. We don’t sell your information or share it with anyone for marketing.</p>
+          <h2>Data from pilots</h2>
+          <p>Any data you share during a pilot is covered by the agreement we sign with you for that pilot, which sets out how it’s stored, used and deleted.</p>
+          <h2>Your choices</h2>
+          <p>To see, correct or delete what we have about you, email <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.</p>
+        </article>
+      </div>
+    </section>
+  </main>'''
+page("privacy.html", "Privacy · Ithil Labs", "How Ithil Labs handles the information you send us.", privacy)
+
+# ================================================================= 404
+notfound = f'''  <main id="main">
+    <section class="page-head" style="border-bottom:0;min-height:60vh">
+      <div class="wrap">
+        <h1>Nothing up here <em>but sky.</em></h1>
+        <p class="lede">That page doesn’t exist, or it moved.</p>
+        <div class="btn-row" style="margin-top:36px">
+          <a class="btn" href="/">Back to home {ARROW}</a>
+          <a class="link" href="faq.html">Read the FAQ</a>
+        </div>
+      </div>
+    </section>
+  </main>'''
+page("404.html", "Page not found · Ithil Labs", "This page doesn’t exist.", notfound)
+# ================================================================= SITEMAP
+urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{UPDATED}</lastmod></url>" for p in PAGES)
+(ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+print("built", len(PAGES), "pages")
