@@ -178,7 +178,7 @@
         <article class="article">
           <p class="meta">Research 002 · <time datetime="2026-12-07">December 7, 2026</time></p>
 <aside class="tldr" aria-labelledby="tldr-h">
-  <h2 id="tldr-h">The short version</h2>
+  <h2 id="tldr-h">TL;DR</h2>
   <ul>
     <li>We trained a small, cheap AI model to do one job: read a conversation, choose the right action (a “tool”), and fill in its details.</li>
     <li>On tools it had never seen, it was right 95.7% of the time. That is level with the two best large models we tested, and far ahead of the same small model given instructions alone (67.7%).</li>
@@ -187,7 +187,7 @@
 </aside>
 
 <details class="glossary">
-  <summary>New to this? Key terms in plain English</summary>
+  <summary>Key terms in plain English</summary>
   <dl>
     <dt>Frontier model</dt><dd>The largest, most capable models sold by AI labs through an API, such as Claude Opus or Gemini.</dd>
     <dt>Open-weight model</dt><dd>A model whose files you can download and run on your own hardware. Qwen3-4B has about 4 billion parameters, small by today’s standards.</dd>
@@ -200,30 +200,6 @@
     <dt>95% interval</dt><dd>The range we are 95% confident the true number sits in. Narrow means precise.</dd>
   </dl>
 </details>
-
-<div class="widget" data-switch>
-  <p class="kicker">See the task</p>
-  <h3>What the model is asked to do</h3>
-  <p>The model sees a conversation and a list of tools it may call. It must answer with exactly one tool and the right details, or a plain reply when no tool is needed.</p>
-  <div class="example">
-    <div class="msg"><span class="who">User</span>Can you book a table for two at Sushi Zen in New York, tomorrow at 7pm?</div>
-    <div class="msg"><span class="who">Tools available</span><code>FindRestaurants</code> (read-only: looks things up) · <code>ReserveRestaurant</code> (transactional: makes a booking)</div>
-    <div class="call"><span class="who">Model’s answer</span><code>ReserveRestaurant(restaurant="Sushi Zen", city="<mark class="diff">NYC</mark>", party_size=2, time="19:00")</code></div>
-  </div>
-  <div class="seg" role="group" aria-label="Scoring rule">
-    <button type="button" aria-pressed="true" data-for="strict">Strict scoring</button>
-    <button type="button" aria-pressed="false" data-for="lenient">Lenient scoring</button>
-  </div>
-  <div data-panel="strict">
-    <p><span class="verdict no">Counted wrong</span></p>
-    <p>The expected answer says “New York”, and strict scoring wants that exact text. Writing “NYC” fails the whole turn.</p>
-  </div>
-  <div data-panel="lenient" hidden>
-    <p><span class="verdict yes">Counted right</span></p>
-    <p>The dataset lists “NYC” as an accepted alternative, so lenient scoring passes it. This is the fairer way to compare with frontier models, which were never taught the dataset’s spellings.</p>
-  </div>
-  <p class="note">An illustrative example in the style of the dataset, not an actual test item.</p>
-</div>
 
 <figure class="figure">
   <svg viewBox="0 0 760 300" role="img" aria-labelledby="f1t f1d">
@@ -243,6 +219,14 @@
 
 <h2>Why we ran it</h2>
 <p>A lot of production language-model traffic is one narrow job repeated: read a conversation, pick the right tool, fill in its arguments. Teams send it to a frontier model because that works on day one. We wanted to know whether a 4B open-weight model, trained on examples of that one job, can do it as well on tools it has never seen, and what that costs.</p>
+<figure class="figure">
+  <div class="example">
+    <p class="msg"><span class="who">User</span>Can you book a table for two at Sushi Zen in New York, tomorrow at 7pm?</p>
+    <p class="msg"><span class="who">Tools available</span><code>FindRestaurants</code> (read-only: looks things up) · <code>ReserveRestaurant</code> (transactional: makes a booking)</p>
+    <p class="msg call"><span class="who">Model’s answer</span><code>ReserveRestaurant(restaurant="Sushi Zen", city="<mark class="diff">NYC</mark>", party_size=2, time="19:00")</code></p>
+  </div>
+  <figcaption><strong>What the task looks like</strong> (an illustration in the style of the dataset, not an actual test item). The model must pick one tool and fill in its details. Here it wrote “NYC”. Strict scoring marks the whole turn wrong, because the expected answer says “New York”. Lenient scoring accepts it, because the dataset lists “NYC” as an alternative. Lenient is the fair way to compare with frontier models, which were never taught the dataset’s spellings.</figcaption>
+</figure>
 
 <h2>What we found</h2>
 <ol>
@@ -253,9 +237,7 @@
 </ol>
 
 <h2>Full results</h2>
-<div class="widget" data-switch>
-  <p class="kicker">Explore the results</p>
-  <h3>How each model did</h3>
+<figure class="figure" data-switch>
   <div class="seg" role="group" aria-label="Which result to show">
     <button type="button" aria-pressed="false" data-for="seen">Tools it trained on</button>
     <button type="button" aria-pressed="true" data-for="unseen">Tools it never saw</button>
@@ -303,79 +285,60 @@
       <li><span class="name">Qwen3-4B, best prompt</span><span class="bar" style="--v:85.8" aria-hidden="true"></span><span class="val">10.3%</span></li>
     </ul>
   </div>
-  <p class="note">Strict accuracy. Claude Opus 5.5 and Gemini 4 Carbon ran on a 1,500-turn paired subset; the others on all 3,000 test turns.</p>
-  <details class="more-data">
-    <summary>See the full table with 95% intervals</summary>
-    <div class="table-scroll">
-    <table class="data">
-      <thead><tr><th>Model</th><th class="n">Seen tools</th><th class="n">Unseen tools</th><th class="n">Wrong transactional calls</th></tr></thead>
-      <tbody>
-        <tr class="ours"><td>Qwen3-4B, fine-tuned</td><td class="n">97.2 (96.2–97.9)</td><td class="n">95.7 (94.6–96.6)</td><td class="n">0.7%</td></tr>
-        <tr><td>Qwen3-14B, fine-tuned</td><td class="n">97.9</td><td class="n">96.9</td><td class="n">0.3%</td></tr>
-        <tr><td>Gemini 4 Carbon</td><td class="n">92.4</td><td class="n">87.0</td><td class="n">1.0%</td></tr>
-        <tr><td>Claude Opus 5.5</td><td class="n">91.0</td><td class="n">84.5</td><td class="n">1.8%</td></tr>
-        <tr><td>GPT-6.2-sol</td><td class="n">85.1</td><td class="n">79.6</td><td class="n">1.8%</td></tr>
-        <tr><td>Gemini 3.5 Flash-Lite</td><td class="n">81.9</td><td class="n">72.3</td><td class="n">4.9%</td></tr>
-        <tr><td>Claude Haiku 5.5</td><td class="n">74.6</td><td class="n">73.3</td><td class="n">2.3%</td></tr>
-        <tr><td>Qwen3-14B, best prompt</td><td class="n">77.7</td><td class="n">69.9</td><td class="n">7.8%</td></tr>
-        <tr><td>Qwen3-4B, best prompt</td><td class="n">73.6</td><td class="n">67.7</td><td class="n">10.3%</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p class="note">Strict turn accuracy in percent, with 95% Wilson intervals for our model. Every number was recomputed from the stored raw outputs.</p>
-  </details>
-</div>
+  <figcaption>Strict accuracy for every model we ran, by test split. Silver rows are our trained models. Claude Opus 5.5 and Gemini 4 Carbon ran on a 1,500-turn paired subset; the others on all 3,000 test turns.</figcaption>
+</figure>
+<details class="more-data">
+  <summary>Full table with 95% intervals</summary>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Model</th><th class="n">Seen tools</th><th class="n">Unseen tools</th><th class="n">Wrong transactional calls</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>Qwen3-4B, fine-tuned</td><td class="n">97.2 (96.2–97.9)</td><td class="n">95.7 (94.6–96.6)</td><td class="n">0.7%</td></tr>
+      <tr><td>Qwen3-14B, fine-tuned</td><td class="n">97.9</td><td class="n">96.9</td><td class="n">0.3%</td></tr>
+      <tr><td>Gemini 4 Carbon</td><td class="n">92.4</td><td class="n">87.0</td><td class="n">1.0%</td></tr>
+      <tr><td>Claude Opus 5.5</td><td class="n">91.0</td><td class="n">84.5</td><td class="n">1.8%</td></tr>
+      <tr><td>GPT-6.2-sol</td><td class="n">85.1</td><td class="n">79.6</td><td class="n">1.8%</td></tr>
+      <tr><td>Gemini 3.5 Flash-Lite</td><td class="n">81.9</td><td class="n">72.3</td><td class="n">4.9%</td></tr>
+      <tr><td>Claude Haiku 5.5</td><td class="n">74.6</td><td class="n">73.3</td><td class="n">2.3%</td></tr>
+      <tr><td>Qwen3-14B, best prompt</td><td class="n">77.7</td><td class="n">69.9</td><td class="n">7.8%</td></tr>
+      <tr><td>Qwen3-4B, best prompt</td><td class="n">73.6</td><td class="n">67.7</td><td class="n">10.3%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Strict turn accuracy in percent, with 95% Wilson intervals for our model. Every number was recomputed from the stored raw outputs.</p>
+</details>
 
 <h3>The frontier comparison, scored fairly</h3>
 <p>Lenient scoring also accepts the dataset’s listed alternate spellings, such as “NYC” for “New York”. Under it every difference with Opus and Carbon is small and every interval includes zero, which is why we say <em>matches</em>.</p>
-<div class="widget" data-switch>
-  <p class="kicker">Better, or just as good?</p>
-  <h3>Our model minus each frontier model</h3>
-  <p>Each dot is how many points ahead our model was. The line through it is the range we are 95% confident the true gap sits in. Before running anything, we decided our model counts as <strong>matching</strong> if the whole line stays right of the shaded zone (no more than 2 points behind). To call it <strong>better</strong>, the whole line must also stay right of zero.</p>
-  <div class="seg" role="group" aria-label="Scoring rule">
-    <button type="button" aria-pressed="false" data-for="f-strict">Strict scoring</button>
-    <button type="button" aria-pressed="true" data-for="f-lenient">Lenient scoring (fair)</button>
+<figure class="figure forest">
+  <ul>
+    <li><span class="name">vs Claude Opus 5.5, seen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-0.1;--hi:3.1"></i><i class="pos pt" style="--x:1.4"></i></span><span class="val">+1.4</span></li>
+    <li><span class="name">vs Claude Opus 5.5, unseen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-0.9;--hi:3.1"></i><i class="pos pt" style="--x:1.2"></i></span><span class="val">+1.2</span></li>
+    <li><span class="name">vs Gemini 4 Carbon, seen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-1.0;--hi:2.1"></i><i class="pos pt" style="--x:0.6"></i></span><span class="val">+0.6</span></li>
+    <li><span class="name">vs Gemini 4 Carbon, unseen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-1.0;--hi:2.6"></i><i class="pos pt" style="--x:0.8"></i></span><span class="val">+0.8</span></li>
+  </ul>
+  <div class="axis" aria-hidden="true"><span class="pos" style="--x:-2">−2</span><span class="pos" style="--x:0">0</span><span class="pos" style="--x:5">+5</span><span class="pos" style="--x:10">+10</span></div>
+  <figcaption><strong>How to read it:</strong> each dot is how many points ahead our model was under lenient scoring. The line through it is the range we are 95% confident the true gap sits in. Before running anything, we decided our model counts as matching if the whole line stays out of the shaded zone, meaning no more than 2 points behind. To count as better, the whole line would also have to sit right of zero. Every line crosses zero, so the verdict is: matches, does not beat.</figcaption>
+</figure>
+<details class="more-data">
+  <summary>All differences, strict and lenient</summary>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Ours minus</th><th>Scoring</th><th class="n">Seen (95% CI)</th><th class="n">Unseen (95% CI)</th></tr></thead>
+    <tbody>
+      <tr><td>Same model, best prompt</td><td>strict</td><td class="n">+23.6 (21.3 to 25.9)</td><td class="n">+28.1 (25.6 to 30.5)</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>strict</td><td class="n">+6.4 (4.2 to 8.7)</td><td class="n">+10.5 (7.7 to 13.2)</td></tr>
+      <tr><td>Claude Opus 5.5</td><td>lenient</td><td class="n">+1.4 (−0.1 to +3.1)</td><td class="n">+1.2 (−0.9 to +3.1)</td></tr>
+      <tr><td>Gemini 4 Carbon</td><td>strict</td><td class="n">+5.0 (2.9 to 7.1)</td><td class="n">+8.0 (5.5 to 10.4)</td></tr>
+      <tr><td>Gemini 4 Carbon</td><td>lenient</td><td class="n">+0.6 (−1.0 to +2.1)</td><td class="n">+0.8 (−1.0 to +2.6)</td></tr>
+    </tbody>
+  </table>
   </div>
-  <div class="forest" data-panel="f-lenient">
-    <p class="takeaway">Every line crosses zero but stays out of the shaded zone. Verdict: <strong>matches, does not beat</strong>.</p>
-    <ul>
-      <li><span class="name">vs Claude Opus 5.5, seen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-0.1;--hi:3.1"></i><i class="pos pt" style="--x:1.4"></i></span><span class="val">+1.4</span></li>
-      <li><span class="name">vs Claude Opus 5.5, unseen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-0.9;--hi:3.1"></i><i class="pos pt" style="--x:1.2"></i></span><span class="val">+1.2</span></li>
-      <li><span class="name">vs Gemini 4 Carbon, seen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-1.0;--hi:2.1"></i><i class="pos pt" style="--x:0.6"></i></span><span class="val">+0.6</span></li>
-      <li><span class="name">vs Gemini 4 Carbon, unseen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:-1.0;--hi:2.6"></i><i class="pos pt" style="--x:0.8"></i></span><span class="val">+0.8</span></li>
-    </ul>
-    <div class="axis" aria-hidden="true"><span class="pos" style="--x:-2">−2</span><span class="pos" style="--x:0">0</span><span class="pos" style="--x:5">+5</span><span class="pos" style="--x:10">+10</span></div>
-  </div>
-  <div class="forest" data-panel="f-strict" hidden>
-    <p class="takeaway">Every line sits clearly right of zero. It looks like a win, but strict scoring marks frontier models wrong for “NYC” instead of “New York”.</p>
-    <ul>
-      <li><span class="name">vs Claude Opus 5.5, seen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:4.2;--hi:8.7"></i><i class="pos pt" style="--x:6.4"></i></span><span class="val">+6.4</span></li>
-      <li><span class="name">vs Claude Opus 5.5, unseen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:7.7;--hi:13.2"></i><i class="pos pt" style="--x:10.5"></i></span><span class="val">+10.5</span></li>
-      <li><span class="name">vs Gemini 4 Carbon, seen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:2.9;--hi:7.1"></i><i class="pos pt" style="--x:5.0"></i></span><span class="val">+5.0</span></li>
-      <li><span class="name">vs Gemini 4 Carbon, unseen</span><span class="track"><i class="pos zero" style="--x:0"></i><i class="ci" style="--lo:5.5;--hi:10.4"></i><i class="pos pt" style="--x:8.0"></i></span><span class="val">+8.0</span></li>
-    </ul>
-    <div class="axis" aria-hidden="true"><span class="pos" style="--x:-2">−2</span><span class="pos" style="--x:0">0</span><span class="pos" style="--x:5">+5</span><span class="pos" style="--x:10">+10</span></div>
-  </div>
-  <p class="note legend"><i></i>Shaded: more than 2 points behind, which would count as worse.</p>
-  <details class="more-data">
-    <summary>See the numbers, including the prompting comparison</summary>
-    <div class="table-scroll">
-    <table class="data">
-      <thead><tr><th>Ours minus</th><th>Scoring</th><th class="n">Seen (95% CI)</th><th class="n">Unseen (95% CI)</th></tr></thead>
-      <tbody>
-        <tr><td>Same model, best prompt</td><td>strict</td><td class="n">+23.6 (21.3 to 25.9)</td><td class="n">+28.1 (25.6 to 30.5)</td></tr>
-        <tr><td>Claude Opus 5.5</td><td>strict</td><td class="n">+6.4 (4.2 to 8.7)</td><td class="n">+10.5 (7.7 to 13.2)</td></tr>
-        <tr><td>Claude Opus 5.5</td><td>lenient</td><td class="n">+1.4 (−0.1 to +3.1)</td><td class="n">+1.2 (−0.9 to +3.1)</td></tr>
-        <tr><td>Gemini 4 Carbon</td><td>strict</td><td class="n">+5.0 (2.9 to 7.1)</td><td class="n">+8.0 (5.5 to 10.4)</td></tr>
-        <tr><td>Gemini 4 Carbon</td><td>lenient</td><td class="n">+0.6 (−1.0 to +2.1)</td><td class="n">+0.8 (−1.0 to +2.6)</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </details>
-</div>
+</details>
 
 <h3>How much data it took</h3>
 <figure class="figure">
+  <p class="key"><span class="k-ours"></span>Tools it never saw <span class="k-other"></span>Tools it trained on</p>
   <svg viewBox="0 0 760 310" role="img" aria-labelledby="f2t f2d">
     <title id="f2t">Accuracy versus number of training examples</title>
     <desc id="f2d">Seen tools: 80.3% at 100 examples, 90.7% at 400, 95.6% at 1,600, 97.2% at 6,400. Unseen tools: 73.9%, 84.0%, 91.3%, 95.7%. Best prompt on the same model reaches 67.7% on unseen tools; Claude Opus 5.5 reaches 84.5%.</desc>
@@ -383,19 +346,19 @@
     <text x="70" y="25" text-anchor="end">100%</text><text x="70" y="85" text-anchor="end">90%</text><text x="70" y="145" text-anchor="end">80%</text><text x="70" y="205" text-anchor="end">70%</text><text x="70" y="265" text-anchor="end">60%</text>
     <text x="140" y="284" text-anchor="middle">100</text><text x="320" y="284" text-anchor="middle">400</text><text x="500" y="284" text-anchor="middle">1,600</text><text x="680" y="284" text-anchor="middle">6,400</text>
     <text x="410" y="306" text-anchor="middle">training examples</text>
-    <line x1="80" y1="113" x2="720" y2="113" class="ref"/><text x="88" y="106">Claude Opus 5.5, unseen tools (84.5%)</text>
-    <line x1="80" y1="213.8" x2="720" y2="213.8" class="ref"/><text x="88" y="232">Best prompt on the same model, unseen tools (67.7%)</text>
+    <line x1="80" y1="113" x2="720" y2="113" class="ref"/><text x="716" y="105" text-anchor="end">Claude Opus 5.5 (84.5%)</text>
+    <line x1="80" y1="213.8" x2="720" y2="213.8" class="ref"/><text x="716" y="233" text-anchor="end">Best prompt, same model (67.7%)</text>
     <polyline points="140,138.2 320,75.8 500,46.4 680,36.8" class="line-other"/>
     <polyline points="140,176.6 320,116 500,72.2 680,45.8" class="line-ours"/>
-    <text x="150" y="131">seen 80.3%</text><text x="150" y="194" class="t-strong">unseen 73.9%</text><text x="590" y="66" class="t-strong">unseen 95.7%</text>
+    <text x="128" y="137" text-anchor="end">80.3%</text><text x="128" y="181" text-anchor="end" class="t-strong">73.9%</text>
+    <text x="690" y="35">97.2%</text><text x="690" y="56" class="t-strong">95.7%</text>
   </svg>
   <figcaption><strong>How to read it:</strong> left to right, each step is four times more training examples. The bright line is accuracy on tools the model never saw. With only 100 examples it already beats the best prompt (lower dashed line). By 1,600 it is above Claude Opus 5.5’s score (upper dashed line). The 1,600 and 6,400 points are three-seed means; the others are single seeds.</figcaption>
 </figure>
 
 <h3>What it costs</h3>
-<div class="widget calc" data-calc>
-  <p class="kicker">Try your own volume</p>
-  <h3>Monthly bill at your request volume</h3>
+<p>Drag the slider to your monthly request volume to see what each option would bill.</p>
+<figure class="figure calc" data-calc>
   <label for="vol">Requests a month: <output for="vol">1,000,000</output></label>
   <input type="range" id="vol" min="4" max="7" step="0.01" value="6" aria-describedby="vol-note">
   <ul class="hbars">
@@ -407,26 +370,27 @@
     <li><span class="name">GPT-6-luna</span><span class="bar" style="--v:1.09" aria-hidden="true"></span><span class="val" data-rate="0.14">$140</span></li>
     <li class="ours"><span class="name">Qwen3-4B, fine-tuned (GPU time only)</span><span class="bar" style="--v:0.13" aria-hidden="true"></span><span class="val" data-rate="0.017">$17.00</span></li>
   </ul>
-  <p class="note" id="vol-note">API rows are what we were charged per 1,000 requests, multiplied out. Our row is raw GPU time on one H100 at full load (72.5 requests a second): a floor that leaves out engineering and idle capacity. Counting those, the study projects savings of about $6,000 to $11,000 a month against the two frontier models at 1 million requests. Against the cheapest API tier, self-hosting does not pay off below several million requests a month.</p>
-  <details class="more-data">
-    <summary>See cost next to accuracy</summary>
-    <div class="table-scroll">
-    <table class="data">
-      <thead><tr><th>Model</th><th class="n">Unseen tools</th><th class="n">Cost per 1,000 requests</th></tr></thead>
-      <tbody>
-        <tr><td>Claude Opus 5.5</td><td class="n">84.5%</td><td class="n">$12.87</td></tr>
-        <tr><td>Gemini 4 Carbon</td><td class="n">87.0%</td><td class="n">$7.61</td></tr>
-        <tr><td>GPT-6.2-sol</td><td class="n">79.6%</td><td class="n">$2.70</td></tr>
-        <tr><td>Gemini 3.5 Flash-Lite</td><td class="n">72.3%</td><td class="n">$0.47</td></tr>
-        <tr><td>Claude Haiku 5.5</td><td class="n">73.3%</td><td class="n">$0.31</td></tr>
-        <tr><td>GPT-6-luna</td><td class="n">69.1%</td><td class="n">$0.14</td></tr>
-        <tr class="ours"><td>Qwen3-4B, fine-tuned, H100 at full load</td><td class="n">95.7%</td><td class="n">$0.017</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </details>
-</div>
-<p>The headline model took 42 minutes on one H100 to train, for $3.09. Fixed overhead decides where self-hosting pays off, so we work it out per workload.</p>
+  <figcaption id="vol-note">API rows are what we were charged per 1,000 requests, multiplied out. Our row is raw GPU time on one H100 at full load (72.5 requests a second): a floor that leaves out engineering and idle capacity.</figcaption>
+</figure>
+<details class="more-data">
+  <summary>Cost next to accuracy</summary>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Model</th><th class="n">Unseen tools</th><th class="n">Cost per 1,000 requests</th></tr></thead>
+    <tbody>
+      <tr><td>Claude Opus 5.5</td><td class="n">84.5%</td><td class="n">$12.87</td></tr>
+      <tr><td>Gemini 4 Carbon</td><td class="n">87.0%</td><td class="n">$7.61</td></tr>
+      <tr><td>GPT-6.2-sol</td><td class="n">79.6%</td><td class="n">$2.70</td></tr>
+      <tr><td>Gemini 3.5 Flash-Lite</td><td class="n">72.3%</td><td class="n">$0.47</td></tr>
+      <tr><td>Claude Haiku 5.5</td><td class="n">73.3%</td><td class="n">$0.31</td></tr>
+      <tr><td>GPT-6-luna</td><td class="n">69.1%</td><td class="n">$0.14</td></tr>
+      <tr class="ours"><td>Qwen3-4B, fine-tuned, H100 at full load</td><td class="n">95.7%</td><td class="n">$0.017</td></tr>
+    </tbody>
+  </table>
+  </div>
+</details>
+<p>The headline model took 42 minutes on one H100 to train, for $3.09.</p>
+<p>In the study’s projection, a self-hosted model saves about $6,000 to $11,000 a month against the two frontier models at 1 million requests a month. Against the cheapest API tier it does not pay off below several million requests a month. Fixed overhead decides that, so we work it out per workload.</p>
 
 <h2>How we ran it</h2>
 <ul>

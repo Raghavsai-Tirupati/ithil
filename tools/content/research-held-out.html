@@ -1,5 +1,5 @@
 <aside class="tldr" aria-labelledby="tldr-h">
-  <h2 id="tldr-h">The short version</h2>
+  <h2 id="tldr-h">TL;DR</h2>
   <ul>
     <li>Training a small model on one narrow job made it excellent at what it had seen (99.7% right) and useless on what it hadn’t (0%).</li>
     <li>Training teaches a model <em>how</em> to do a job. It cannot teach facts the model was never shown. When we put the missing information in front of it, it recovered most of the gap.</li>
@@ -8,7 +8,7 @@
 </aside>
 
 <details class="glossary">
-  <summary>New to this? Key terms in plain English</summary>
+  <summary>Key terms in plain English</summary>
   <dl>
     <dt>Diagnosis code</dt><dd>A standard code for a medical condition, from the ICD-10-CM code book used in US billing. There are tens of thousands of them, grouped into families.</dd>
     <dt>Familiar / held-out</dt><dd>Familiar codes appeared in training. Held-out (or unfamiliar) codes were kept out on purpose, to see what the model does with something new.</dd>
@@ -19,25 +19,6 @@
     <dt>Dev data / checkpoint</dt><dd>Dev data is a practice set used to pick which saved version of the model (checkpoint) to keep.</dd>
   </dl>
 </details>
-
-<div class="widget">
-  <p class="kicker">The setup</p>
-  <h3>What we held back</h3>
-  <p>The model learned to turn short clinical-style notes into billing claims with diagnosis codes. Some code families never appeared in training. We then tested on both kinds.</p>
-  <div class="held">
-    <div>
-      <h4>Families it trained on</h4>
-      <div class="chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p>Tested on 600 new notes using these codes: the familiar test set.</p>
-    </div>
-    <div>
-      <h4>Families held out</h4>
-      <div class="chips out" aria-hidden="true"><i></i><i></i><i></i></div>
-      <p>Never seen in training. Tested on 200 notes: the held-out test set.</p>
-    </div>
-  </div>
-  <p class="note">Every note and label is synthetic. No patient data was used.</p>
-</div>
 
 <figure class="figure">
   <svg viewBox="0 0 760 330" role="img" aria-labelledby="f1t f1d">
@@ -53,35 +34,8 @@
     <rect x="175" y="254.8" width="50" height="5.2" class="other"/><rect x="335" y="235.6" width="50" height="24.4" class="other"/><rect x="495" y="203.2" width="50" height="56.8" class="other"/>
     <text x="200" y="248" text-anchor="middle">2%</text><text x="360" y="229" text-anchor="middle">10%</text><text x="520" y="197" text-anchor="middle">24%</text><text x="680" y="252" text-anchor="middle" class="t-strong">0%</text>
   </svg>
-  <figcaption><strong>What this shows:</strong> silver bars are cases fully correct on familiar codes (600 cases), grey bars on held-out codes (200 cases), each a mean of three seeds. Familiar accuracy keeps climbing as we add data. Held-out accuracy rises, then collapses to zero at the largest size. Picking checkpoints on dev data would not have caught it, because dev data only has familiar codes.</figcaption>
+  <figcaption><strong>What this shows:</strong> silver bars are cases fully correct on familiar codes (600 cases), grey bars on codes held out of training (200 cases), each a mean of three seeds. As we add data, familiar accuracy climbs to 99.7%. Held-out accuracy rises to 24%, then collapses to zero. Picking checkpoints on dev data would not have caught it, because dev data only has familiar codes.</figcaption>
 </figure>
-
-<div class="widget" data-switch>
-  <p class="kicker">Step through it</p>
-  <h3>What more training data did</h3>
-  <div class="seg" role="group" aria-label="Training examples">
-    <button type="button" aria-pressed="true" data-for="s100">100 examples</button>
-    <button type="button" aria-pressed="false" data-for="s400">400</button>
-    <button type="button" aria-pressed="false" data-for="s1600">1,600</button>
-    <button type="button" aria-pressed="false" data-for="s6400">6,400</button>
-  </div>
-  <div data-panel="s100">
-    <div class="big"><div class="ours"><b>50.3%</b><span>familiar codes right</span></div><div><b>2.2%</b><span>held-out codes right</span></div></div>
-    <p class="takeaway">With little data the model is still learning the format. It gets half the familiar cases right and almost none of the new ones.</p>
-  </div>
-  <div data-panel="s400" hidden>
-    <div class="big"><div class="ours"><b>92.9%</b><span>familiar codes right</span></div><div><b>10.2%</b><span>held-out codes right</span></div></div>
-    <p class="takeaway">Familiar accuracy jumps. Held-out accuracy creeps up a little.</p>
-  </div>
-  <div data-panel="s1600" hidden>
-    <div class="big"><div class="ours"><b>99.0%</b><span>familiar codes right</span></div><div><b>23.7%</b><span>held-out codes right</span></div></div>
-    <p class="takeaway">The high point for held-out codes. Two of the three trained copies could still recall one held-out code, in 69 and 79 of 87 cases: knowledge left over from before training.</p>
-  </div>
-  <div data-panel="s6400" hidden>
-    <div class="big"><div class="ours"><b>99.7%</b><span>familiar codes right</span></div><div><b>0%</b><span>held-out codes right</span></div></div>
-    <p class="takeaway">Near perfect on what it knows, and zero on anything new. All three copies now recalled that same code in 0 of 87 cases and wrote a familiar code instead. More narrow data erased what the model already knew.</p>
-  </div>
-</div>
 
 <h2>Why we ran it</h2>
 <p>Our <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">tool-calling study</a> showed a small trained model can match frontier models on a narrow task. The next question is where that stops. We built a harder task that depends on knowledge: turn a short clinical-style note into a structured claim with ICD-10-CM diagnosis codes. Then we held some diagnosis families out of training on purpose.</p>
@@ -94,17 +48,13 @@
   <li><strong>Giving the model the codes fixed most of it.</strong> With the code book in the prompt, held-out accuracy rose 58.5 points (95% CI 42.6 to 72.2). The trained 4B model then beat a prompted GPT-OSS 120B, given the same codes, by 30.5 points (15.8 to 43.2).</li>
   <li><strong>The output format did not transfer.</strong> An adapter trained on a different output format produced 0 of 30 schema-valid answers on a real production prompt.</li>
 </ol>
-
-<div class="widget">
-  <p class="kicker">The key idea</p>
-  <h3>Shown versus never seen</h3>
-  <p>Both kinds of item were new to the model. The difference is whether the answer was anywhere in front of it.</p>
+<figure class="figure">
   <div class="big">
     <div class="ours"><b>90–100%</b><span>right when the new item was in the prompt</span></div>
     <div><b>0–39%</b><span>right when it was in neither training nor the prompt</span></div>
   </div>
-  <p class="takeaway">Training taught the model to copy the right thing from its input into the right place. It could not invent a code it had never seen.</p>
-</div>
+  <figcaption><strong>The key idea:</strong> both kinds of item were new to the model. The difference is whether the answer was anywhere in front of it. Training taught the model to copy the right thing from its input into the right place. It could not invent a code it had never seen.</figcaption>
+</figure>
 
 <h2>The same failure, at larger scale</h2>
 <p>The follow-up used 3,200 training notes, a vocabulary of 1,571 codes, and 929 diagnoses from families the model never trained on. We added keyword retrieval from the public ICD-10-CM code book, which puts up to 24 candidate codes in the prompt.</p>
@@ -122,12 +72,10 @@
   <figcaption><strong>What this shows:</strong> each bar is the same 929 unfamiliar diagnoses, split by what the fine-tuned 4B model wrote (seed 0). Silver is correct, mid-grey a familiar code swapped in for the right one, dark grey any other error or no answer. Without candidates it reached for a code it already knew 44% of the time. With retrieval, correct answers rose from 105 to 759.</figcaption>
 </figure>
 
-<div class="widget" data-switch>
-  <p class="kicker">Compare the options</p>
-  <h3>Exact match, 800 cases each</h3>
+<figure class="figure" data-switch>
   <div class="seg" role="group" aria-label="Test condition">
-    <button type="button" aria-pressed="true" data-for="fam">Familiar codes, with retrieval</button>
-    <button type="button" aria-pressed="false" data-for="unf">Unfamiliar, with retrieval</button>
+    <button type="button" aria-pressed="true" data-for="fam">Familiar codes</button>
+    <button type="button" aria-pressed="false" data-for="unf">Unfamiliar codes</button>
     <button type="button" aria-pressed="false" data-for="none">Unfamiliar, no retrieval</button>
   </div>
   <div data-panel="fam">
@@ -149,7 +97,7 @@
     </ul>
   </div>
   <div data-panel="none" hidden>
-    <p class="takeaway">Take the candidates away and it falls below a simple rule-based coder that uses no AI at all. It is only as good as the information it is given.</p>
+    <p class="takeaway">Take the candidates away and it falls below a simple rule-based coder that uses no AI at all.</p>
     <ul class="hbars">
       <li><span class="name">Rule-based coder</span><span class="bar" style="--v:36.2" aria-hidden="true"></span><span class="val">36.2%</span></li>
       <li><span class="name">GPT-OSS 120B, best prompt</span><span class="bar" style="--v:13.8" aria-hidden="true"></span><span class="val">13.8%</span></li>
@@ -157,39 +105,38 @@
       <li><span class="name">Qwen3-4B, best prompt</span><span class="bar" style="--v:2.8" aria-hidden="true"></span><span class="val">2.8%</span></li>
     </ul>
   </div>
-  <details class="more-data">
-    <summary>See the full table</summary>
-    <div class="table-scroll">
-    <table class="data">
-      <thead><tr><th>Exact match, 800 cases each</th><th class="n">Familiar, retrieval</th><th class="n">Unfamiliar, retrieval</th><th class="n">Unfamiliar, no retrieval</th></tr></thead>
-      <tbody>
-        <tr class="ours"><td>Qwen3-4B, fine-tuned</td><td class="n">90.4%</td><td class="n">74.9%</td><td class="n">10.4%</td></tr>
-        <tr><td>GPT-OSS 120B, best prompt</td><td class="n">57.4%</td><td class="n">54.2%</td><td class="n">13.8%</td></tr>
-        <tr><td>Qwen3-4B, best prompt</td><td class="n">52.2%</td><td class="n">43.4%</td><td class="n">2.8%</td></tr>
-        <tr><td>Rule-based coder</td><td class="n">37.4%</td><td class="n">36.2%</td><td class="n">36.2%</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </details>
-</div>
-<p>With retrieval, the trained model leads every baseline by 20 to 53 points. Without it, on unfamiliar diagnoses, it falls 25.9 points below a rule-based coder that uses no model at all.</p>
+  <figcaption>Exact match on 800 cases per condition. The first two use retrieval.</figcaption>
+</figure>
+<details class="more-data">
+  <summary>Full table</summary>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Exact match, 800 cases each</th><th class="n">Familiar, retrieval</th><th class="n">Unfamiliar, retrieval</th><th class="n">Unfamiliar, no retrieval</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>Qwen3-4B, fine-tuned</td><td class="n">90.4%</td><td class="n">74.9%</td><td class="n">10.4%</td></tr>
+      <tr><td>GPT-OSS 120B, best prompt</td><td class="n">57.4%</td><td class="n">54.2%</td><td class="n">13.8%</td></tr>
+      <tr><td>Qwen3-4B, best prompt</td><td class="n">52.2%</td><td class="n">43.4%</td><td class="n">2.8%</td></tr>
+      <tr><td>Rule-based coder</td><td class="n">37.4%</td><td class="n">36.2%</td><td class="n">36.2%</td></tr>
+    </tbody>
+  </table>
+  </div>
+</details>
+<p>With retrieval, the trained model leads every baseline by 20 to 53 points. Without it, on unfamiliar diagnoses, it falls 25.9 points below a rule-based coder that uses no model at all. It is only as good as the information it is given.</p>
 
 <h2>The format has to match production</h2>
 <p>We ran the first adapter on a real production prompt from a structured-output workflow, over 30 synthetic cases. Trained on a different output format, it produced no schema-valid answers. Untrained Qwen3 models from 1.7B to 14B got no case fully right either.</p>
 <p>We also learned something about constrained decoding. Under vLLM it enforces a schema that the model never gets to read. GPT-OSS 120B went from 0 of 30 fully correct cases to 10 of 30 when we wrote the schema into the prompt instead.</p>
-<div class="widget">
-  <p class="kicker">30 production cases, GPT-OSS 120B</p>
-  <h3>Telling the model the rules helps</h3>
+<figure class="figure">
   <div class="dots-row">
-    <p>Schema enforced by the software but never shown to the model: <strong>0 of 30</strong> fully correct</p>
+    <p>Schema enforced by the software but never shown to the model: <strong>0 of 30</strong></p>
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="dots-row">
-    <p>Schema written into the prompt: <strong>10 of 30</strong> fully correct</p>
+    <p>Schema written into the prompt: <strong>10 of 30</strong></p>
     <div class="dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
-  <p class="note">Each dot is one case. A model can only follow a structure it has been told about.</p>
-</div>
+  <figcaption>Fully correct cases for GPT-OSS 120B on 30 production cases. Each dot is one case. A model can only follow a structure it has been told about.</figcaption>
+</figure>
 
 <h2>What we do differently now</h2>
 <ul>
