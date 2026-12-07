@@ -336,6 +336,8 @@ h1 .line, h2 .line { display: block; }
 .field .error:empty { display: none; }
 .form .btn { justify-self: start; margin-top: 6px; }
 .form .note { font-size: 14px; color: var(--faint); }
+.form .note:empty { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contact-aside dl { margin-top: 36px; display: grid; gap: 22px; }
 .contact-aside dt { font-size: 14px; color: var(--faint); }
 .contact-aside dd { margin-top: 4px; }

@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs</title>
   <meta name="description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.">
-  <link rel="canonical" href="https://www.ithillabs.com/guide-replace-frontier-model.html">
+  <link rel="canonical" href="https://www.ithillabs.com/guide-replace-frontier-model">
   <meta name="theme-color" content="#050d11">
-  <meta property="og:url" content="https://www.ithillabs.com/guide-replace-frontier-model.html">
+  <meta property="og:url" content="https://www.ithillabs.com/guide-replace-frontier-model">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ithil Labs">
   <meta property="og:title" content="When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs">
   <meta property="og:description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.">
-  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og/guide-replace-frontier-model.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="750">
-  <meta property="og:image:alt" content="Night sky over a mountain range, the Ithil Labs backdrop">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs">
   <meta name="twitter:description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.">
-  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og/guide-replace-frontier-model.jpg">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
@@ -27,6 +27,7 @@
   <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -53,7 +54,7 @@
       "@type": "Article",
       "headline": "When to replace GPT or Claude with a smaller fine-tuned model",
       "description": "A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.",
-      "url": "https://www.ithillabs.com/guide-replace-frontier-model.html",
+      "url": "https://www.ithillabs.com/guide-replace-frontier-model",
       "datePublished": "2026-12-06",
       "dateModified": "2026-12-07",
       "image": "https://www.ithillabs.com/assets/img/og.jpg",
@@ -82,12 +83,13 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__links">
-          <li><a href="/approach.html">Approach</a></li>
-          <li><a href="/pilots.html">Pilots</a></li>
-          <li><a href="/team.html">Team</a></li>
-          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/approach">Approach</a></li>
+          <li><a href="/use-cases">Use cases</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
         </ul>
-        <a class="btn" href="/request.html">Start a pilot</a>
+        <a class="btn" href="/request">Start a pilot</a>
       </nav>
     </div>
   </header>
@@ -137,7 +139,7 @@
           <p><strong>Post-training</strong> is any training after a model’s initial pre-training. <strong>Fine-tuning</strong> on examples of your task is one form of it. <strong>Distillation</strong> trains a smaller model on a larger model’s outputs, which is a natural fit when a frontier model is already doing the job.</p>
 
           <h2>How Ithil Labs does this</h2>
-          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. Engagements start with a <a class="link" href="/pilots.html">one-month pilot</a>. See the <a class="link" href="/faq.html">FAQ</a> for more.</p>
+          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. Engagements start with a <a class="link" href="/pilots">one-month pilot</a>. See the <a class="link" href="/faq">FAQ</a> for more.</p>
         </article>
       </div>
     </section>
@@ -147,7 +149,7 @@
         <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
         <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
         <div class="btn-row">
-          <a class="btn" href="/request.html">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
           <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
         </div>
       </div>
@@ -163,29 +165,30 @@
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="/approach.html">Approach</a></li>
-            <li><a href="/pilots.html">Pilots</a></li>
-            <li><a href="/team.html">Team</a></li>
+            <li><a href="/approach">Approach</a></li>
+            <li><a href="/use-cases">Use cases</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
           </ul>
         </div>
         <div>
           <h2>Resources</h2>
           <ul>
-            <li><a href="/faq.html">FAQ</a></li>
-            <li><a href="/guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
           </ul>
         </div>
         <div>
           <h2>Contact</h2>
           <ul>
-            <li><a href="/request.html">Start a pilot</a></li>
+            <li><a href="/request">Start a pilot</a></li>
             <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer__base">
         <span>© 2026 Ithil Labs</span>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/privacy">Privacy</a>
       </div>
     </div>
   </footer>

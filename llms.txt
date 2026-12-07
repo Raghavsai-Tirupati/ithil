@@ -7,12 +7,13 @@ Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodi
 ## Pages
 
 - [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
-- [Approach](https://www.ithillabs.com/approach.html): why smaller models, what we build, and how we test
-- [Pilots](https://www.ithillabs.com/pilots.html): the one-month pilot, then buy or lease
-- [Team](https://www.ithillabs.com/team.html): who builds Ithil Labs
-- [FAQ](https://www.ithillabs.com/faq.html): common questions about replacing frontier models with fine-tuned smaller models
-- [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model.html): checklist, when not to, and how to test before switching
-- [Start a pilot](https://www.ithillabs.com/request.html): contact form and email
+- [Approach](https://www.ithillabs.com/approach): why smaller models, what we build, and how we test
+- [Use cases](https://www.ithillabs.com/use-cases): clinics and health systems, legal, support and operations
+- [Pilots](https://www.ithillabs.com/pilots): the one-month pilot, then buy or lease
+- [Team](https://www.ithillabs.com/team): who builds Ithil Labs
+- [FAQ](https://www.ithillabs.com/faq): common questions about replacing frontier models with fine-tuned smaller models
+- [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model): checklist, when not to, and how to test before switching
+- [Start a pilot](https://www.ithillabs.com/request): contact form and email
 
 ## Facts
 

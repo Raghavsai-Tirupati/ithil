@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Start a pilot · Ithil Labs</title>
   <meta name="description" content="Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.">
-  <link rel="canonical" href="https://www.ithillabs.com/request.html">
+  <link rel="canonical" href="https://www.ithillabs.com/request">
   <meta name="theme-color" content="#050d11">
-  <meta property="og:url" content="https://www.ithillabs.com/request.html">
+  <meta property="og:url" content="https://www.ithillabs.com/request">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ithil Labs">
   <meta property="og:title" content="Start a pilot · Ithil Labs">
   <meta property="og:description" content="Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.">
-  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og/request.jpg">
   <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="750">
-  <meta property="og:image:alt" content="Night sky over a mountain range, the Ithil Labs backdrop">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Start a pilot · Ithil Labs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Start a pilot · Ithil Labs">
   <meta name="twitter:description" content="Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.">
-  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og/request.jpg">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
@@ -27,6 +27,7 @@
   <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,7 +52,7 @@
     },
     {
       "@type": "ContactPage",
-      "url": "https://www.ithillabs.com/request.html",
+      "url": "https://www.ithillabs.com/request",
       "about": {
         "@id": "https://www.ithillabs.com/#org"
       }
@@ -68,12 +69,13 @@
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__links">
-          <li><a href="/approach.html">Approach</a></li>
-          <li><a href="/pilots.html">Pilots</a></li>
-          <li><a href="/team.html">Team</a></li>
-          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/approach">Approach</a></li>
+          <li><a href="/use-cases">Use cases</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
         </ul>
-        <a class="btn" href="/request.html">Start a pilot</a>
+        <a class="btn" href="/request">Start a pilot</a>
       </nav>
     </div>
   </header>
@@ -87,7 +89,7 @@
 
     <section class="section">
       <div class="wrap form-grid">
-        <form class="form" id="pilot-form" action="mailto:hello@ithillabs.com" method="post" enctype="text/plain" novalidate>
+        <form class="form" id="pilot-form" action="/api/pilot" method="post" novalidate>
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
@@ -107,8 +109,9 @@
             <label for="workload">What does your model do today? <span class="opt">(optional)</span></label>
             <textarea id="workload" name="workload" placeholder="The task, the model you use, and how you judge a good output."></textarea>
           </div>
+          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <button class="btn" type="submit">Send <span class="arrow" aria-hidden="true">→</span></button>
-          <p class="note">Sending opens an email to hello@ithillabs.com in your mail app, with your answers filled in.</p>
+          <p class="note" id="form-status" role="status" aria-live="polite"></p>
         </form>
 
         <aside class="contact-aside">
@@ -116,8 +119,8 @@
           <p class="lede" style="font-size:18px;margin-top:14px">Write to us directly. A sentence or two about the workload is plenty to start.</p>
           <dl>
             <div><dt>Email</dt><dd><a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></dd></div>
-            <div><dt>How pilots work</dt><dd><a class="link" href="/pilots.html">One month, then buy or lease</a></dd></div>
-            <div><dt>Common questions</dt><dd><a class="link" href="/faq.html">FAQ</a></dd></div>
+            <div><dt>How pilots work</dt><dd><a class="link" href="/pilots">One month, then buy or lease</a></dd></div>
+            <div><dt>Common questions</dt><dd><a class="link" href="/faq">FAQ</a></dd></div>
           </dl>
         </aside>
       </div>
@@ -150,11 +153,13 @@
         const ok = Object.keys(rules).map(check);
         if (ok.includes(false)) { form.querySelector('[aria-invalid="true"]').focus(); return; }
         const f = form.elements;
-        const lines = ['Name: ' + f.name.value.trim(), 'Work email: ' + f.email.value.trim(), 'Company: ' + f.company.value.trim()];
-        if (f.workload.value.trim()) lines.push('', 'What our model does today:', f.workload.value.trim());
-        const subject = encodeURIComponent('Pilot inquiry: ' + f.company.value.trim());
-        const body = encodeURIComponent(lines.join('\r\n'));
-        window.location.href = 'mailto:hello@ithillabs.com?subject=' + subject + '&body=' + body;
+        const btn = form.querySelector('button[type="submit"]');
+        const status = document.getElementById('form-status');
+        const data = { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), workload: f.workload.value.trim(), website: f.website.value };
+        btn.disabled = true; status.textContent = 'Sending…';
+        fetch('/api/pilot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+          .then((r) => { if (!r.ok) throw new Error(); form.innerHTML = '<h2 class="h3" style="font-size:30px">Thanks, ' + data.name.replace(/[<>&"]/g, '') + '.</h2><p class="lede" style="font-size:18px;margin-top:14px">We have your note and will reply by email.</p>'; })
+          .catch(() => { btn.disabled = false; status.innerHTML = 'That didn’t send. Please email us at <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.'; });
       });
     })();
   </script>
@@ -168,29 +173,30 @@
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="/approach.html">Approach</a></li>
-            <li><a href="/pilots.html">Pilots</a></li>
-            <li><a href="/team.html">Team</a></li>
+            <li><a href="/approach">Approach</a></li>
+            <li><a href="/use-cases">Use cases</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
           </ul>
         </div>
         <div>
           <h2>Resources</h2>
           <ul>
-            <li><a href="/faq.html">FAQ</a></li>
-            <li><a href="/guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
           </ul>
         </div>
         <div>
           <h2>Contact</h2>
           <ul>
-            <li><a href="/request.html">Start a pilot</a></li>
+            <li><a href="/request">Start a pilot</a></li>
             <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer__base">
         <span>© 2026 Ithil Labs</span>
-        <a href="/privacy.html">Privacy</a>
+        <a href="/privacy">Privacy</a>
       </div>
     </div>
   </footer>
