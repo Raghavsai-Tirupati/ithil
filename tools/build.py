@@ -565,7 +565,7 @@ use_cases = f'''  <main id="main">
           <h2>Clinics and health systems</h2>
           <div class="prose">
             <p class="fit-line">Sorting patient messages, drafting replies for staff to review, and pulling fields from notes for billing.</p>
-            <p>Our team has built AI that physicians use at Matic.</p>
+            <p>Our team has built AI that physicians use.</p>
           </div>
         </div>
         <div class="split" id="legal">
