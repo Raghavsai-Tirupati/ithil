@@ -1,0 +1,33 @@
+# Ithil Labs
+
+> Ithil Labs post-trains (fine-tunes and distills) smaller open-weight language models on a company's existing workload to replace expensive frontier models such as GPT, Claude or Gemini on that task. Each candidate model is tested against the current frontier model on held-out tasks for quality and inference cost, and is deployed only if it meets the workload's quality requirements and costs less.
+
+Ithil Labs is currently accepting design partners: teams with an existing language-model workload and a clear way to measure quality.
+
+## Pages
+
+- [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
+- [Apply as a design partner](https://www.ithillabs.com/request.html): describe a workload where you'd like to replace a frontier model
+
+## Facts
+
+- Service: task-specific language model post-training, fine-tuning, distillation and evaluation
+- Goal: lower inference cost at equal or better task quality
+- Method: post-train a smaller open-weight model on workload examples, compare it with the current frontier model on held-out tasks for quality and inference cost, deploy only if it meets quality requirements and lowers cost
+- Good fit: narrow, repeated, high-volume tasks with a measurable definition of quality
+- Status: accepting design partners
+- Contact: hello@ithillabs.com
+
+## FAQ
+
+### What does Ithil Labs do?
+Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company's existing workload so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out tasks before deployment.
+
+### Is a fine-tuned small model as good as GPT or Claude?
+On broad, open-ended tasks, usually not. On a narrow, repeated task with clear examples, a fine-tuned smaller model can match a general frontier model. That is why Ithil Labs tests on held-out tasks and only recommends deploying when the candidate meets the workload's quality bar.
+
+### What is the difference between post-training, fine-tuning and distillation?
+Post-training is any training after a model's initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model's outputs. Ithil Labs uses these methods on examples from a company's own workload.
+
+### What do I need to work with Ithil Labs?
+An existing language-model workload, examples of its inputs and outputs, and a clear way to measure quality. Apply at https://www.ithillabs.com/request.html or email hello@ithillabs.com.
