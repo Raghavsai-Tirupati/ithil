@@ -33,3 +33,14 @@ e.g. Google Workspace, or free forwarding through ImprovMX.
 ## Analytics
 
 The pages load Vercel Web Analytics. Turn it on under the project's Analytics tab.
+
+## Deploying
+
+Vercel deploys from GitHub through its Git integration (`vercel.json` only sets clean URLs).
+The Vercel team is on the Hobby plan, so Vercel only builds commits whose **git author is the
+project owner**. Commits authored by anyone else show "Deployment was blocked" on GitHub.
+
+To ship changes from other contributors, the owner merges their pull request on GitHub with
+**Create a merge commit** (not squash or rebase). The merge commit is authored by the owner, so
+Vercel builds and deploys it to production. The owner can also deploy any commit from the
+Vercel dashboard: Deployments → Create Deployment → `main`.
