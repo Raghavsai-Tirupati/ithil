@@ -519,25 +519,14 @@ h1 .line, h2 .line { display: block; }
 @media (max-width: 640px) { .entries li { grid-template-columns: 1fr; } .entries .when { padding-top: 0; } }
 
 /* ---------- Home: centred, one line per section ---------- */
-.home .hero__body { align-items: center; text-align: center; }
-.home .hero .lede { margin-inline: auto; }
-.home .hero .btn-row, .home .hero__foot { justify-content: center; }
-.home .hero::before {
-  background:
-    radial-gradient(70% 60% at 50% 45%, rgba(5,13,17,.55) 0%, rgba(5,13,17,0) 75%),
-    linear-gradient(180deg, rgba(5,13,17,.5) 0%, rgba(5,13,17,0) 34%),
-    linear-gradient(180deg, rgba(5,13,17,0) 72%, var(--night) 100%);
-}
-.center { display: flex; flex-direction: column; align-items: center; text-align: center; }
-.center h2 { max-width: 18ch; }
-.center .lede { margin-top: 22px; max-width: 32em; }
-.center .more { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; }
+/* Home rows: heading left, copy right */
+.row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px clamp(40px, 7vw, 120px); align-items: start; }
+.row h2 { max-width: 16ch; }
+.row .lede { max-width: 30em; padding-top: .4em; }
+.row .more { margin-top: 26px; }
 .home .section { padding-block: clamp(80px, 10vw, 136px); }
-.home .crew { margin-top: 48px; grid-template-columns: repeat(3, auto); gap: 24px 56px; justify-content: center; }
-.home .crew li, .home .crew li:last-child { flex-direction: column; gap: 14px; padding: 0; border: 0; text-align: center; }
-.home .crew span { align-items: center; }
-.home .crew img { width: 96px; height: 96px; }
-.home .closer { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.home .closer .lede { margin-inline: auto; }
-.home .closer .btn-row { justify-content: center; }
-@media (max-width: 560px) { .home .crew { grid-template-columns: 1fr; } }
+.home .crew { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.home .crew li, .home .crew li:last-child { flex-direction: column; gap: 14px; padding: 0; border: 0; }
+.home .crew img { width: 88px; height: 88px; }
+@media (max-width: 860px) { .row { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .home .crew { grid-template-columns: 1fr; } .home .crew li, .home .crew li:last-child { flex-direction: row; align-items: center; } .home .crew img { width: 64px; height: 64px; } }

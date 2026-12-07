@@ -220,34 +220,42 @@ home = f'''  <main id="main" class="home">
     </section>
 
     <section class="section" id="what-we-do">
-      <div class="wrap center">
+      <div class="wrap row">
         <h2>Most AI in production does one job, <em>over and over.</em></h2>
+        <div>
         <p class="lede">We train a smaller model to do that job just as well, for less.</p>
         <p class="more"><a class="link" href="/research">Our research</a></p>
+        </div>
       </div>
     </section>
 
     <section class="section section--ink" id="pilots">
-      <div class="wrap center">
+      <div class="wrap row">
         <h2>One-month pilots</h2>
+        <div>
         <p class="lede">You cover the compute. We build it. Your team tests it on real work.</p>
         <p class="more"><a class="link" href="pilots.html">How pilots work</a></p>
+        </div>
       </div>
     </section>
 
     <section class="section" id="fit">
-      <div class="wrap center">
+      <div class="wrap row">
         <h2>Where it fits</h2>
+        <div>
         <p class="lede">Repeated tasks with a clear right answer: tickets, documents, routing, summaries.</p>
         <p class="more"><a class="link" href="guide-replace-frontier-model.html">When to replace a frontier model</a></p>
+        </div>
       </div>
     </section>
 
     <section class="section section--rule" id="team">
-      <div class="wrap center">
+      <div class="wrap row">
         <h2>Who we are</h2>
+        <div>
 {crew()}
         <p class="more"><a class="link" href="team.html">Meet the team</a></p>
+        </div>
       </div>
     </section>
 
