@@ -16,4 +16,10 @@ Teams already running a frontier language model in production that have a clear 
 
 - [Home](https://www.ithillabs.com/): overview, how it works, FAQ
 - [Apply as a design partner](https://www.ithillabs.com/request.html)
+
+## Guides
+
+- [What is task-specific post-training?](https://www.ithillabs.com/blog/what-is-task-specific-post-training/): definition, how it differs from prompting, fine-tuning and distillation, and which tasks it suits
+- [When can a smaller model replace a frontier model?](https://www.ithillabs.com/blog/small-models-vs-frontier-models/): checklist for deciding whether a workload is a good candidate
+- [How to test a smaller model before it replaces your frontier model](https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement/): step-by-step evaluation plan covering held-out data, output format, paired comparison and cost
 - Contact: hello@ithillabs.com

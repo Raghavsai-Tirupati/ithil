@@ -1,0 +1,59 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #0b0f12;
+  color: #e9ecee;
+  font: 19px/1.6 "Times New Roman", Times, serif;
+}
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid #8a9399; outline-offset: 3px; }
+
+.top {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px clamp(16px, 2.5vw, 40px);
+}
+.top img { height: 26px; width: auto; display: block; }
+.top nav a { color: #8a9399; text-decoration: none; margin-left: 24px; font-size: 16px; }
+.top nav a:hover { color: #e9ecee; }
+
+main { max-width: 720px; margin: 0 auto; padding: 8vh 6vw 10vh; }
+.eyebrow {
+  font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #8a9399; margin-bottom: 18px;
+}
+h1, h2, h3 { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(36px, 5vw, 56px); margin-bottom: 18px; }
+h2 { font-size: 30px; margin: 48px 0 14px; }
+h3 { font-size: 23px; margin: 28px 0 8px; }
+p, ul, ol { margin-bottom: 18px; color: #c9d0d4; }
+ul, ol { padding-left: 1.3em; }
+li { margin-bottom: 8px; }
+strong { color: #e9ecee; font-weight: 600; }
+.meta { color: #8a9399; font-size: 16px; margin-bottom: 36px; }
+
+.answer {
+  border-left: 2px solid #8a9399; padding: 4px 0 4px 20px; margin: 8px 0 36px;
+}
+.answer p { color: #e9ecee; margin: 0; }
+.answer .label { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #8a9399; margin-bottom: 6px; }
+
+.posts { list-style: none; padding: 0; }
+.posts li { border-top: 1px solid #22292e; padding: 26px 0; margin: 0; }
+.posts li:last-child { border-bottom: 1px solid #22292e; }
+.posts h2 { margin: 0 0 8px; font-size: 28px; }
+.posts h2 a { text-decoration: none; }
+.posts h2 a:hover { text-decoration: underline; }
+.posts p { margin: 0; }
+
+.faq details { border-top: 1px solid #22292e; padding: 18px 0; }
+.faq details:last-child { border-bottom: 1px solid #22292e; }
+.faq summary { cursor: pointer; list-style-position: inside; }
+.faq summary h3 { display: inline; font: inherit; color: #e9ecee; }
+.faq details p { margin: 10px 0 0; }
+
+.cta { margin-top: 56px; padding: 28px; background: #161b1f; }
+.cta p { margin-bottom: 14px; }
+.btn { display: inline-block; padding: 12px 18px; background: #fff; color: #0b1216; text-decoration: none; }
+.btn:hover { background: #e6eef0; }
+
+footer { text-align: center; color: #8a9399; font-size: 15px; padding: 0 6vw 6vh; }
+footer a { margin: 0 10px; }
