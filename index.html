@@ -6,14 +6,111 @@
   <title>Ithil Labs · Task-specific language model post-training</title>
   <meta name="description" content="Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.">
   <link rel="canonical" href="https://www.ithillabs.com/">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:url" content="https://www.ithillabs.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ithil Labs">
   <meta property="og:title" content="Ithil Labs · Task-specific language model post-training">
   <meta property="og:description" content="Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ithil Labs · Task-specific language model post-training">
   <meta name="twitter:description" content="Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta property="og:image:alt" content="Ithil Labs: smaller models, tuned for your task">
+  <meta name="twitter:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ithillabs.com/#website",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "Task-specific language model post-training",
+      "serviceType": "Language model post-training and evaluation",
+      "provider": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "areaServed": "Worldwide",
+      "description": "Ithil Labs post-trains smaller open-weight language models on your existing workloads and verifies performance before deployment to lower inference costs.",
+      "url": "https://www.ithillabs.com/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ithillabs.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Ithil Labs do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ithil Labs post-trains smaller, open-weight language models on examples from your existing workload. Before deployment, each candidate is tested against your current frontier model on held-out tasks, comparing task quality and inference cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why replace a frontier model with a smaller one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A smaller model specialized for one task can cost much less to run. Ithil Labs only recommends the switch when the smaller model meets your workload's quality requirements and lowers inference costs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What kind of models does Ithil Labs use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Smaller open-weight language models, post-trained on examples from your own workload."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you decide a smaller model is ready to deploy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both models run on held-out tasks from your workload. The candidate is deployed only if it meets the workload's quality targets and costs less than the current frontier model."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who is a good design partner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A team with an existing language model workload running on a frontier model, and a clear way to measure output quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get started?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apply as a design partner at ithillabs.com/request.html, or email hello@ithillabs.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
@@ -489,6 +586,20 @@
       .ith-footer__top { flex-direction: column; align-items: flex-start; }
       .ith-footer__links { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; }
     }
+
+    /* ---------- FAQ ---------- */
+    .ith-faq { background: #0b0f12; color: #e9ecee; padding: 10vh 6vw; }
+    .ith-faq__inner { max-width: 760px; margin: 0 auto; }
+    .ith-faq__eyebrow {
+      font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: #8a9399; margin: 0 0 2.4vh; text-align: center;
+    }
+    .ith-faq h2 { font-weight: 400; font-size: clamp(26px, 3vw, 40px); text-align: center; margin: 0 0 5vh; }
+    .ith-faq details { border-top: 1px solid #22292e; padding: 20px 0; }
+    .ith-faq details:last-child { border-bottom: 1px solid #22292e; }
+    .ith-faq summary { cursor: pointer; font-size: 20px; list-style-position: inside; }
+    .ith-faq summary:focus-visible { outline: 2px solid #8a9399; outline-offset: 4px; }
+    .ith-faq details p { color: #aab3b8; font-size: 17px; line-height: 1.55; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -578,6 +689,37 @@
   </section>
 
   <!-- Add published research results here after the methodology diagram. -->
+  <section class="ith-faq" id="faq" aria-labelledby="faq-title">
+    <div class="ith-faq__inner">
+      <p class="ith-faq__eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions about Ithil Labs</h2>
+      <details>
+        <summary><h3 style="display:inline;font:inherit">What does Ithil Labs do?</h3></summary>
+        <p>Ithil Labs post-trains smaller, open-weight language models on examples from your existing workload. Before deployment, each candidate is tested against your current frontier model on held-out tasks, comparing task quality and inference cost.</p>
+      </details>
+      <details>
+        <summary><h3 style="display:inline;font:inherit">Why replace a frontier model with a smaller one?</h3></summary>
+        <p>A smaller model specialized for one task can cost much less to run. Ithil Labs only recommends the switch when the smaller model meets your workload&#x27;s quality requirements and lowers inference costs.</p>
+      </details>
+      <details>
+        <summary><h3 style="display:inline;font:inherit">What kind of models does Ithil Labs use?</h3></summary>
+        <p>Smaller open-weight language models, post-trained on examples from your own workload.</p>
+      </details>
+      <details>
+        <summary><h3 style="display:inline;font:inherit">How do you decide a smaller model is ready to deploy?</h3></summary>
+        <p>Both models run on held-out tasks from your workload. The candidate is deployed only if it meets the workload&#x27;s quality targets and costs less than the current frontier model.</p>
+      </details>
+      <details>
+        <summary><h3 style="display:inline;font:inherit">Who is a good design partner?</h3></summary>
+        <p>A team with an existing language model workload running on a frontier model, and a clear way to measure output quality.</p>
+      </details>
+      <details>
+        <summary><h3 style="display:inline;font:inherit">How do I get started?</h3></summary>
+        <p>Apply as a design partner at ithillabs.com/request.html, or email hello@ithillabs.com.</p>
+      </details>
+    </div>
+  </section>
+
   <section class="ith-cta" id="design-partners">
     <div class="ith-container">
       <p class="ith-cta__eyebrow">Design partners</p>
@@ -599,6 +741,7 @@
             <li><a href="#top">Home</a></li>
             <li><a href="#what-we-do">What we do</a></li>
             <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#faq">FAQ</a></li>
             <li><a href="request.html">Apply as a design partner</a></li>
           </ul>
         </nav>

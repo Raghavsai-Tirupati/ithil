@@ -1,0 +1,19 @@
+# Ithil Labs
+
+> Ithil Labs post-trains smaller, open-weight language models on examples from a company's existing workload, then verifies them against the company's current frontier model before deployment, to lower inference costs without giving up task quality.
+
+## What we do
+
+- Post-train a smaller open-weight language model on examples from your existing language model workload.
+- Compare the candidate with your current frontier model on held-out tasks, measuring task quality and inference cost.
+- Deploy only if the candidate meets the workload's quality requirements and costs less to run.
+
+## Who it is for
+
+Teams already running a frontier language model in production that have a clear way to measure output quality. Ithil Labs is currently accepting design partners.
+
+## Links
+
+- [Home](https://www.ithillabs.com/): overview, how it works, FAQ
+- [Apply as a design partner](https://www.ithillabs.com/request.html)
+- Contact: hello@ithillabs.com
