@@ -356,7 +356,7 @@ team = f'''  <main id="main">
     <section class="page-head page-head--glow">
       <div class="wrap">
         <h1>The team</h1>
-        <p class="lede">Ithil Labs is built by three engineers at Texas A&amp;M. We’ve built AI that physicians use at Matic, and data systems for startups in legal tech and clinic billing.</p>
+        <p class="lede">Ithil Labs is built by three engineers at Texas A&amp;M. We’ve built AI that physicians use, and data systems for startups in legal tech and clinic billing.</p>
       </div>
     </section>
 
