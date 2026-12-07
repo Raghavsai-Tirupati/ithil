@@ -1,0 +1,45 @@
+# Deploys every push through the Vercel CLI using the project owner's token, so
+# commits by any collaborator deploy (Vercel's Git integration only deploys the
+# owner's commits on the Hobby plan). main -> production, other branches -> preview.
+#
+# Repo secrets (Settings -> Secrets and variables -> Actions):
+#   VERCEL_TOKEN       token from vercel.com/account/tokens (owner's account)
+#   VERCEL_ORG_ID      Vercel team/user ID (Team Settings -> General)
+#   VERCEL_PROJECT_ID  ID of the project serving ithillabs.com (Project Settings -> General)
+name: Deploy to Vercel
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  PROD: ${{ github.ref == 'refs/heads/main' && '--prod' || '' }}
+  TARGET: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check secrets
+        run: |
+          for v in VERCEL_TOKEN VERCEL_ORG_ID VERCEL_PROJECT_ID; do
+            [ -n "${!v}" ] || { echo "::error::Missing repo secret $v"; exit 1; }
+          done
+      - uses: actions/checkout@v4
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
+      - run: vercel build $PROD --token="$VERCEL_TOKEN"
+      - name: Deploy
+        run: |
+          url=$(vercel deploy --prebuilt $PROD --token="$VERCEL_TOKEN")
+          echo "Deployed ($TARGET): $url" | tee -a "$GITHUB_STEP_SUMMARY"
