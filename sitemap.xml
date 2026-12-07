@@ -2,4 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.ithillabs.com/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://www.ithillabs.com/request.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/what-is-task-specific-post-training/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/small-models-vs-frontier-models/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement/</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>
