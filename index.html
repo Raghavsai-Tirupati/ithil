@@ -106,149 +106,42 @@
 
     <section class="section" id="what-we-do">
       <div class="wrap statement">
-        <h2>Most production AI does one job, <em>thousands of times a day.</em></h2>
+        <h2>Most AI in production does one job, <em>over and over.</em></h2>
         <div class="prose">
-          <p>Frontier models are built to do anything, and they’re priced that way. If your workload is a single task that repeats, you’re paying for capability you don’t use.</p>
-          <p>We take the examples your system already produces, post-train a smaller open-weight model on them, and build the automation it needs to run in production. Then we test it against the model you use today, on work it has never seen. If it doesn’t hold up, it doesn’t ship.</p>
+          <p>Frontier models are priced to do anything. We train a smaller open-weight model on the work yours already does, build what it needs to run, and only switch you over once it matches on work it has never seen.</p>
+          <p><a class="link" href="/approach.html">Our approach</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section section--ink" id="how-it-works">
+    <section class="section section--ink" id="pilots">
       <div class="wrap">
-        <div class="section__head">
-          <h2>How it works</h2>
-        </div>
-        <div class="process">
-          <ol class="steps">
-            <li><h3>Learn from your workload</h3><p>We start from the inputs and outputs your current model already handles.</p></li>
-            <li><h3>Train a smaller model</h3><p>We fine-tune an open-weight model on those examples and build the pipeline around it.</p></li>
-            <li><h3>Test before anything changes</h3><p>Both models run on held-out work and are scored with your own measure of quality.</p></li>
-            <li><h3>Go live only if it’s ready</h3><p>If the smaller model meets your bar and costs less to run, it ships. If not, nothing changes.</p></li>
-          </ol>
-          <div class="diagram">
-      <svg class="ith-dg" viewBox="80 0 1000 640" role="img" aria-labelledby="ith-dg-title ith-dg-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="ith-dg-title">Task-specific model specialization and evaluation</title>
-        <desc id="ith-dg-desc">Post-train a smaller open-weight model on workload examples. Compare it with the current frontier model on held-out tasks for quality and inference cost. Deploy only if the candidate meets the workload’s quality requirements and lowers inference costs.</desc>
-        <defs>
-          <marker id="ith-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M0,0 L10,5 L0,10 z" fill="#9aa1a6"/>
-          </marker>
-        </defs>
+        <h2 class="terms">Pilots run for one month. <span>You cover the compute, we build the model and the system around it, and your team tests it on real work.</span> If it earns its place, buy it outright or lease it from us.</h2>
+        <p class="after-terms"><a class="link" href="/pilots.html">How pilots work</a></p>
+      </div>
+    </section>
 
-        <rect x="100" y="90" width="425" height="420" rx="18" class="model-frame"/>
-        <text x="312" y="133" class="eyebrow">EXISTING WORKLOAD</text>
-        <rect x="137" y="161" width="351" height="66" rx="6" class="model-card"/>
-        <text x="312" y="202" class="label">Frontier model</text>
-        <rect x="137" y="251" width="351" height="66" rx="6" class="model-card"/>
-        <text x="312" y="292" class="label">Workload examples</text>
-        <path d="M312 317 V399" class="connector" marker-end="url(#ith-arrow)"/>
-        <path d="M312 317 V399" class="flow training-flow" pathLength="1"/>
-        <rect x="321" y="343" width="160" height="30" rx="5" class="model-frame"/>
-        <text x="401" y="366" class="eyebrow">POST-TRAIN</text>
-        <rect x="137" y="401" width="351" height="66" rx="6" class="model-card"/>
-        <text x="312" y="442" class="label">Open-weight model</text>
-
-        <path d="M488 194 H561 L700 232 M488 434 H561 L700 386" class="connector"/>
-        <path d="M488 194 H561 L700 232" class="flow evaluation-flow" pathLength="1"/>
-        <path d="M488 434 H561 L700 386" class="flow evaluation-flow" pathLength="1"/>
-        <circle cx="875" cy="300" r="186" class="lens-bg"/>
-        <text x="875" y="213" class="eyebrow">HELD-OUT TASKS</text>
-        <rect x="740" y="237" width="270" height="138" rx="8" class="lens-cell"/>
-        <path d="M740 306 H1010" class="guide"/>
-        <text x="875" y="281" class="label">Task quality</text>
-        <text x="875" y="350" class="label">Inference cost</text>
-        <rect x="731" y="228" width="288" height="156" rx="12" class="eval-highlight"/>
-        <path d="M875 487 V509" class="connector" marker-end="url(#ith-arrow)"/>
-        <rect x="715" y="520" width="320" height="48" rx="10" class="tag"/>
-        <text x="858" y="552" class="label">Deploy if ready</text>
-        <path d="M993 545 l6 6 12 -13" class="check"/>
-
-        <text x="600" y="620" class="caption step step-1">Post-train a smaller model on workload examples.</text>
-        <text x="600" y="620" class="caption step step-2">Compare both models on held-out tasks.</text>
-        <text x="600" y="620" class="caption step step-3">Deploy if it meets quality targets and costs less.</text>
-        <text x="600" y="620" class="caption static-caption">Post-train on examples, then verify before deployment.</text>
-      </svg>
-
-          </div>
+    <section class="section" id="fit">
+      <div class="wrap split">
+        <h2>Where it fits</h2>
+        <div class="prose">
+          <p class="fit-line">Narrow tasks that repeat at volume and have a clear right answer: sorting tickets, pulling fields from documents, routing messages, writing structured summaries.</p>
+          <p><a class="link" href="/guide-replace-frontier-model.html">Guide to replacing a frontier model</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="pilots">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Start with a one-month pilot.</h2>
-          <p class="lede">The simplest way to find out whether a smaller model can take over your workload is to run one on it.</p>
+    <section class="section section--rule" id="team">
+      <div class="wrap split">
+        <h2>Who we are</h2>
+        <div>
+          <ul class="crew">
+            <li><img src="/assets/img/team/shivam.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Shivam Kanodia</strong>Incoming Commercial S&amp;O Intern @ Zipline</span></li>
+            <li><img src="/assets/img/team/amrit.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Amritaraj Nair</strong>SWE @ Matic</span></li>
+            <li><img src="/assets/img/team/raghav.webp" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>Raghavsai Tirupati</strong>Incoming MLE Intern @ Gulfstream</span></li>
+          </ul>
+          <p style="margin-top:28px"><a class="link" href="/team.html">Meet the team</a></p>
         </div>
-        <div class="phases">
-          <div class="phase"><p class="phase__when">Month one</p><h3>We build it</h3><p>You cover the compute. We train the model and set up the system around it, on your workload.</p></div>
-          <div class="phase"><p class="phase__when">During the pilot</p><h3>You test it</h3><p>Your team runs it on real work and compares it with what you use today.</p></div>
-          <div class="phase"><p class="phase__when">After the pilot</p><h3>You choose</h3><p>Buy the system outright for a flat fee, or lease it from us and we keep it running.</p></div>
-        </div>
-        <p style="margin-top:40px"><a class="link" href="/pilots.html">How pilots work</a></p>
-      </div>
-    </section>
-
-    <section class="section section--ink" id="fit">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Is your workload a fit?</h2>
-        </div>
-        <div class="fit">
-          <div class="yes">
-            <h3>Good candidates</h3>
-            <ul>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A narrow task that repeats: classification, extraction, routing, tagging, structured summaries</li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Steady volume, so model costs add up</li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A clear way to tell a good output from a bad one</li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Examples of the work, from logs or labels</li>
-            </ul>
-          </div>
-          <div class="no">
-            <h3>Probably not yet</h3>
-            <ul>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Open-ended chat across any topic</li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Requirements that change every week</li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>No reliable way to measure quality</li>
-              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Low volume, where the current bill doesn’t matter</li>
-            </ul>
-          </div>
-        </div>
-        <p style="margin-top:40px"><a class="link" href="/guide-replace-frontier-model.html">Read the full guide to replacing a frontier model</a></p>
-      </div>
-    </section>
-
-    <section class="section" id="team">
-      <div class="wrap">
-        <div class="section__head">
-          <h2>Who we are</h2>
-          <p class="lede">Ithil Labs is three Texas A&amp;M engineers who have built and shipped AI systems at startups and in industry.</p>
-        </div>
-      <div class="team team--compact">
-        <article class="person">
-          <div class="person__photo"><img src="/assets/img/team/shivam.webp" alt="Shivam Kanodia" width="560" height="560" loading="lazy" decoding="async"></div>
-          <h3 class="person__name">Shivam Kanodia</h3>
-          <p class="person__school">Industrial Eng. + M.S. Finance, Texas A&amp;M</p>
-          <ul class="person__roles"><li>Incoming Commercial S&amp;O Intern @ Zipline</li><li>SWE @ Matic</li><li>Analyst @ Legends</li></ul>
-          <p class="person__links"><a class="link" href="https://www.linkedin.com/in/shivamkanodia19/" rel="noopener">LinkedIn</a></p>
-        </article>
-        <article class="person">
-          <div class="person__photo"><img src="/assets/img/team/amrit.webp" alt="Amritaraj Nair" width="560" height="560" loading="lazy" decoding="async"></div>
-          <h3 class="person__name">Amritaraj Nair</h3>
-          <p class="person__school">Computer Science + Math, Texas A&amp;M</p>
-          <ul class="person__roles"><li>SWE @ Matic</li><li>SWE @ MagNet Agents</li><li>CTO @ ClinicalHours</li></ul>
-          <p class="person__links"><a class="link" href="https://www.linkedin.com/in/amritnair1/" rel="noopener">LinkedIn</a> <a class="link" href="https://github.com/amritnair" rel="noopener">GitHub</a></p>
-        </article>
-        <article class="person">
-          <div class="person__photo"><img src="/assets/img/team/raghav.webp" alt="Raghavsai Tirupati" width="560" height="560" loading="lazy" decoding="async"></div>
-          <h3 class="person__name">Raghavsai Tirupati</h3>
-          <p class="person__school">Computer Science + Applied Math, Texas A&amp;M</p>
-          <ul class="person__roles"><li>Incoming MLE Intern @ Gulfstream</li><li>Founding SWE @ Althais (Antler)</li><li>SWE @ Brinks Home</li></ul>
-          <p class="person__links"><a class="link" href="https://www.linkedin.com/in/raghavsait/" rel="noopener">LinkedIn</a> <a class="link" href="https://github.com/Raghavsai-Tirupati" rel="noopener">GitHub</a></p>
-        </article>
-      </div>
-        <p style="margin-top:40px"><a class="link" href="/team.html">Meet the team</a></p>
       </div>
     </section>
 
