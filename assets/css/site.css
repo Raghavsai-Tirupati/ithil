@@ -386,7 +386,7 @@ h1 .line, h2 .line { display: block; }
   .phases { grid-template-columns: 1fr; border-top: 0; }
   .phase, .phase + .phase { padding: 26px 0; border-left: 0; border-top: 1px solid var(--line); }
   .fit, .options { grid-template-columns: 1fr; }
-  .hero__body { justify-content: flex-start; padding-top: 15vh; }
+  .hero__body { justify-content: flex-start; padding-top: max(15vh, 108px); }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
