@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Ithil Labs</title>
+  <meta name="description" content="Ithil Labs research on post-training small open-weight language models: pre-registered studies comparing fine-tuned models with frontier APIs, with full results, failures and limitations.">
+  <link rel="canonical" href="https://www.ithillabs.com/research/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:url" content="https://www.ithillabs.com/research/">
+  <meta property="og:title" content="Research · Ithil Labs">
+  <meta property="og:description" content="Pre-registered studies on when small fine-tuned models can replace frontier models, and when they cannot.">
+  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/research/research.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.ithillabs.com/research/#page",
+      "name": "Ithil Labs Research",
+      "url": "https://www.ithillabs.com/research/",
+      "description": "Pre-registered studies on post-training small open-weight language models and comparing them with frontier models.",
+      "publisher": {"@type": "Organization", "@id": "https://www.ithillabs.com/#org", "name": "Ithil Labs", "url": "https://www.ithillabs.com/"},
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "url": "https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling/", "name": "A fine-tuned 4B model matches frontier models on tool calling"},
+          {"@type": "ListItem", "position": 2, "url": "https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/", "name": "What narrow fine-tuning cannot teach a model"}
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ithillabs.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://www.ithillabs.com/research/"}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs"></a>
+    <nav aria-label="Main"><a href="/research/" aria-current="page">Research</a><a href="/blog/">Blog</a><a href="/request.html">Apply</a></nav>
+  </header>
+  <main class="wide">
+    <p class="eyebrow">Research</p>
+    <h1>Research</h1>
+    <p class="lede">We study when a small, post-trained open-weight model can replace a frontier model on a real workload, and when it cannot. Every study is pre-registered, every number is recomputed from raw outputs, and we publish the failures with the wins.</p>
+
+    <a class="featured" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling/">
+      <div>
+        <p class="tagline"><span class="tag">Evaluation</span> · <time datetime="2026-12-07">7 Dec 2026</time></p>
+        <h2>A fine-tuned 4B model matches frontier models on tool calling</h2>
+        <p>95.7% strict accuracy on tool schemas never seen in training, non-inferior to Claude Opus 5.5 and Gemini 4 Carbon, and $3.09 to train.</p>
+      </div>
+      <svg viewBox="0 0 400 220" role="img" aria-label="Unseen-schema accuracy: fine-tuned 4B 95.7%, Gemini 4 Carbon 87.0%, Claude Opus 5.5 84.5%, best prompt 67.7%">
+        <g font-family="Times New Roman, serif" font-size="14" fill="#c9d0d4">
+          <text x="24" y="40" fill="#fff">Fine-tuned 4B</text><rect x="24" y="48" width="306" height="16" fill="#e9ecee"/><text x="338" y="61" fill="#fff">95.7%</text>
+          <text x="24" y="88">Gemini 4 Carbon</text><rect x="24" y="96" width="278" height="16" fill="#4a565e"/><text x="310" y="109">87.0%</text>
+          <text x="24" y="136">Claude Opus 5.5</text><rect x="24" y="144" width="270" height="16" fill="#4a565e"/><text x="302" y="157">84.5%</text>
+          <text x="24" y="184">Same 4B, best prompt</text><rect x="24" y="192" width="217" height="16" fill="#2e373d"/><text x="249" y="205">67.7%</text>
+        </g>
+      </svg>
+    </a>
+
+    <h2 style="font-size:26px;margin-top:0">All studies</h2>
+    <ul class="cards">
+      <li><a class="card" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling/">
+        <p class="tagline"><span class="tag">Evaluation</span> · Research 002</p>
+        <h3>A fine-tuned 4B model matches frontier models on tool calling</h3>
+        <p>LoRA beat the best prompt on the same model by 28 points on unseen schemas. 400 examples were enough to beat every prompt.</p>
+      </a></li>
+      <li><a class="card" href="/research/what-narrow-fine-tuning-cannot-teach/">
+        <p class="tagline"><span class="tag">Failure analysis</span> · Research 003–004</p>
+        <h3>What narrow fine-tuning cannot teach a model</h3>
+        <p>99.7% on familiar codes, 0% on held-out ones. Retrieval recovers most of the gap; output contracts do not transfer.</p>
+      </a></li>
+      <li><div class="card">
+        <p class="tagline"><span class="tag">Generalisation</span> · Research 005 <span class="status">In progress</span></p>
+        <h3>Does a staged method generalise to independently written notes?</h3>
+        <p>A code-book pre-training stage plus a task adapter, tested on notes written outside our own data generator. Results will be published when the study completes.</p>
+      </div></li>
+    </ul>
+
+    <h2>How we run studies</h2>
+    <ul>
+      <li><strong>Pre-registered.</strong> Scoring rules, headline comparisons and margins are fixed before the first run. Deviations are logged.</li>
+      <li><strong>Held out by category.</strong> We test on tools, codes or formats the model never saw, not only random rows.</li>
+      <li><strong>Paired against what you run today.</strong> Same inputs, paired bootstrap intervals, and a non-inferiority margin, because the question is whether a replacement is safe.</li>
+      <li><strong>Recomputed and costed.</strong> Every published number is recomputed from stored raw outputs, and every study reports its GPU and API spend.</li>
+    </ul>
+
+    <aside class="cta">
+      <p>Want this evaluation on your own workload? We post-train a smaller model on it and compare it with your current model before anything changes.</p>
+      <a class="btn" href="/request.html">Apply as a design partner →</a>
+    </aside>
+  </main>
+  <footer>
+    <a href="/">Home</a><a href="/research/">Research</a><a href="/blog/">Blog</a><a href="/request.html">Apply as a design partner</a><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+    <p style="margin-top:14px">© 2026 Ithil Labs</p>
+  </footer>
+</body>
+</html>

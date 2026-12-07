@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What narrow fine-tuning cannot teach a model · Ithil Labs Research</title>
+  <meta name="description" content="A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones. Putting the missing codes in the prompt recovered +58.5 points. What over-specialisation looks like, and how we test for it.">
+  <link rel="canonical" href="https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:url" content="https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/">
+  <meta property="og:title" content="What narrow fine-tuning cannot teach a model">
+  <meta property="og:description" content="99.7% on familiar codes, 0% on held-out ones. Retrieval recovers most of the gap. Results from Ithil Labs Research 003 and 004.">
+  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What narrow fine-tuning cannot teach a model">
+  <meta name="twitter:description" content="99.7% on familiar codes, 0% on held-out ones. Retrieval recovers most of the gap.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta name="citation_title" content="What narrow fine-tuning cannot teach a model">
+  <meta name="citation_author" content="Ithil Labs">
+  <meta name="citation_publication_date" content="2026/12/07">
+  <meta name="citation_technical_report_institution" content="Ithil Labs">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <link rel="stylesheet" href="/research/research.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/#article",
+      "headline": "What narrow fine-tuning cannot teach a model",
+      "alternativeHeadline": "Research 003 and 004: held-out and output-contract failures of LoRA fine-tuning on synthetic diagnosis coding",
+      "abstract": "Qwen3-4B fine-tuned with LoRA on 6,400 synthetic claim cases scored 99.5-99.8% on test cases drawn from its training vocabulary and 0% on cases whose diagnosis codes were held out of training, in all three seeds. Listing the codes in the prompt raised held-out accuracy by 58.5 points. At larger scale, without retrieved candidates the model answered 406 of 929 unfamiliar diagnoses with a code from its training vocabulary; with keyword-retrieved candidates it got 759 of 929 right. An adapter trained on a different output contract produced 0 of 30 schema-valid outputs on a real production prompt. All data is synthetic; no patient data was used.",
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": ["fine-tuning", "LoRA", "over-specialisation", "held-out evaluation", "ICD-10-CM", "retrieval-augmented generation", "structured output", "constrained decoding", "small language models"],
+      "mainEntityOfPage": "https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/",
+      "image": "https://www.ithillabs.com/hero-mountains.png",
+      "author": {"@type": "Organization", "@id": "https://www.ithillabs.com/#org", "name": "Ithil Labs", "url": "https://www.ithillabs.com/"},
+      "publisher": {"@type": "Organization", "@id": "https://www.ithillabs.com/#org", "name": "Ithil Labs", "url": "https://www.ithillabs.com/"}
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.ithillabs.com/"},
+        {"@type": "ListItem", "position": 2, "name": "Research", "item": "https://www.ithillabs.com/research/"},
+        {"@type": "ListItem", "position": 3, "name": "What narrow fine-tuning cannot teach a model", "item": "https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Can a fine-tuned model handle categories it never saw in training?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Not if the knowledge is missing from both the training data and the input. In Ithil Labs' Research 003, a fine-tuned Qwen3-4B scored 99.5-99.8% on familiar diagnosis codes and 0% on held-out ones in all three seeds. Fine-tuning teaches behaviour and format; it cannot supply facts the model was never shown."}},
+        {"@type": "Question", "name": "Does more fine-tuning data make over-specialisation worse?",
+         "acceptedAnswer": {"@type": "Answer", "text": "It can. Adapters trained on 1,600 examples still recalled one held-out code in up to 79 of 87 cases; all three adapters trained on 6,400 examples recalled it in 0 of 87 and wrote a training-vocabulary code instead. Dev-set accuracy did not reveal this."}},
+        {"@type": "Question", "name": "How do you fix a fine-tuned model that fails on unseen categories?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Put the missing knowledge in the input. Listing the diagnosis code book in the prompt raised held-out accuracy by 58.5 points (95% CI 42.6 to 72.2). In Research 004, keyword-retrieved candidates cut wrong training-vocabulary substitutions from 406 to 70 of 929 unfamiliar diagnoses."}},
+        {"@type": "Question", "name": "Why test a fine-tuned model on the exact production prompt?",
+         "acceptedAnswer": {"@type": "Answer", "text": "Because output contracts do not transfer. An adapter trained on a different synthetic output format produced 0 of 30 schema-valid outputs on a real production prompt, even though it scored 99.5% on its own test set."}}
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs"></a>
+    <nav aria-label="Main"><a href="/research/">Research</a><a href="/blog/">Blog</a><a href="/request.html">Apply</a></nav>
+  </header>
+  <main>
+    <p class="eyebrow"><a href="/research/">Research</a> · Failure analysis</p>
+    <article>
+      <h1>What narrow fine-tuning cannot teach a model</h1>
+      <p class="byline"><span>Ithil Labs Research</span><span><time datetime="2026-12-07">7 December 2026</time></span><span>Research 003 &amp; 004</span><span>7 min read</span></p>
+
+      <div class="answer"><p class="label">Summary</p><p>A fine-tuned 4B model scored <strong>99.7% on diagnosis codes it was trained on and 0% on codes held out of training</strong>. More data made that worse, not better. Putting the missing codes in the prompt recovered most of the gap. We publish this because a replacement model is only safe if you know where it breaks, and this is how we find out before a customer does.</p></div>
+
+      <div class="actions">
+        <a class="btn" href="#results">See the results</a>
+        <a class="btn ghost" href="mailto:hello@ithillabs.com?subject=Research%20003-004%20technical%20report">Request the technical report</a>
+        <a class="btn ghost" href="#cite">Cite</a>
+      </div>
+
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>99.7%</b><span>on familiar codes (6,400 examples, 3-seed mean)</span></div>
+        <div class="stat" role="listitem"><b>0%</b><span>on held-out codes, all three seeds</span></div>
+        <div class="stat" role="listitem"><b>+58.5</b><span>points when the code book is in the prompt</span></div>
+        <div class="stat" role="listitem"><b>0 / 30</b><span>schema-valid on a mismatched production prompt</span></div>
+      </div>
+
+      <section class="findings" aria-labelledby="kf">
+        <h2 id="kf">Key findings</h2>
+        <ol>
+          <li><strong>Fine-tuning teaches behaviour, not missing facts.</strong> A model cannot write a code it was neither trained on nor shown. Held-out service tokens that appeared in the prompt were handled at 90–100%; held-out diagnosis codes that appeared in neither scored 0–39%.</li>
+          <li><strong>More narrow data erased what the base model knew.</strong> At 1,600 examples some adapters still recalled one held-out code in up to 79 of 87 cases. At 6,400 all three recalled it in 0 of 87. Dev accuracy gave no warning.</li>
+          <li><strong>Retrieval fixes most of it.</strong> With the codes in the prompt, held-out accuracy rose 58.5 points, and the fine-tune then beat a prompted 120B open model given the same codes by 30.5 points.</li>
+          <li><strong>Output contracts do not transfer.</strong> An adapter trained on a different output format produced 0 of 30 schema-valid outputs on a real production prompt.</li>
+        </ol>
+      </section>
+
+      <h2 id="question">The question</h2>
+      <p>Our <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling/">tool-calling study</a> showed a small fine-tuned model can match frontier models on a narrow task. The obvious next question is where that stops. We built a harder, knowledge-heavy task: turn a short clinical-style note into a structured claim with ICD-10-CM diagnosis codes, then deliberately held some diagnosis families out of training.</p>
+      <p class="note">All notes and labels are synthetic. No patient data was used. This tests the output contract and generalisation, not clinical coding accuracy.</p>
+
+      <h2 id="results">Results</h2>
+      <figure>
+        <svg viewBox="0 0 760 330" role="img" aria-labelledby="f1t f1d">
+          <title id="f1t">Familiar versus held-out accuracy as training data grows</title>
+          <desc id="f1d">Mean of three seeds. 100 examples: 50.3% familiar, 2.2% held-out. 400: 92.9% and 10.2%. 1,600: 99.0% and 23.7%. 6,400: 99.7% and 0%.</desc>
+          <g font-family="Times New Roman, serif" font-size="14" fill="#8a9399">
+            <g stroke="#22292e"><line x1="80" y1="20" x2="730" y2="20"/><line x1="80" y1="80" x2="730" y2="80"/><line x1="80" y1="140" x2="730" y2="140"/><line x1="80" y1="200" x2="730" y2="200"/><line x1="80" y1="260" x2="730" y2="260" stroke="#3a454c"/></g>
+            <text x="70" y="25" text-anchor="end">100%</text><text x="70" y="85" text-anchor="end">75%</text><text x="70" y="145" text-anchor="end">50%</text><text x="70" y="205" text-anchor="end">25%</text><text x="70" y="265" text-anchor="end">0%</text>
+            <text x="170" y="282" text-anchor="middle">100</text><text x="330" y="282" text-anchor="middle">400</text><text x="490" y="282" text-anchor="middle">1,600</text><text x="650" y="282" text-anchor="middle">6,400</text>
+            <text x="405" y="302" text-anchor="middle">training examples</text>
+            <rect x="80" y="312" width="12" height="12" fill="#e9ecee"/><text x="98" y="323">familiar test codes</text>
+            <rect x="250" y="312" width="12" height="12" fill="#8a9399"/><text x="268" y="323">held-out codes</text>
+          </g>
+          <g fill="#e9ecee"><rect x="115" y="139.4" width="50" height="120.6"/><rect x="275" y="37" width="50" height="223"/><rect x="435" y="22.3" width="50" height="237.7"/><rect x="595" y="20.8" width="50" height="239.2"/></g>
+          <g fill="#8a9399"><rect x="175" y="254.8" width="50" height="5.2"/><rect x="335" y="235.6" width="50" height="24.4"/><rect x="495" y="203.2" width="50" height="56.8"/><rect x="655" y="258" width="50" height="2"/></g>
+          <g font-family="Times New Roman, serif" font-size="14" text-anchor="middle"><text x="200" y="248" fill="#c9d0d4">2%</text><text x="360" y="229" fill="#c9d0d4">10%</text><text x="520" y="197" fill="#c9d0d4">24%</text><text x="680" y="250" fill="#fff" font-weight="600">0%</text></g>
+        </svg>
+        <figcaption><b>Figure 1.</b> Fully correct cases on the familiar test set versus cases whose diagnosis codes were held out of training (600 and 200 cases; mean of three seeds per size). Familiar accuracy keeps climbing while held-out accuracy collapses to zero at the largest size. Selecting checkpoints on dev data would not have caught it.</figcaption>
+      </figure>
+
+      <h3>Give the model the missing knowledge</h3>
+      <p>We repeated the experiment with the diagnosis code book listed in the prompt at training and test time. At the largest size, held-out accuracy rose <strong>+58.5 points</strong> (95% CI 42.6 to 72.2), to 48–68% across seeds. With the same code book, the fine-tuned 4B model beat a prompted GPT-OSS 120B on held-out cases by <strong>+30.5 points</strong> (15.8 to 43.2).</p>
+      <p>Research 004 reproduced this at scale: 3,200 training notes, a 1,571-code vocabulary, and 929 diagnoses from families the model never trained on. We added keyword retrieval from the public ICD-10-CM code book.</p>
+
+      <figure>
+        <svg viewBox="0 0 760 170" role="img" aria-labelledby="f2t f2d">
+          <title id="f2t">Outcome for 929 unfamiliar diagnoses, with and without retrieved candidates</title>
+          <desc id="f2d">Without candidates: 105 right, 406 replaced with a training-vocabulary code, 418 other errors or abstentions. With candidates: 759 right, 70 training-vocabulary substitutions, 100 other.</desc>
+          <g font-family="Times New Roman, serif" font-size="15" fill="#c9d0d4">
+            <text x="130" y="42" text-anchor="end">Without retrieval</text>
+            <rect x="140" y="22" width="67.8" height="30" fill="#e9ecee"/><rect x="207.8" y="22" width="262.2" height="30" fill="#6b767d"/><rect x="470" y="22" width="270" height="30" fill="#2e373d"/>
+            <text x="150" y="70" fill="#fff">105 right</text><text x="216" y="43" fill="#0b0f12">406 training code substituted</text><text x="480" y="43">418 other wrong / abstained</text>
+            <text x="130" y="112" text-anchor="end">With retrieval</text>
+            <rect x="140" y="92" width="490.2" height="30" fill="#e9ecee"/><rect x="630.2" y="92" width="45.2" height="30" fill="#6b767d"/><rect x="675.4" y="92" width="64.6" height="30" fill="#2e373d"/>
+            <text x="150" y="113" fill="#0b0f12" font-weight="600">759 right</text><text x="630" y="142">70</text><text x="684" y="142">100</text>
+          </g>
+        </svg>
+        <figcaption><b>Figure 2.</b> What the fine-tuned model wrote for 929 diagnoses from unfamiliar code families (Research 004, seed 0). Without candidates it reached for a code it already knew 44% of the time. With up to 24 retrieved candidate codes in the prompt, substitutions fell from 406 to 70.</figcaption>
+      </figure>
+
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Exact match, 800 cases each</th><th class="n">Familiar, with retrieval</th><th class="n">Unfamiliar, with retrieval</th><th class="n">Unfamiliar, without</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>Qwen3-4B fine-tuned (ours)</td><td class="n">90.4%</td><td class="n">74.9%</td><td class="n">10.4%</td></tr>
+          <tr><td>GPT-OSS 120B, best prompt</td><td class="n">57.4%</td><td class="n">54.2%</td><td class="n">13.8%</td></tr>
+          <tr><td>Qwen3-4B, best prompt</td><td class="n">52.2%</td><td class="n">43.4%</td><td class="n">2.8%</td></tr>
+          <tr><td>Rule-based coder</td><td class="n">37.4%</td><td class="n">36.2%</td><td class="n">36.2%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>With retrieval, the fine-tune leads every baseline by 20 to 53 points. Without it, on unfamiliar diagnoses, it falls 25.9 points <em>below</em> a model-free rule coder. The model is only as good as the information it is given.</p>
+
+      <h3>The format has to match production exactly</h3>
+      <p>We then ran the Research 003 adapter on a real production prompt from a structured-output workflow, over 30 synthetic cases. Trained on a different output contract, it produced <strong>0 of 30 schema-valid outputs</strong>. Unmodified Qwen3 models from 1.7B to 14B got 0 cases fully right. A second lesson: under vLLM, schema-constrained decoding enforces a schema the model never sees. GPT-OSS 120B went from 0 of 30 fully correct to 10 of 30 when we wrote the schema into the prompt instead.</p>
+
+      <h2 id="practice">What we do differently because of this</h2>
+      <ul>
+        <li><strong>Hold out whole categories</strong>, not just random rows, and report them separately from the familiar test set.</li>
+        <li><strong>Supply reference knowledge in the input</strong> through retrieval when the label space is large or changing, rather than expecting the weights to hold it.</li>
+        <li><strong>Train and test on the exact production contract:</strong> the real prompt, the real schema, the real delivery path.</li>
+        <li><strong>Never select checkpoints on in-distribution dev data alone.</strong> Every 6,400-example checkpoint scored 0% on held-out cases.</li>
+      </ul>
+
+      <h2 id="method">Method</h2>
+      <ul>
+        <li><strong>Research 003.</strong> Generated task with real ICD-10-CM codes and invented service tokens. 6,400 training cases nested 100 ⊂ 400 ⊂ 1,600 ⊂ 6,400; 600 test; 200 held-out-diagnosis cases; three seeds per size (21 adapters). LoRA rank 16, alpha 32, learning rate 2e-4. Headline adapter: 25 minutes, $1.81.</li>
+        <li><strong>Research 004.</strong> 16,200 scenario specifications from 1,571 codes in 307 families, chosen by a written rule from CDC NAMCS 2019 frequencies and frozen before any note was written. Notes written by GPT-OSS 120B and checked by Qwen3-14B; 3,200 train, 800 familiar and 800 unfamiliar test cases. Headline adapter: 45 minutes, $3.31.</li>
+        <li>Both designs were pre-registered, with deviations logged. All numbers recomputed from raw outputs. Serving on vLLM 0.34.0, greedy decoding.</li>
+      </ul>
+
+      <h2 id="limits">Limitations</h2>
+      <ul>
+        <li>All data is synthetic and model-written. No certified coder reviewed the labels; this is not a clinical accuracy result.</li>
+        <li>The production-prompt set has 30 cases, so it can show only large gaps (about ±18 points).</li>
+        <li>Teaching the model to abstain did not transfer: it abstained on 60 of 929 unfamiliar diagnoses.</li>
+        <li>Follow-up work on independently written notes (Research 005) is in progress.</li>
+      </ul>
+      <p class="note">This is a technical report, not peer-reviewed. A preprint is in preparation.</p>
+
+      <h2 id="cite">Cite this work</h2>
+<pre class="cite">@techreport{ithil2026heldout,
+  title       = {What narrow fine-tuning cannot teach a model},
+  author      = {{Ithil Labs}},
+  institution = {Ithil Labs},
+  number      = {Research 003--004},
+  year        = {2026},
+  month       = dec,
+  url         = {https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach/}
+}</pre>
+    </article>
+
+    <section class="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Common questions</h2>
+      <details><summary><h3>Can a fine-tuned model handle categories it never saw in training?</h3></summary>
+        <p>Not if the knowledge is in neither the training data nor the input. Our fine-tuned model scored 99.7% on familiar codes and 0% on held-out ones. Fine-tuning teaches behaviour and format; it cannot supply missing facts.</p></details>
+      <details><summary><h3>Does more fine-tuning data make over-specialisation worse?</h3></summary>
+        <p>It can. Adapters at 1,600 examples still recalled one held-out code in up to 79 of 87 cases; at 6,400 examples all three recalled it in 0 of 87. Dev accuracy did not show it.</p></details>
+      <details><summary><h3>How do you fix a fine-tuned model that fails on unseen categories?</h3></summary>
+        <p>Put the knowledge in the input. The code book in the prompt added 58.5 points on held-out cases, and retrieval cut wrong substitutions from 406 to 70 of 929.</p></details>
+      <details><summary><h3>Why test a fine-tuned model on the exact production prompt?</h3></summary>
+        <p>Output contracts do not transfer. An adapter that scored 99.5% on its own test set produced 0 of 30 schema-valid outputs on a mismatched production prompt.</p></details>
+    </section>
+
+    <aside class="cta">
+      <p>Read next: <a href="/blog/how-to-evaluate-a-model-replacement/">How to test a smaller model before it replaces your frontier model</a>.</p>
+      <p>We run held-out and production-contract tests on your workload before any model goes live.</p>
+      <a class="btn" href="/request.html">Apply as a design partner →</a>
+    </aside>
+  </main>
+  <footer>
+    <a href="/">Home</a><a href="/research/">Research</a><a href="/blog/">Blog</a><a href="/request.html">Apply as a design partner</a><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+    <p style="margin-top:14px">© 2026 Ithil Labs</p>
+  </footer>
+</body>
+</html>
