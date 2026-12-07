@@ -478,3 +478,40 @@ h1 .line, h2 .line { display: block; }
 
 /* Inner pages: the header already gives room, so the first section needs less */
 .page-head + .section { padding-top: clamp(56px, 7vw, 104px); }
+
+/* ---------- Research and blog ---------- */
+.article h3 { font-size: clamp(22px, 2vw, 28px); margin-top: 44px; }
+.article h3 + p { margin-top: 14px; }
+.article .figure { margin: 48px 0; }
+.article .figure + p, .article .table-scroll + p { margin-top: 0; }
+.figure svg { width: 100%; height: auto; overflow: visible; }
+.figure svg text { font-family: var(--sans); font-size: 14px; fill: var(--muted); }
+.figure svg .t-strong { fill: var(--text); font-weight: 500; }
+.figure svg .t-dark { fill: var(--night); font-weight: 500; }
+.figure svg .ours { fill: var(--moon); }
+.figure svg .other { fill: #2c434b; }
+.figure svg .dim { fill: #1a2c32; }
+.figure svg .grid { stroke: var(--line); }
+.figure svg .ref { stroke: var(--faint); stroke-dasharray: 4 5; fill: none; }
+.figure svg .line-ours { stroke: var(--moon); stroke-width: 2.5; fill: none; }
+.figure svg .line-other { stroke: var(--teal); stroke-width: 2; fill: none; opacity: .7; }
+.figure figcaption { margin-top: 16px; font-size: 14px; line-height: 1.55; color: var(--faint); max-width: 64ch; }
+.table-scroll { overflow-x: auto; margin: 28px 0 40px; }
+.data { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.data th, .data td { padding: 11px 16px 11px 0; text-align: left; border-bottom: 1px solid var(--line); color: var(--muted); vertical-align: top; }
+.data th { font-weight: 400; font-size: 13px; color: var(--faint); }
+.data .n { text-align: right; }
+.data .ours td { color: var(--text); }
+.cite { margin-top: 18px; padding: 18px 20px; background: var(--deep); font: 13px/1.6 ui-monospace, Menlo, monospace; color: var(--muted); overflow-x: auto; }
+.article .faq { margin-top: 24px; }
+
+/* Plain dated list of studies or posts */
+.entries { list-style: none; max-width: 900px; }
+.entries li { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+.entries li:last-child { border-bottom: 1px solid var(--line); }
+.entries .when { font-size: 14px; color: var(--faint); padding-top: 8px; }
+.entries h2 { font-size: clamp(26px, 2.6vw, 34px); }
+.entries h2 a { text-decoration: none; }
+.entries h2 a:hover { text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.entries p { margin-top: 10px; color: var(--muted); max-width: 60ch; }
+@media (max-width: 640px) { .entries li { grid-template-columns: 1fr; } .entries .when { padding-top: 0; } }

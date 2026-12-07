@@ -1,0 +1,31 @@
+<h2>How it differs from prompting a frontier model</h2>
+<p>A frontier model is trained to be good at almost everything. You steer it with a prompt, and you pay for its full size on every request, even when the task only uses a sliver of what it knows.</p>
+<p>Post-training moves the task knowledge out of the prompt and into the model's weights. After training, the smaller model already knows your output format, your edge cases and your conventions, so it needs shorter prompts and less compute per request.</p>
+
+<h2>How it relates to fine-tuning and distillation</h2>
+<p><strong>Post-training</strong> is the umbrella term for anything done to a model after pre-training: supervised fine-tuning, preference tuning, reinforcement learning. <strong>Task-specific</strong> post-training narrows that to one workload.</p>
+<ul>
+  <li><strong>Supervised fine-tuning</strong> trains on input and correct-output pairs. It is the most common starting point.</li>
+  <li><strong>Parameter-efficient methods</strong> such as LoRA train a small set of added weights instead of the whole model. That makes training cheaper and lets one base model serve several tasks.</li>
+  <li><strong>Distillation</strong> uses a larger model's outputs as training labels. It helps when you have inputs but few verified outputs.</li>
+</ul>
+
+<h2>Which tasks it suits</h2>
+<p>It works best when the task is:</p>
+<ul>
+  <li><strong>Narrow and repetitive</strong>: the same kind of request, many times a day.</li>
+  <li><strong>Structured</strong>: the output has a fixed shape, such as a tool call, a label or a JSON record, so quality can be scored automatically.</li>
+  <li><strong>Measurable</strong>: you can tell a right answer from a wrong one without a human reading every output.</li>
+  <li><strong>High volume</strong>: enough requests that inference cost matters.</li>
+</ul>
+<p>Open-ended writing, broad research and tasks that change every week are poor fits. A smaller model has less general knowledge to fall back on when the input drifts away from what it was trained on.</p>
+
+<h2>What you need to start</h2>
+<ul>
+  <li>Examples of the task from real traffic, ideally with outputs that were checked or corrected.</li>
+  <li>A clear definition of a correct output, including the exact format your application expects.</li>
+  <li>A held-out set of examples the model never sees during training, used only for the final comparison.</li>
+</ul>
+
+<h2>The main risk: it only knows what it was shown</h2>
+<p>A specialized model can score near-perfectly on inputs like its training data and still fail on categories it never saw, or on a slightly different output format. That is why any replacement should be tested on held-out tasks, including unseen categories and the exact production format, before it goes live. We cover how in <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model before it replaces your frontier model</a>.</p>

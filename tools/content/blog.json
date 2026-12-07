@@ -1,0 +1,62 @@
+{
+ "what-is-task-specific-post-training": {
+  "title": "What is task-specific post-training?",
+  "desc": "Task-specific post-training adapts a smaller open-weight language model to one narrow job using examples of that job, so it can match a larger model on that task at lower cost.",
+  "lede": "Task-specific post-training takes a smaller, open-weight language model and trains it further on examples of one narrow job, such as picking the right tool call or turning a document into a fixed JSON format. The goal is a model that does that one job as well as a large general-purpose model, at a fraction of the cost to run.",
+  "date": "2026-12-07",
+  "faq": [
+   [
+    "Is task-specific post-training the same as fine-tuning?",
+    "Fine-tuning is one method of post-training. Task-specific post-training means applying fine-tuning, or related methods such as LoRA or distillation, to make a model good at one narrow workload."
+   ],
+   [
+    "How many examples does task-specific post-training need?",
+    "It depends on the task. Narrow, structured tasks often improve noticeably with hundreds to a few thousand good examples, but the only reliable answer is to measure accuracy on a held-out set as you add data."
+   ],
+   [
+    "Do I own the post-trained model?",
+    "When the base model is open-weight and its license allows it, the trained weights can run on infrastructure you control. Check the base model's license for your use case."
+   ]
+  ]
+ },
+ "small-models-vs-frontier-models": {
+  "title": "When can a smaller model replace a frontier model?",
+  "desc": "A checklist for deciding whether a smaller, post-trained open-weight model can take over a frontier model's job: volume, scope, output format, measurability and data.",
+  "lede": "A smaller model can replace a frontier model when the job is narrow, high-volume and has outputs you can score automatically, and when you have enough real examples to train and test on. If the task is open-ended, changes often or runs rarely, keep the frontier model.",
+  "date": "2026-12-07",
+  "faq": [
+   [
+    "Are small language models as accurate as frontier models?",
+    "In general, no. On one narrow, well-defined task with good training examples, a post-trained small model can match a frontier model. That has to be shown on your workload, not assumed."
+   ],
+   [
+    "How much cheaper is a small open-weight model?",
+    "It varies with model size, hardware, utilization and the frontier model's pricing. Compare cost per 1,000 requests on your own traffic, at realistic load, before deciding."
+   ],
+   [
+    "Can I keep the frontier model as a fallback?",
+    "Yes. A common pattern is to route most traffic to the smaller model and send inputs it is unsure about, or that fail validation, to the frontier model."
+   ]
+  ]
+ },
+ "how-to-evaluate-a-model-replacement": {
+  "title": "How to test a smaller model before it replaces your frontier model",
+  "desc": "A step-by-step evaluation plan for replacing a frontier language model with a smaller post-trained one: held-out data, unseen categories, the real output format, paired comparison and cost.",
+  "lede": "Run both models on the same held-out examples from your real traffic, score them against the exact output format your application uses, include categories the smaller model never trained on, and compare cost per request at realistic load. Switch only if the smaller model meets a quality margin you set in advance and costs less.",
+  "date": "2026-12-07",
+  "faq": [
+   [
+    "How many test examples do I need to compare two models?",
+    "Enough for the confidence interval on the difference to be narrower than your margin. For a margin of a couple of percentage points on a high-accuracy task, that is usually at least a few hundred and often over a thousand paired examples."
+   ],
+   [
+    "What is a non-inferiority test for language models?",
+    "It checks whether a new model is not worse than the current one by more than a margin chosen in advance. It fits model replacement better than asking whether the new model is better."
+   ],
+   [
+    "Should I evaluate with an LLM judge?",
+    "For structured outputs, prefer exact checks against the schema and expected values. Use a model as judge only when outputs are free text, and check its agreement with human ratings first."
+   ]
+  ]
+ }
+}

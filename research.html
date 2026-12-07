@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Ithil Labs</title>
+  <meta name="description" content="We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.">
+  <link rel="canonical" href="https://www.ithillabs.com/research">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/research">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Research · Ithil Labs">
+  <meta property="og:description" content="We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Research · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research · Ithil Labs">
+  <meta name="twitter:description" content="We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "url": "https://www.ithillabs.com/research",
+      "name": "Ithil Labs Research",
+      "description": "We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.",
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling",
+            "name": "A fine-tuned 4B model matches frontier models on tool calling"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach",
+            "name": "What narrow fine-tuning cannot teach a model"
+          }
+        ]
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/approach">Approach</a></li>
+          <li><a href="/use-cases">Use cases</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/research" aria-current="page">Research</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/request">Start a pilot</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Research</h1>
+        <p class="lede">We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <ol class="entries">
+          <li>
+            <span class="when">December 7, 2026</span>
+            <div>
+              <h2><a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">A fine-tuned 4B model matches frontier models on tool calling</a></h2>
+              <p>95.7% on tools the model never saw, level with Claude Opus 5.5 and Gemini 4 Carbon, 28 points ahead of the best prompt on the same model. $3.09 to train.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 7, 2026</span>
+            <div>
+              <h2><a href="/research/what-narrow-fine-tuning-cannot-teach">What narrow fine-tuning cannot teach a model</a></h2>
+              <p>99.7% on familiar diagnosis codes and 0% on held-out ones. Retrieval recovers most of the gap; the output format does not transfer.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">In progress</span>
+            <div>
+              <h2>Does a staged method generalise to notes we didn’t write?</h2>
+              <p>A code-book training stage plus a task adapter, tested on notes written outside our own data generator. We’ll publish when the study finishes.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/approach">Approach</a></li>
+            <li><a href="/use-cases">Use cases</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

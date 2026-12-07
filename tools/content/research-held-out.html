@@ -1,0 +1,84 @@
+<figure class="figure">
+  <svg viewBox="0 0 760 330" role="img" aria-labelledby="f1t f1d">
+    <title id="f1t">Familiar versus held-out accuracy as training data grows</title>
+    <desc id="f1d">Mean of three seeds. 100 examples: 50.3% familiar, 2.2% held-out. 400: 92.9% and 10.2%. 1,600: 99.0% and 23.7%. 6,400: 99.7% and 0%.</desc>
+    <line x1="80" y1="20" x2="730" y2="20" class="grid"/><line x1="80" y1="80" x2="730" y2="80" class="grid"/><line x1="80" y1="140" x2="730" y2="140" class="grid"/><line x1="80" y1="200" x2="730" y2="200" class="grid"/><line x1="80" y1="260" x2="730" y2="260" class="grid"/>
+    <text x="70" y="25" text-anchor="end">100%</text><text x="70" y="85" text-anchor="end">75%</text><text x="70" y="145" text-anchor="end">50%</text><text x="70" y="205" text-anchor="end">25%</text><text x="70" y="265" text-anchor="end">0%</text>
+    <text x="170" y="282" text-anchor="middle">100</text><text x="330" y="282" text-anchor="middle">400</text><text x="490" y="282" text-anchor="middle">1,600</text><text x="650" y="282" text-anchor="middle">6,400</text>
+    <text x="405" y="302" text-anchor="middle">training examples</text>
+    <rect x="80" y="314" width="12" height="12" class="ours"/><text x="98" y="325">familiar codes</text>
+    <rect x="230" y="314" width="12" height="12" class="other"/><text x="248" y="325">codes held out of training</text>
+    <rect x="115" y="139.4" width="50" height="120.6" class="ours"/><rect x="275" y="37" width="50" height="223" class="ours"/><rect x="435" y="22.3" width="50" height="237.7" class="ours"/><rect x="595" y="20.8" width="50" height="239.2" class="ours"/>
+    <rect x="175" y="254.8" width="50" height="5.2" class="other"/><rect x="335" y="235.6" width="50" height="24.4" class="other"/><rect x="495" y="203.2" width="50" height="56.8" class="other"/>
+    <text x="200" y="248" text-anchor="middle">2%</text><text x="360" y="229" text-anchor="middle">10%</text><text x="520" y="197" text-anchor="middle">24%</text><text x="680" y="252" text-anchor="middle" class="t-strong">0%</text>
+  </svg>
+  <figcaption>Fully correct cases on the familiar test set (600 cases) and on cases whose diagnosis codes were held out of training (200 cases), mean of three seeds at each size. Familiar accuracy keeps rising while held-out accuracy falls to zero at the largest size. Picking checkpoints on dev data would not have caught it.</figcaption>
+</figure>
+
+<h2>Why we ran it</h2>
+<p>Our <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">tool-calling study</a> showed a small trained model can match frontier models on a narrow task. The next question is where that stops. We built a harder task that depends on knowledge: turn a short clinical-style note into a structured claim with ICD-10-CM diagnosis codes. Then we held some diagnosis families out of training on purpose.</p>
+<p>Every note and label here is synthetic. No patient data was used. The study tests the output format and generalisation, not clinical coding accuracy.</p>
+
+<h2>What we found</h2>
+<ol>
+  <li><strong>Training teaches behaviour, not missing facts.</strong> The model could not write a code it was neither trained on nor shown. Held-out service tokens that appeared in the prompt were right 90–100% of the time; held-out diagnosis codes that appeared in neither were right 0–39% of the time.</li>
+  <li><strong>More narrow data erased what the base model knew.</strong> At 1,600 examples, two of three adapters still recalled one held-out code in 69 and 79 of 87 cases. At 6,400 all three recalled it in 0 of 87 and wrote a familiar code instead.</li>
+  <li><strong>Giving the model the codes fixed most of it.</strong> With the code book in the prompt, held-out accuracy rose 58.5 points (95% CI 42.6 to 72.2). The trained 4B model then beat a prompted GPT-OSS 120B, given the same codes, by 30.5 points (15.8 to 43.2).</li>
+  <li><strong>The output format did not transfer.</strong> An adapter trained on a different output format produced 0 of 30 schema-valid answers on a real production prompt.</li>
+</ol>
+
+<h2>The same failure, at larger scale</h2>
+<p>The follow-up used 3,200 training notes, a vocabulary of 1,571 codes, and 929 diagnoses from families the model never trained on. We added keyword retrieval from the public ICD-10-CM code book, which puts up to 24 candidate codes in the prompt.</p>
+<figure class="figure">
+  <svg viewBox="0 0 760 150" role="img" aria-labelledby="f2t f2d">
+    <title id="f2t">What the model wrote for 929 unfamiliar diagnoses</title>
+    <desc id="f2d">Without retrieval: 105 right, 406 replaced with a familiar code, 418 other errors or abstentions. With retrieval: 759 right, 70 replaced with a familiar code, 100 other.</desc>
+    <text x="130" y="37" text-anchor="end">No retrieval</text>
+    <rect x="140" y="18" width="67.8" height="28" class="ours"/><rect x="207.8" y="18" width="262.2" height="28" class="other"/><rect x="470" y="18" width="270" height="28" class="dim"/>
+    <text x="146" y="66">105 right</text><text x="216" y="37" class="t-strong">406 swapped for a familiar code</text><text x="478" y="37">418 other errors</text>
+    <text x="130" y="107" text-anchor="end">With retrieval</text>
+    <rect x="140" y="88" width="490.2" height="28" class="ours"/><rect x="630.2" y="88" width="45.2" height="28" class="other"/><rect x="675.4" y="88" width="64.6" height="28" class="dim"/>
+    <text x="150" y="107" class="t-dark">759 right</text><text x="632" y="136">70</text><text x="684" y="136">100</text>
+  </svg>
+  <figcaption>Outcome for each of the 929 unfamiliar diagnoses, fine-tuned 4B model, seed 0. Without candidates it reached for a code it already knew 44% of the time.</figcaption>
+</figure>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Exact match, 800 cases each</th><th class="n">Familiar, retrieval</th><th class="n">Unfamiliar, retrieval</th><th class="n">Unfamiliar, no retrieval</th></tr></thead>
+  <tbody>
+    <tr class="ours"><td>Qwen3-4B, fine-tuned</td><td class="n">90.4%</td><td class="n">74.9%</td><td class="n">10.4%</td></tr>
+    <tr><td>GPT-OSS 120B, best prompt</td><td class="n">57.4%</td><td class="n">54.2%</td><td class="n">13.8%</td></tr>
+    <tr><td>Qwen3-4B, best prompt</td><td class="n">52.2%</td><td class="n">43.4%</td><td class="n">2.8%</td></tr>
+    <tr><td>Rule-based coder</td><td class="n">37.4%</td><td class="n">36.2%</td><td class="n">36.2%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>With retrieval, the trained model leads every baseline by 20 to 53 points. Without it, on unfamiliar diagnoses, it falls 25.9 points below a rule-based coder that uses no model at all. It is only as good as the information it is given.</p>
+
+<h2>The format has to match production</h2>
+<p>We ran the first adapter on a real production prompt from a structured-output workflow, over 30 synthetic cases. Trained on a different output format, it produced no schema-valid answers. Untrained Qwen3 models from 1.7B to 14B got no case fully right either.</p>
+<p>We also learned something about constrained decoding. Under vLLM it enforces a schema that the model never gets to read. GPT-OSS 120B went from 0 of 30 fully correct cases to 10 of 30 when we wrote the schema into the prompt instead.</p>
+
+<h2>What we do differently now</h2>
+<ul>
+  <li>Hold out whole categories, not just random rows, and report them apart from the familiar test set.</li>
+  <li>Put reference knowledge in the input through retrieval when the set of possible answers is large or changing.</li>
+  <li>Train and test on the exact production format: the real prompt, the real schema and the real delivery path.</li>
+  <li>Never choose checkpoints on familiar dev data alone. Every 6,400-example checkpoint scored 0% on held-out cases.</li>
+</ul>
+
+<h2>How we ran it</h2>
+<ul>
+  <li><strong>First study.</strong> A generated task with real ICD-10-CM codes and invented service tokens. 6,400 training cases nested at 100, 400, 1,600 and 6,400; 600 test cases; 200 held-out cases; three seeds per size. LoRA rank 16, alpha 32, learning rate 2e-4. The largest adapter trained in 25 minutes for $1.81.</li>
+  <li><strong>Follow-up.</strong> 16,200 case specifications from 1,571 codes in 307 families, chosen by a written rule from CDC NAMCS 2019 frequencies and frozen before any note was written. GPT-OSS 120B wrote the notes and Qwen3-14B checked them. 3,200 training cases, 800 familiar and 800 unfamiliar test cases. The adapter trained in 45 minutes for $3.31.</li>
+  <li>Both designs were fixed in advance, with deviations logged. Every number was recomputed from raw outputs. Serving on vLLM 0.34.0 with greedy decoding.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>All data is synthetic and model-written. No certified coder reviewed the labels, so this says nothing about clinical accuracy.</li>
+  <li>The production-prompt set has 30 cases, so it can only show large gaps (about ±18 points).</li>
+  <li>Teaching the model to abstain did not carry over: it abstained on 60 of 929 unfamiliar diagnoses.</li>
+  <li>A follow-up on independently written notes is in progress.</li>
+</ul>
+<p>This is a technical report, not a peer-reviewed paper. A preprint is in preparation. To read the full report, email <a class="link" href="mailto:hello@ithillabs.com?subject=Research%20003-004">hello@ithillabs.com</a>.</p>

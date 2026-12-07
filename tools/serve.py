@@ -12,5 +12,6 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_response(404); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers()
             self.wfile.write(open(os.path.join(root, "404.html"), "rb").read()); return
         super().send_error(code, message, explain)
-print("http://localhost:4321")
-http.server.ThreadingHTTPServer(("127.0.0.1", 4321), functools.partial(H, directory=root)).serve_forever()
+port = int(os.environ.get("PORT", 4321))
+print(f"http://localhost:{port}")
+http.server.ThreadingHTTPServer(("127.0.0.1", port), functools.partial(H, directory=root)).serve_forever()

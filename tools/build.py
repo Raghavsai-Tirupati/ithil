@@ -152,15 +152,15 @@ def closer(heading="<span class=\"line\">Running a frontier model?</span> <em cl
 TEAM = [
     dict(name="Shivam Kanodia", initials="SK", photo="/assets/img/team/shivam.webp",
          school="Industrial Eng. + M.S. Finance, Texas A&amp;M",
-         roles=['Incoming Commercial S&amp;O Intern @ Zipline', 'SWE @ Matic', 'Analyst @ Legends'],
+         roles=['CMO'],
          links=[("LinkedIn", "https://www.linkedin.com/in/shivamkanodia19/")]),
     dict(name="Amritaraj Nair", initials="AN", photo="/assets/img/team/amrit.webp",
          school="Computer Science + Math, Texas A&amp;M",
-         roles=['SWE @ Matic', 'SWE @ MagNet Agents', 'CTO @ ClinicalHours'],
+         roles=['CTO'],
          links=[("LinkedIn", "https://www.linkedin.com/in/amritnair1/"), ("GitHub", "https://github.com/amritnair")]),
     dict(name="Raghavsai Tirupati", initials="RT", photo="/assets/img/team/raghav.webp",
          school="Computer Science + Applied Math, Texas A&amp;M",
-         roles=['Incoming MLE Intern @ Gulfstream', 'Founding SWE @ Althais (Antler)', 'SWE @ Brinks Home'],
+         roles=['CEO'],
          links=[("LinkedIn", "https://www.linkedin.com/in/raghavsait/"), ("GitHub", "https://github.com/Raghavsai-Tirupati")]),
 ]
 
@@ -638,11 +638,150 @@ notfound = f'''  <main id="main">
   </main>'''
 page("404.html", "Page not found · Ithil Labs", "This page doesn’t exist.", notfound)
 # ================================================================= SITEMAP
-# Hand-written sections (blog/, research/) are not generated here but belong in the sitemap.
-STATIC = ["blog", "blog/what-is-task-specific-post-training", "blog/small-models-vs-frontier-models",
-          "blog/how-to-evaluate-a-model-replacement", "research",
-          "research/fine-tuned-4b-model-vs-frontier-models-tool-calling", "research/what-narrow-fine-tuning-cannot-teach"]
+# ================================================================= RESEARCH AND BLOG
+# Article bodies live in tools/content/<name>.html; everything around them comes from here.
+CONTENT = HERE / "content"
+
+def human_date(d):
+    y, m, day = d.split("-")
+    return f'{["January","February","March","April","May","June","July","August","September","October","November","December"][int(m)-1]} {int(day)}, {y}'
+
+def faq_block(items):
+    return "\n".join(f'''            <details>
+              <summary>{html.escape(q)}{PLUS}</summary>
+              <div><p>{html.escape(a)}</p></div>
+            </details>''' for q, a in items)
+
+def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPosting", extra=None, cite=None):
+    path, url = f"{section}/{slug}.html", f"{SITE}/{section}/{slug}"
+    content = (CONTENT / body).read_text()
+    cite_html = f'''
+          <h2>Cite this work</h2>
+          <pre class="cite">{html.escape(cite)}</pre>''' if cite else ""
+    main = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="small"><a class="link" href="/{section}">{section.capitalize()}</a></p>
+        <h1 style="max-width:20ch;margin-top:18px">{title}</h1>
+        <p class="lede">{lede}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta">{label}<time datetime="{date}">{human_date(date)}</time></p>
+{content}
+          <h2>Common questions</h2>
+          <div class="faq">
+{faq_block(faq)}
+          </div>{cite_html}
+        </article>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+    article = {"@type": kind, "headline": title, "description": desc, "url": url, "mainEntityOfPage": url,
+               "datePublished": date, "dateModified": UPDATED, "inLanguage": "en", "image": f"{SITE}/assets/img/og.jpg",
+               "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}, **(extra or {})}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": section.capitalize(), "item": f"{SITE}/{section}"},
+        {"@type": "ListItem", "position": 3, "name": title, "item": url}]}
+    faqpage = {"@type": "FAQPage", "url": url, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+    page(path, f"{title} · Ithil Labs", desc, main, current=f"/{section}", schema=[article, crumbs, faqpage], og_type="article")
+    return dict(slug=slug, title=title, date=date, desc=desc, section=section)
+
+def listing(section, title, lede, entries, after=""):
+    rows = "\n".join(f'''          <li>
+            <span class="when">{e.get("when") or human_date(e["date"])}</span>
+            <div>
+              <h2>{f'<a href="/{section}/{e["slug"]}">{e["title"]}</a>' if e.get("slug") else e["title"]}</h2>
+              <p>{e["summary"]}</p>
+            </div>
+          </li>''' for e in entries)
+    main = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>{title}</h1>
+        <p class="lede">{lede}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <ol class="entries">
+{rows}
+        </ol>{after}
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+    items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{section}/{e['slug']}", "name": e["title"]}
+             for i, e in enumerate(x for x in entries if x.get("slug"))]
+    page(f"{section}.html", f"{title} · Ithil Labs", lede, main, current=f"/{section}", schema=[
+        {"@type": "CollectionPage", "url": f"{SITE}/{section}", "name": f"Ithil Labs {title}", "description": lede,
+         "publisher": {"@id": f"{SITE}/#org"}, "mainEntity": {"@type": "ItemList", "itemListElement": items}}])
+
+STUDY = {"@type": "Organization", "@id": f"{SITE}/#org"}
+r1 = post("research", "fine-tuned-4b-model-vs-frontier-models-tool-calling",
+    "A fine-tuned 4B model matches frontier models on tool calling",
+    "A Qwen3-4B model fine-tuned with LoRA on 6,390 examples reached 95.7% strict accuracy on unseen tool schemas, matched Claude Opus 5.5 and Gemini 4 Carbon within a 2-point margin, and cost $3.09 to train.",
+    "We trained a 4B open-weight model on 6,390 public tool-calling examples. On tools it had never seen it was right 95.7% of the time, 28 points better than the best prompt on the same model, and level with Claude Opus 5.5 and Gemini 4 Carbon within a margin we fixed before the run. Training took 42 minutes and $3.09.",
+    "2026-12-07", "Research 002 · ", "research-tool-calling.html",
+    [("Can a small fine-tuned model match a frontier model on tool calling?", "On this benchmark, yes: within a 2-point margin of Claude Opus 5.5 and Gemini 4 Carbon under lenient scoring, on seen and unseen tools. It is one task and one dataset, so test on your own workload before switching."),
+     ("How much does fine-tuning beat prompt engineering on the same small model?", "By 23.6 points on seen tools and 28.1 on unseen tools, against the best of four prompts chosen on dev data. 400 training examples were already enough to beat every prompt."),
+     ("How much did it cost to fine-tune the 4B model?", "$3.09 for the headline adapter: 42 minutes on one H100. All 21 adapters in the study cost $44.63 in GPU time."),
+     ("Is self-hosting a fine-tuned small model always cheaper than an API?", "No. Against the cheapest API tiers it only pays off at several million requests a month. Against frontier-tier APIs it breaks even far sooner, at tens to hundreds of thousands of requests a month depending on overhead.")],
+    kind="ScholarlyArticle",
+    extra={"keywords": ["LoRA", "fine-tuning", "small language models", "tool calling", "function calling", "Schema-Guided Dialogue", "non-inferiority", "Qwen3-4B", "inference cost"],
+           "isBasedOn": {"@type": "Dataset", "name": "Schema-Guided Dialogue (SGD)", "license": "https://creativecommons.org/licenses/by-sa/4.0/"}},
+    cite="""@techreport{ithil2026toolcalling,
+  title       = {A fine-tuned 4B model matches frontier models on tool calling},
+  author      = {{Ithil Labs}},
+  institution = {Ithil Labs},
+  number      = {Research 002},
+  year        = {2026},
+  month       = dec,
+  url         = {https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling}
+}""")
+r2 = post("research", "what-narrow-fine-tuning-cannot-teach",
+    "What narrow fine-tuning cannot teach a model",
+    "A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones. Putting the missing codes in the prompt recovered 58.5 points. What over-specialisation looks like, and how we test for it.",
+    "The same kind of 4B model, trained on a knowledge-heavy task, was right 99.7% of the time on diagnosis codes it had trained on and 0% on codes we held out. More training data made that worse. Putting the missing codes in the prompt recovered most of the gap. This is how we find where a replacement breaks before a customer does.",
+    "2026-12-07", "Research 003 and 004 · ", "research-held-out.html",
+    [("Can a fine-tuned model handle categories it never saw in training?", "Not if the knowledge is in neither the training data nor the input. Our fine-tuned model scored 99.7% on familiar codes and 0% on held-out ones. Fine-tuning teaches behaviour and format; it cannot supply missing facts."),
+     ("Does more fine-tuning data make over-specialisation worse?", "It can. Adapters trained on 1,600 examples still recalled one held-out code in up to 79 of 87 cases; at 6,400 examples all three recalled it in 0 of 87. Dev accuracy did not show it."),
+     ("How do you fix a fine-tuned model that fails on unseen categories?", "Put the knowledge in the input. The code book in the prompt added 58.5 points on held-out cases, and retrieval cut wrong substitutions from 406 to 70 of 929 unfamiliar diagnoses."),
+     ("Why test a fine-tuned model on the exact production prompt?", "Because output formats do not transfer. An adapter that scored 99.5% on its own test set produced 0 of 30 schema-valid outputs on a mismatched production prompt.")],
+    kind="ScholarlyArticle",
+    extra={"keywords": ["fine-tuning", "LoRA", "over-specialisation", "held-out evaluation", "ICD-10-CM", "retrieval-augmented generation", "structured output", "constrained decoding"]},
+    cite="""@techreport{ithil2026heldout,
+  title       = {What narrow fine-tuning cannot teach a model},
+  author      = {{Ithil Labs}},
+  institution = {Ithil Labs},
+  number      = {Research 003--004},
+  year        = {2026},
+  month       = dec,
+  url         = {https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach}
+}""")
+listing("research", "Research",
+    "We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.",
+    [dict(r1, summary="95.7% on tools the model never saw, level with Claude Opus 5.5 and Gemini 4 Carbon, 28 points ahead of the best prompt on the same model. $3.09 to train."),
+     dict(r2, summary="99.7% on familiar diagnosis codes and 0% on held-out ones. Retrieval recovers most of the gap; the output format does not transfer."),
+     dict(title="Does a staged method generalise to notes we didn’t write?", when="In progress",
+          summary="A code-book training stage plus a task adapter, tested on notes written outside our own data generator. We’ll publish when the study finishes.")])
+
+BLOG = json.loads((CONTENT / "blog.json").read_text())
+blog_entries = [dict(post("blog", slug, b["title"], b["desc"], b["lede"], b["date"], "", f"blog-{slug}.html", b["faq"]), summary=b["desc"])
+                for slug, b in BLOG.items()]
+listing("blog", "Blog",
+    "Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.",
+    blog_entries)
+
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{UPDATED}</lastmod></url>" for p in PAGES)
-urls += "\n" + "\n".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{UPDATED}</lastmod></url>" for p in STATIC)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 print("built", len(PAGES), "pages")
