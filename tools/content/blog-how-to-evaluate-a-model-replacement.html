@@ -1,0 +1,30 @@
+<h2>1. Build a held-out set from real traffic</h2>
+<p>Set aside examples before training starts and never train on them. Draw them from production logs, not from the same synthetic generator or template used for training data. If your traffic comes in conversations or sessions, split by conversation, not by individual turn, so near-duplicates do not leak into the test set.</p>
+
+<h2>2. Include what the model has not seen</h2>
+<p>Add a slice of inputs from categories, tools or customers absent from training. A specialized model can be near-perfect on familiar inputs and fail completely on new ones. Report this slice separately so it cannot hide inside an average.</p>
+
+<h2>3. Score against the production contract</h2>
+<p>Test with the exact prompt and output schema your application uses in production. A model trained on a slightly different format can produce outputs that look right but fail to parse. Count schema-valid outputs first, then correctness.</p>
+
+<h2>4. Compare the two models on the same inputs</h2>
+<p>Run your current frontier model and the candidate on identical examples and compare them pair by pair. Paired comparisons need fewer examples to reach a confident answer than comparing two separate accuracy numbers.</p>
+
+<h2>5. Decide the margin before you look</h2>
+<p>Write down what "good enough" means first, for example "no more than 2 percentage points worse than the current model, with 95% confidence". This is a non-inferiority test. Setting the margin after seeing results makes almost any candidate look acceptable.</p>
+
+<h2>6. Measure cost the way you will run it</h2>
+<p>Compute cost per 1,000 requests for both models on the held-out inputs. For the frontier model, use actual API charges for your prompts. For the smaller model, measure throughput on the hardware you will use, at realistic load, and note whether the figure covers only GPU time or full operating cost.</p>
+
+<h2>7. Set a deployment gate, then monitor</h2>
+<p>Deploy only if the candidate passes the quality margin on every slice you care about and lowers cost. After launch, keep validating outputs and sample them for review. Route inputs that fail validation back to the frontier model while you collect them as new training examples.</p>
+
+<h2>Checklist</h2>
+<ul>
+  <li>Held-out set drawn from real traffic, split by conversation or session</li>
+  <li>Separate slice of unseen categories</li>
+  <li>Production prompt and schema, with schema-valid rate reported</li>
+  <li>Paired comparison with a pre-set margin</li>
+  <li>Cost per 1,000 requests at realistic load, with what it includes stated</li>
+  <li>Fallback route and post-launch monitoring</li>
+</ul>

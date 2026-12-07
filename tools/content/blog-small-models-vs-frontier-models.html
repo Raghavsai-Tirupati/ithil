@@ -1,0 +1,29 @@
+<h2>Signs a workload is a good candidate</h2>
+<ol>
+  <li><strong>One call dominates your model bill.</strong> A single prompt that runs thousands of times a day, such as classification, extraction, routing or tool selection, is where savings add up.</li>
+  <li><strong>The output has a fixed shape.</strong> If your application parses the result as JSON, a function call or a label, correctness can be checked by code.</li>
+  <li><strong>You already know what "good" looks like.</strong> There is a metric, a validator, or human corrections you trust.</li>
+  <li><strong>You have real examples.</strong> Logged inputs with accepted or corrected outputs are the raw material for both training and testing.</li>
+  <li><strong>The task is stable.</strong> The categories, tools and format change rarely, so a trained model stays current.</li>
+</ol>
+
+<h2>Signs it is not</h2>
+<ul>
+  <li>The task needs broad world knowledge or long multi-step reasoning across topics.</li>
+  <li>Outputs are free-form text with no agreed way to score them.</li>
+  <li>Volume is low, so the cost of training and evaluation outweighs inference savings.</li>
+  <li>The set of categories, tools or rules changes every few weeks.</li>
+</ul>
+
+<h2>Why replace it at all</h2>
+<ul>
+  <li><strong>Cost.</strong> A small model on your own GPU, or a dedicated endpoint, can cost far less per request than a frontier API at high volume. Measure this on your own traffic rather than trusting list prices.</li>
+  <li><strong>Latency.</strong> Smaller models generate faster, which matters for voice and real-time products.</li>
+  <li><strong>Control.</strong> Open weights can run where your data lives, and they do not change under you when a provider updates a model.</li>
+</ul>
+
+<h2>What can go wrong</h2>
+<p>The common failure is a model that looks perfect on familiar inputs and breaks on new ones: a category it never trained on, or a production prompt that differs slightly from the training format. The fix is not a bigger model. It is a test set that includes those cases, and a rule that the smaller model only goes live if it passes. See <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model before it replaces your frontier model</a>.</p>
+
+<h2>A practical way to decide</h2>
+<p>Pick one high-volume call. Pull a few thousand logged examples. Train a candidate, then compare it with your current model on held-out examples for both quality and cost. If it meets your quality bar and costs less, switch that one call. If not, you have lost a sample of logs and gained a clear answer.</p>

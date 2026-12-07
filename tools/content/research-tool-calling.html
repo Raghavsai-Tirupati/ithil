@@ -1,0 +1,116 @@
+<figure class="figure">
+  <svg viewBox="0 0 760 300" role="img" aria-labelledby="f1t f1d">
+    <title id="f1t">Strict accuracy on unseen tool schemas</title>
+    <desc id="f1d">Fine-tuned Qwen3-4B 95.7%, Gemini 4 Carbon 87.0%, Claude Opus 5.5 84.5%, GPT-6.2-sol 79.6%, Claude Haiku 5.5 73.3%, Qwen3-14B best prompt 69.9%, Qwen3-4B best prompt 67.7%, TF-IDF baseline 41.1%.</desc>
+    <text x="250" y="27" text-anchor="end" class="t-strong">Qwen3-4B, fine-tuned</text><rect x="260" y="12" width="401.9" height="22" class="ours"/><text x="670" y="27" class="t-strong">95.7%</text>
+    <text x="250" y="63" text-anchor="end">Gemini 4 Carbon</text><rect x="260" y="48" width="365.4" height="22" class="other"/><text x="634" y="63">87.0%</text>
+    <text x="250" y="99" text-anchor="end">Claude Opus 5.5</text><rect x="260" y="84" width="354.9" height="22" class="other"/><text x="624" y="99">84.5%</text>
+    <text x="250" y="135" text-anchor="end">GPT-6.2-sol</text><rect x="260" y="120" width="334.3" height="22" class="other"/><text x="603" y="135">79.6%</text>
+    <text x="250" y="171" text-anchor="end">Claude Haiku 5.5</text><rect x="260" y="156" width="307.9" height="22" class="other"/><text x="577" y="171">73.3%</text>
+    <text x="250" y="207" text-anchor="end">Qwen3-14B, best prompt</text><rect x="260" y="192" width="293.6" height="22" class="dim"/><text x="562" y="207">69.9%</text>
+    <text x="250" y="243" text-anchor="end">Qwen3-4B, best prompt</text><rect x="260" y="228" width="284.3" height="22" class="dim"/><text x="553" y="243">67.7%</text>
+    <text x="250" y="279" text-anchor="end">TF-IDF baseline</text><rect x="260" y="264" width="172.6" height="22" class="dim"/><text x="441" y="279">41.1%</text>
+  </svg>
+  <figcaption>Strict accuracy on 1,500 test turns whose tools never appeared in training. Claude Opus 5.5 and Gemini 4 Carbon ran on a 1,500-turn paired subset across both splits; the rest on all 3,000. Strict scoring rewards the dataset’s exact value formats, so the fair frontier comparison is the lenient one below.</figcaption>
+</figure>
+
+<h2>Why we ran it</h2>
+<p>A lot of production language-model traffic is one narrow job repeated: read a conversation, pick the right tool, fill in its arguments. Teams send it to a frontier model because that works on day one. We wanted to know whether a 4B open-weight model, trained on examples of that one job, can do it as well on tools it has never seen, and what that costs.</p>
+
+<h2>What we found</h2>
+<ol>
+  <li><strong>Training beat prompting by a wide margin.</strong> On the same 4B model, LoRA added 23.6 points on seen tools (95% CI 21.3 to 25.9) and 28.1 on unseen tools (25.6 to 30.5) over the best of four prompts chosen on dev data. Three training seeds landed within 0.4 points of each other.</li>
+  <li><strong>It matched two frontier models. It did not beat them.</strong> Under lenient scoring the 4B model was within the 2-point margin of Claude Opus 5.5 (+1.4, CI −0.1 to +3.1) and Gemini 4 Carbon (+0.6, CI −1.0 to +2.1). Most of its strict-scoring lead comes from having learned the dataset’s value conventions.</li>
+  <li><strong>400 examples were enough to beat every prompt</strong> on every open model we tried, up to 14B.</li>
+  <li><strong>It made fewer risky calls.</strong> A wrong transactional call happened on 0.7% of turns, against 10.3% for the best prompt and 1.8% for Opus.</li>
+</ol>
+
+<h2>Full results</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Model</th><th class="n">Seen tools</th><th class="n">Unseen tools</th><th class="n">Wrong transactional calls</th></tr></thead>
+  <tbody>
+    <tr class="ours"><td>Qwen3-4B, fine-tuned</td><td class="n">97.2 (96.2–97.9)</td><td class="n">95.7 (94.6–96.6)</td><td class="n">0.7%</td></tr>
+    <tr><td>Qwen3-14B, fine-tuned</td><td class="n">97.9</td><td class="n">96.9</td><td class="n">0.3%</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td class="n">92.4</td><td class="n">87.0</td><td class="n">1.0%</td></tr>
+    <tr><td>Claude Opus 5.5</td><td class="n">91.0</td><td class="n">84.5</td><td class="n">1.8%</td></tr>
+    <tr><td>GPT-6.2-sol</td><td class="n">85.1</td><td class="n">79.6</td><td class="n">1.8%</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite</td><td class="n">81.9</td><td class="n">72.3</td><td class="n">4.9%</td></tr>
+    <tr><td>Claude Haiku 5.5</td><td class="n">74.6</td><td class="n">73.3</td><td class="n">2.3%</td></tr>
+    <tr><td>Qwen3-14B, best prompt</td><td class="n">77.7</td><td class="n">69.9</td><td class="n">7.8%</td></tr>
+    <tr><td>Qwen3-4B, best prompt</td><td class="n">73.6</td><td class="n">67.7</td><td class="n">10.3%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Strict turn accuracy in percent, with 95% Wilson intervals for our model. Every number was recomputed from the stored raw outputs.</p>
+
+<h3>The frontier comparison, scored fairly</h3>
+<p>Lenient scoring also accepts the dataset’s listed alternate spellings, such as “NYC” for “New York”. Under it every difference with Opus and Carbon is small and every interval includes zero, which is why we say <em>matches</em>.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Ours minus</th><th>Scoring</th><th class="n">Seen (95% CI)</th><th class="n">Unseen (95% CI)</th></tr></thead>
+  <tbody>
+    <tr><td>Same model, best prompt</td><td>strict</td><td class="n">+23.6 (21.3 to 25.9)</td><td class="n">+28.1 (25.6 to 30.5)</td></tr>
+    <tr><td>Claude Opus 5.5</td><td>strict</td><td class="n">+6.4 (4.2 to 8.7)</td><td class="n">+10.5 (7.7 to 13.2)</td></tr>
+    <tr><td>Claude Opus 5.5</td><td>lenient</td><td class="n">+1.4 (−0.1 to +3.1)</td><td class="n">+1.2 (−0.9 to +3.1)</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td>strict</td><td class="n">+5.0 (2.9 to 7.1)</td><td class="n">+8.0 (5.5 to 10.4)</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td>lenient</td><td class="n">+0.6 (−1.0 to +2.1)</td><td class="n">+0.8 (−1.0 to +2.6)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>How much data it took</h3>
+<figure class="figure">
+  <svg viewBox="0 0 760 310" role="img" aria-labelledby="f2t f2d">
+    <title id="f2t">Accuracy versus number of training examples</title>
+    <desc id="f2d">Seen tools: 80.3% at 100 examples, 90.7% at 400, 95.6% at 1,600, 97.2% at 6,400. Unseen tools: 73.9%, 84.0%, 91.3%, 95.7%. Best prompt on the same model reaches 67.7% on unseen tools; Claude Opus 5.5 reaches 84.5%.</desc>
+    <line x1="80" y1="20" x2="720" y2="20" class="grid"/><line x1="80" y1="80" x2="720" y2="80" class="grid"/><line x1="80" y1="140" x2="720" y2="140" class="grid"/><line x1="80" y1="200" x2="720" y2="200" class="grid"/><line x1="80" y1="260" x2="720" y2="260" class="grid"/>
+    <text x="70" y="25" text-anchor="end">100%</text><text x="70" y="85" text-anchor="end">90%</text><text x="70" y="145" text-anchor="end">80%</text><text x="70" y="205" text-anchor="end">70%</text><text x="70" y="265" text-anchor="end">60%</text>
+    <text x="140" y="284" text-anchor="middle">100</text><text x="320" y="284" text-anchor="middle">400</text><text x="500" y="284" text-anchor="middle">1,600</text><text x="680" y="284" text-anchor="middle">6,400</text>
+    <text x="410" y="306" text-anchor="middle">training examples</text>
+    <line x1="80" y1="113" x2="720" y2="113" class="ref"/><text x="88" y="106">Claude Opus 5.5, unseen tools (84.5%)</text>
+    <line x1="80" y1="213.8" x2="720" y2="213.8" class="ref"/><text x="88" y="232">Best prompt on the same model, unseen tools (67.7%)</text>
+    <polyline points="140,138.2 320,75.8 500,46.4 680,36.8" class="line-other"/>
+    <polyline points="140,176.6 320,116 500,72.2 680,45.8" class="line-ours"/>
+    <text x="150" y="131">seen 80.3%</text><text x="150" y="194" class="t-strong">unseen 73.9%</text><text x="590" y="66" class="t-strong">unseen 95.7%</text>
+  </svg>
+  <figcaption>Strict accuracy of the fine-tuned 4B model as training data grows fourfold at each step. The 1,600 and 6,400 points are three-seed means; the others are single seeds.</figcaption>
+</figure>
+
+<h3>What it costs</h3>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Model</th><th class="n">Unseen tools</th><th class="n">Cost per 1,000 requests</th></tr></thead>
+  <tbody>
+    <tr><td>Claude Opus 5.5</td><td class="n">84.5%</td><td class="n">$12.87</td></tr>
+    <tr><td>Gemini 4 Carbon</td><td class="n">87.0%</td><td class="n">$7.61</td></tr>
+    <tr><td>GPT-6.2-sol</td><td class="n">79.6%</td><td class="n">$2.70</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite</td><td class="n">72.3%</td><td class="n">$0.47</td></tr>
+    <tr><td>Claude Haiku 5.5</td><td class="n">73.3%</td><td class="n">$0.31</td></tr>
+    <tr><td>GPT-6-luna</td><td class="n">69.1%</td><td class="n">$0.14</td></tr>
+    <tr class="ours"><td>Qwen3-4B, fine-tuned, H100 at full load</td><td class="n">95.7%</td><td class="n">$0.017</td></tr>
+  </tbody>
+</table>
+</div>
+<p>API rows are what we were charged. Our row is raw GPU time at 72.5 requests a second under vLLM: a floor that leaves out engineering and idle capacity. The headline model took 42 minutes on one H100 to train, for $3.09.</p>
+<p>In the study’s projection, a self-hosted model saves about $6,000 to $11,000 a month against the two frontier models at 1 million requests a month. Against the cheapest API tier it does not pay off below several million requests a month. Fixed overhead decides that, so we work it out per workload.</p>
+
+<h2>How we ran it</h2>
+<ul>
+  <li><strong>Task.</strong> Given tool schemas and a conversation, emit one tool call or a plain reply. Tools are marked read-only or transactional.</li>
+  <li><strong>Data.</strong> Schema-Guided Dialogue (CC BY-SA 4.0), official splits. 6,390 training examples, 1,000 dev, 3,000 test, balanced across seen and unseen services and across call and no-call turns. Duplicate contexts were removed from training.</li>
+  <li><strong>Training.</strong> LoRA rank 16, alpha 32, dropout 0.05 on all attention and MLP projections; AdamW at 2e-4 with a cosine schedule; loss on the answer only; two epochs.</li>
+  <li><strong>Baselines.</strong> A TF-IDF classifier; Qwen3 at 4B, 8B and 14B with the best of four dev-chosen prompts; six proprietary models through native tool calling.</li>
+  <li><strong>Decided in advance.</strong> Scoring rules, the headline comparison and the 2-point margin were fixed before the first run. Seen and unseen are never pooled.</li>
+  <li><strong>Statistics.</strong> Wilson 95% intervals and a paired bootstrap with 10,000 resamples.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>One task, one dataset, one model family. Unseen tools come from the same simulator and share its style.</li>
+  <li>Frontier models ran on a 1,500-turn subset with reasoning off or minimal and one untuned prompt. The most expensive tiers were not run.</li>
+  <li>The 2-point margin was declared on strict scoring, so the lenient reading is secondary. Intervals treat the two turns sampled from each dialogue as independent; the conclusion still holds at the worst case for that sampling.</li>
+  <li>A pre-registered router that sent hard requests to Opus did not improve accuracy.</li>
+  <li>On a simple classification task (BANKING77), a TF-IDF baseline beat a small fine-tune. Not every task needs training.</li>
+</ul>
+<p>This is a technical report, not a peer-reviewed paper. A preprint is in preparation. To read the full report, email <a class="link" href="mailto:hello@ithillabs.com?subject=Research%20002">hello@ithillabs.com</a>.</p>
