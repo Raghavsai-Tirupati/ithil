@@ -207,12 +207,12 @@ FAQ = [
 ]
 
 # ================================================================= HOME
-home = f'''  <main id="main">
+home = f'''  <main id="main" class="home">
     <section class="hero">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="wrap hero__body">
         <h1><span class="line">Smaller models.</span> <em class="line">Tuned for your task.</em></h1>
-        <p class="lede">We replace expensive frontier models with smaller open-weight models trained on your own workload, and we prove they hold up before anything ships.</p>
+        <p class="lede">Open-weight models trained on your workload, proven before they ship.</p>
         <div class="btn-row">
           <a class="btn" href="request.html">Start a pilot {ARROW}</a>
           <a class="btn btn--ghost" href="approach.html">How it works</a>
@@ -222,39 +222,34 @@ home = f'''  <main id="main">
     </section>
 
     <section class="section" id="what-we-do">
-      <div class="wrap statement">
+      <div class="wrap center">
         <h2>Most AI in production does one job, <em>over and over.</em></h2>
-        <div class="prose">
-          <p>Frontier models are priced to do anything. We train a smaller open-weight model on the work yours already does, build what it needs to run, and only switch you over once it matches on work it has never seen.</p>
-          <p><a class="link" href="approach.html">Our approach</a></p>
-        </div>
+        <p class="lede">We train a smaller model to do that job just as well, for less.</p>
+        <p class="more"><a class="link" href="approach.html">Our approach</a><a class="link" href="/research">Our research</a></p>
       </div>
     </section>
 
     <section class="section section--ink" id="pilots">
-      <div class="wrap">
-        <h2 class="terms">Pilots run for one month. <span>You cover the compute, we build the model and the system around it, and your team tests it on real work.</span> If it earns its place, buy it outright or lease it from us.</h2>
-        <p class="after-terms"><a class="link" href="pilots.html">How pilots work</a></p>
+      <div class="wrap center">
+        <h2>One-month pilots</h2>
+        <p class="lede">You cover the compute. We build it. Your team tests it on real work.</p>
+        <p class="more"><a class="link" href="pilots.html">How pilots work</a></p>
       </div>
     </section>
 
     <section class="section" id="fit">
-      <div class="wrap split">
+      <div class="wrap center">
         <h2>Where it fits</h2>
-        <div class="prose">
-          <p class="fit-line">Narrow tasks that repeat at volume and have a clear right answer: sorting tickets, pulling fields from documents, routing messages, writing structured summaries.</p>
-          <p><a class="link" href="guide-replace-frontier-model.html">Guide to replacing a frontier model</a></p>
-        </div>
+        <p class="lede">Repeated tasks with a clear right answer: tickets, documents, routing, summaries.</p>
+        <p class="more"><a class="link" href="guide-replace-frontier-model.html">When to replace a frontier model</a></p>
       </div>
     </section>
 
     <section class="section section--rule" id="team">
-      <div class="wrap split">
+      <div class="wrap center">
         <h2>Who we are</h2>
-        <div>
 {crew()}
-          <p style="margin-top:28px"><a class="link" href="team.html">Meet the team</a></p>
-        </div>
+        <p class="more"><a class="link" href="team.html">Meet the team</a></p>
       </div>
     </section>
 
