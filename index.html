@@ -3,574 +3,130 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ithil Labs · Task-specific language model post-training</title>
+  <title>Ithil Labs · Smaller language models, tuned for your task</title>
   <meta name="description" content="Ithil Labs fine-tunes smaller open-weight language models on your workload to replace costly frontier models like GPT or Claude, verified before deployment.">
   <link rel="canonical" href="https://www.ithillabs.com/">
+  <meta name="theme-color" content="#050d11">
   <meta property="og:url" content="https://www.ithillabs.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ithil Labs">
-  <meta property="og:title" content="Ithil Labs · Task-specific language model post-training">
+  <meta property="og:title" content="Ithil Labs · Smaller language models, tuned for your task">
   <meta property="og:description" content="Ithil Labs fine-tunes smaller open-weight language models on your workload to replace costly frontier models like GPT or Claude, verified before deployment.">
-  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
-  <meta property="og:image:width" content="2419">
-  <meta property="og:image:height" content="1512">
-  <meta property="og:image:alt" content="Ithil Labs">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Night sky over a mountain range, the Ithil Labs backdrop">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.ithillabs.com/hero-mountains.png">
-  <meta name="twitter:title" content="Ithil Labs · Task-specific language model post-training">
+  <meta name="twitter:title" content="Ithil Labs · Smaller language models, tuned for your task">
   <meta name="twitter:description" content="Ithil Labs fine-tunes smaller open-weight language models on your workload to replace costly frontier models like GPT or Claude, verified before deployment.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://www.ithillabs.com/#org",
-        "name": "Ithil Labs",
-        "url": "https://www.ithillabs.com/",
-        "logo": "https://www.ithillabs.com/logo.png",
-        "email": "hello@ithillabs.com",
-        "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload to replace expensive frontier models, verified on held-out tasks before deployment.",
-        "knowsAbout": ["language model post-training", "LLM fine-tuning", "model distillation", "open-weight language models", "LLM evaluation", "inference cost reduction"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.ithillabs.com/#website",
-        "url": "https://www.ithillabs.com/",
-        "name": "Ithil Labs",
-        "publisher": { "@id": "https://www.ithillabs.com/#org" }
-      },
-      {
-        "@type": "Service",
-        "@id": "https://www.ithillabs.com/#service",
-        "name": "Task-specific language model post-training",
-        "serviceType": "LLM fine-tuning, distillation and evaluation",
-        "provider": { "@id": "https://www.ithillabs.com/#org" },
-        "description": "Post-train a smaller open-weight model on workload examples, compare it with the current frontier model on held-out tasks for quality and inference cost, and deploy only if it meets quality requirements and lowers cost.",
-        "areaServed": "Worldwide"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.ithillabs.com/#website",
+      "url": "https://www.ithillabs.com/",
+      "name": "Ithil Labs",
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
       }
-    ]
-  }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.ithillabs.com/#service",
+      "name": "Task-specific language model post-training",
+      "serviceType": "LLM fine-tuning, distillation, evaluation and automation",
+      "provider": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "description": "A one-month pilot in which Ithil Labs post-trains a smaller open-weight model on a company's workload, builds the system around it and tests it against the current frontier model. Afterwards the client can buy the system for a flat fee or lease it.",
+      "areaServed": "Worldwide"
+    }
+  ]
+}
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; }  /* the off-screen sidebar must not widen the page on phones */
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body {
-      background: #050d11;        /* same deep teal-black the photo fades in from */
-      overflow-x: hidden;
-      font-family: "Times New Roman", Times, serif;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      isolation: isolate;         /* keeps the photo layer behind everything in the hero */
-    }
-    /* The photo lives on its own layer so it can fade in before the text */
-    .hero > .hero-bg {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: url("hero-mountains.png") center / cover no-repeat;
-    }
-
-    /* ---------- Entrance on load: photo first, then the text rises in ---------- */
-    @keyframes bg-in {
-      from { opacity: 0; transform: scale(1.04); }
-      to   { opacity: 1; transform: none; }
-    }
-    @keyframes rise-in {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: none; }
-    }
-    .hero-bg      { animation: bg-in 1.8s cubic-bezier(.2,.7,.2,1) both; }
-    nav .logo,
-    nav .menu     { animation: rise-in .9s cubic-bezier(.2,.7,.2,1) .6s both; }
-    .intro h1     { animation: rise-in 1s  cubic-bezier(.2,.7,.2,1) .9s both; }
-    .intro p      { animation: rise-in 1s  cubic-bezier(.2,.7,.2,1) 1.15s both; }
-    .cta          { animation: rise-in 1s  cubic-bezier(.2,.7,.2,1) 1.45s both; }
-    @media (prefers-reduced-motion: reduce) {
-      .hero-bg, nav .logo, nav .menu, .intro h1, .intro p, .cta { animation: none; }
-    }
-    /* Dark wash so the white logo reads, like the reference */
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(18,24,28,.35) 0%, rgba(18,24,28,0) 25%);
-      pointer-events: none;
-    }
-    .hero > * { position: relative; }
-    /* Fade the photo's bottom edge into its own deep teal-black (#050d11)
-       so it meets the section below without a seam, whatever the crop */
-    .hero::after {
-      content: "";
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 18vh;
-      background: linear-gradient(180deg, rgba(5,13,17,0) 0%, #050d11 100%);
-      pointer-events: none;
-    }
-
-    /* Logo is black-on-white: invert to white-on-black, then screen drops the black */
-    .logo {
-      display: block;
-      height: 37px;
-      width: auto;
-      filter: invert(1);
-      mix-blend-mode: screen;
-      user-select: none;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 22px clamp(16px, 2.5vw, 40px);
-    }
-
-    /* Three-bar menu */
-    .menu { position: relative; }
-    .menu-btn {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-content: center;
-      gap: 6px;
-      background: none;
-      border: 0;
-      cursor: pointer;
-    }
-    .menu-btn span {
-      display: block;
-      width: 26px;
-      height: 1.5px;
-      background: #fff;
-      transition: transform .25s cubic-bezier(.2,.7,.2,1), opacity .2s ease;
-    }
-    .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-    .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-    .menu-btn:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 2px; }
-
-    /* Button sits above the sidebar so it doubles as the close (×) control */
-    .menu-btn { position: relative; z-index: 20; }
-
-    /* Black sidebar that slides in from the right */
-    .menu-list {
-      position: fixed;
-      top: 0;
-      right: 0;
-      height: 100vh;
-      width: min(320px, 82vw);
-      z-index: 15;
-      list-style: none;
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-      background: #000;
-      transform: translateX(100%);
-      visibility: hidden;
-      transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s;
-    }
-    .menu.open .menu-list {
-      transform: none;
-      visibility: visible;
-      transition: transform .35s cubic-bezier(.2,.7,.2,1);
-    }
-    .menu-list a {
-      display: block;
-      padding: 14px 0;
-      color: rgba(255,255,255,.75);
-      text-decoration: none;
-      font-size: 22px;
-      transition: color .15s ease;
-    }
-    .menu-list a:hover,
-    .menu-list a:focus-visible { color: #fff; outline: none; }
-
-    .hero > main { flex: 1; position: static; } /* copy positions against the full hero */
-
-    /* Copy placement follows the golden-ratio guide (?grid):
-       headline + supporting line in the open sky, ending at the 38.2% column
-       and above the left ridge; CTA in the dark foreground band. */
-    .pad { left: clamp(16px, 2.5vw, 40px); }
-    .intro {
-      position: absolute;
-      bottom: 58%;               /* block ends ~42% down, above the left ridge */
-      width: 35.7%;              /* margin → 38.2% vertical */
-      color: #fff;
-    }
-    .intro h1 {
-      font-family: "Instrument Serif", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(32px, 2.9vw, 50px);
-      line-height: 1.02;
-      letter-spacing: -0.005em;
-      text-wrap: balance;
-    }
-    .intro p {
-      margin-top: clamp(12px, 1.2vw, 18px);
-      max-width: 30ch;
-      font-size: clamp(15px, 1.05vw, 18px);
-      line-height: 1.4;
-      color: rgba(255,255,255,.82);
-      text-wrap: pretty;
-    }
-    .cta {
-      position: absolute;
-      z-index: 1;               /* sit above the bottom fade */
-      bottom: 7%;
-      color: #fff;
-    }
-    .cta a {
-      font-size: clamp(18px, 1.35vw, 22px);
-      color: #fff;
-      text-decoration: underline;
-      text-decoration-color: rgba(255,255,255,.35);
-      text-underline-offset: 6px;
-      transition: text-decoration-color .2s ease;
-    }
-    .cta a:hover,
-    .cta a:focus-visible { text-decoration-color: #fff; outline: none; }
-    .cta a span { display: inline-block; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
-    .cta a:hover span { transform: translateX(4px); }
-    .cta small {
-      display: block;
-      margin-top: 10px;
-      font-size: 14px;
-      color: rgba(255,255,255,.55);
-    }
-
-    @media (max-width: 760px) {
-      .intro { bottom: auto; top: 16%; width: calc(100% - 32px); }
-    }
-    @media (max-width: 560px) {
-      .logo { height: 28px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .menu-btn span, .menu-list { transition: none; }
-    }
-
-    /* ---------- About: "What we do" ---------- */
-    .ith-about {
-      /* starts at the hero's bottom colour and settles into the section black */
-      background: linear-gradient(180deg, #050d11 0%, #0b0f12 70%);
-      color: #e9ecee;
-      height: 50vh;               /* exactly half the screen */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 6vw;
-      text-align: center;
-    }
-    .ith-about__inner { max-width: 960px; }
-    .ith-about__logo {
-      display: block;
-      height: 34px;
-      width: auto;
-      margin: 0 auto 4vh;
-    }
-    .ith-about__eyebrow {
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #8a9399;
-      margin: 0 0 2.4vh;
-    }
-    .ith-about__statement {
-      font-weight: 400;
-      font-size: clamp(20px, min(2.6vw, 4.2vh), 40px);
-      line-height: 1.3;
-      margin: 0;
-    }
-    /* Words start dim and brighten as the reader scrolls */
-    .ith-about__statement .w { color: #4a5257; transition: color 0.35s ease; }
-    .ith-about__statement .w.on { color: #e9ecee; }
-
-    /* ---------- Diagram ---------- */
-    .ith-diagram {
-      background: #0b0f12;        /* black for now, continues the section above */
-      height: 50vh;               /* exactly half the screen */
-      display: flex;
-      flex-direction: column;     /* label on top, diagram panel fills the rest */
-      align-items: center;
-      justify-content: center;
-      padding: 4vh 6vw 5vh;
-    }
-    /* "How it works" label, styled like "What we do" */
-    .ith-diagram__eyebrow {
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #8a9399;
-      margin: 0 0 2.4vh;
-    }
-    /* Panel that holds the diagram */
-    .ith-diagram__panel {
-      width: 100%;
-      max-width: 960px;
-      flex: 1;                    /* fill what's left under the label */
-      min-height: 0;
-      background: #161b1f;        /* dark grey panel */
-      border: 1px solid rgba(255,255,255,.06);
-      border-radius: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5vh 3vw;
-    }
-    .ith-diagram__panel .ith-dg {
-      width: auto;              /* fit the panel's height while keeping the illustration in proportion */
-      height: 100%;
-      max-width: 100%;
-      overflow: hidden;         /* keep the illustration inside the panel */
-    }
-
-    /* ---------- Animated specialization diagram ---------- */
-    .ith-dg { display: block; margin: 0 auto; }
-    .ith-dg text { text-anchor: middle; }
-    .ith-dg .model-frame { fill: #20272c; stroke: #8a9399; stroke-width: 2; }
-    .ith-dg .model-card { fill: #2a3237; stroke: #46525b; stroke-width: 1.5; }
-    .ith-dg .lens-bg { fill: #1b2125; stroke: #c9ced2; stroke-width: 2; }
-    .ith-dg .lens-cell { fill: #252c31; stroke: #46525b; stroke-width: 1.5; }
-    .ith-dg .label {
-      fill: #e9ecee;
-      font: 500 26px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    }
-    .ith-dg .eyebrow {
-      fill: #a3abb0;
-      font: 600 22px ui-monospace, Menlo, monospace;
-      letter-spacing: .09em;
-    }
-    .ith-dg .connector { fill: none; stroke: #6b7378; stroke-width: 2; }
-    .ith-dg .guide { stroke: #3a444b; stroke-width: 2; }
-    .ith-dg .tag { fill: #0f1418; stroke: #c9ced2; stroke-width: 1.5; }
-    .ith-dg .caption { fill: #a3abb0; font-family: inherit; font-size: 32px; }
-    .ith-dg .static-caption { display: none; }
-    .ith-dg .flow, .ith-dg .eval-highlight, .ith-dg .check {
-      fill: none;
-      stroke: #6fa8b4;
-      stroke-width: 3;
-    }
-    .ith-dg .flow { stroke-dasharray: .22 3; stroke-linecap: round; }
-    .ith-dg .eval-highlight { stroke-dasharray: 7 6; }
-    .ith-dg .check { stroke-linecap: round; stroke-linejoin: round; }
-    .ith-dg .flow, .ith-dg .eval-highlight, .ith-dg .check, .ith-dg .step {
-      animation: 8s ease-in-out infinite both;
-    }
-    .ith-dg .training-flow { animation-name: ith-train-flow; }
-    .ith-dg .evaluation-flow { animation-name: ith-eval-flow; }
-    .ith-dg .eval-highlight, .ith-dg .check { animation-name: ith-eval-highlight; }
-    .ith-dg .step-1 { animation-name: ith-step-1; }
-    .ith-dg .step-2 { animation-name: ith-step-2; }
-    .ith-dg .step-3 { animation-name: ith-step-3; }
-
-    @keyframes ith-train-flow {
-      0%, 6% { stroke-dashoffset: .22; opacity: 0; }
-      8% { opacity: 1; }
-      24% { stroke-dashoffset: -.78; opacity: 1; }
-      27%, 100% { stroke-dashoffset: -.78; opacity: 0; }
-    }
-    @keyframes ith-eval-flow {
-      0%, 34% { stroke-dashoffset: .22; opacity: 0; }
-      37% { opacity: 1; }
-      56% { stroke-dashoffset: -.78; opacity: 1; }
-      60%, 100% { stroke-dashoffset: -.78; opacity: 0; }
-    }
-    @keyframes ith-eval-highlight {
-      0%, 57% { opacity: 0; }
-      63%, 94% { opacity: 1; }
-      98%, 100% { opacity: 0; }
-    }
-    @keyframes ith-step-1 {
-      0%, 28% { opacity: 1; }
-      31%, 97% { opacity: 0; }
-      100% { opacity: 1; }
-    }
-    @keyframes ith-step-2 {
-      0%, 31% { opacity: 0; }
-      34%, 55% { opacity: 1; }
-      58%, 100% { opacity: 0; }
-    }
-    @keyframes ith-step-3 {
-      0%, 59% { opacity: 0; }
-      62%, 95% { opacity: 1; }
-      98%, 100% { opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ith-dg .flow, .ith-dg .step { display: none; }
-      .ith-dg .eval-highlight, .ith-dg .check { animation: none; }
-      .ith-dg .static-caption { display: block; }
-    }
-
-    @media (max-width: 560px) {
-      .ith-dg .label { font-size: 32px; }
-      .ith-dg .eyebrow { font-size: 25px; }
-      .ith-dg .caption { font-size: 38px; }
-      .ith-about__logo { height: 28px; }
-      .ith-about { height: auto; min-height: 50vh; padding: 6vh 6vw; }
-    }
-
-    /* ---------- Closing CTA: design partners ---------- */
-    .ith-cta {
-      background: #0b0f12;
-      min-height: 60vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10vh 6vw;
-      color: #e9ecee;
-    }
-    .ith-container { width: 100%; max-width: 960px; }   /* same width as the diagram panel above */
-    .ith-cta__eyebrow {
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #8a9399;
-      margin: 0 0 2.4vh;
-    }
-    .ith-cta__title {
-      font-family: "Instrument Serif", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: clamp(32px, 3.6vw, 56px);
-      line-height: 1.08;
-      max-width: 18em;
-    }
-    .ith-cta__body {
-      margin-top: 18px;
-      max-width: 40em;
-      font-size: clamp(16px, 1.15vw, 19px);
-      line-height: 1.5;
-      color: rgba(233,236,238,.78);
-    }
-    .ith-cta__actions { margin-top: 36px; }
-    /* Same solid button as the design partner form */
-    .ith-btn {
-      display: inline-block;
-      padding: 14px 26px;
-      font-size: 18px;
-      color: #0b0f12;
-      background: #fff;
-      text-decoration: none;
-      transition: background .15s ease;
-    }
-    .ith-btn:hover { background: #e6eef0; }
-    .ith-btn span { display: inline-block; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
-    .ith-btn:hover span { transform: translateX(4px); }
-    .ith-cta__alt {
-      display: block;
-      margin-top: 16px;
-      font-size: 15px;
-      color: #8a9399;
-    }
-    .ith-cta__alt a {
-      color: #e9ecee;
-      text-decoration: underline;
-      text-decoration-color: rgba(255,255,255,.3);
-      text-underline-offset: 4px;
-      transition: text-decoration-color .15s ease;
-    }
-    .ith-cta__alt a:hover { text-decoration-color: #4E7F8A; }
-
-    /* ---------- Footer ---------- */
-    .ith-footer {
-      background: #0b0f12;
-      border-top: 1px solid rgba(255,255,255,.1);
-      padding: 40px 6vw 32px;
-      display: flex;
-      justify-content: center;
-    }
-    .ith-footer__top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .ith-footer__logo { display: block; height: 22px; width: auto; }
-    .ith-footer nav { display: block; padding: 0; }   /* undo the hero top-bar nav styles */
-    .ith-footer__links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 28px;
-      list-style: none;
-    }
-    .ith-footer__links a,
-    .ith-footer__copy {
-      font-size: 14px;
-      color: #8a9399;
-    }
-    .ith-footer__links a { text-decoration: none; transition: color .15s ease; }
-    .ith-footer__links a:hover { color: #e9ecee; }
-    .ith-footer__copy { margin-top: 28px; }
-
-    /* Visible keyboard focus in the site's teal */
-    .ith-cta a:focus-visible,
-    .ith-footer a:focus-visible {
-      outline: 2px solid #4E7F8A;
-      outline-offset: 4px;
-    }
-    .cta a:focus-visible,
-    .menu-list a:focus-visible { outline: 2px solid #4E7F8A; outline-offset: 4px; }
-
-    @media (max-width: 640px) {
-      .ith-btn { display: block; width: 100%; text-align: center; }
-      .ith-footer__top { flex-direction: column; align-items: flex-start; }
-      .ith-footer__links { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; }
-    }
-  </style>
 </head>
 <body>
-  <section class="hero" id="top">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <nav>
-      <img class="logo" src="logo.png" alt="Ithil Labs">
-      <div class="menu">
-        <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-list">
-          <span></span><span></span><span></span>
-        </button>
-        <ul class="menu-list" id="menu-list">
-          <li><a href="#what-we-do">About</a></li>
-          <li><a href="#how-it-works">Work</a></li>
-          <li><a href="#design-partners">Contact</a></li>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header site-header--overlay">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/approach.html">Approach</a></li>
+          <li><a href="/pilots.html">Pilots</a></li>
+          <li><a href="/team.html">Team</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
         </ul>
-      </div>
-    </nav>
-    <main>
-      <div class="intro pad">
-        <h1>Smaller models.<br>Tuned for your task.</h1>
-        <p>Replace expensive frontier models with smaller, open-weight models verified on your workload.</p>
-      </div>
-      <div class="cta pad">
-        <a href="request.html">Apply as a design partner <span aria-hidden="true">→</span></a>
-        <small>Now accepting design partners.</small>
-      </div>
-    </main>
-  </section>
-
-  <section class="ith-about" id="what-we-do">
-    <div class="ith-about__inner">
-      <img class="ith-about__logo" src="logo-white.png" alt="Ithil Labs">
-      <p class="ith-about__eyebrow">What we do</p>
-      <p class="ith-about__statement" data-reveal>
-        We post-train smaller, open-weight language models on examples from your existing workload. Before deployment, we test each candidate against your frontier model on held-out tasks and compare inference costs.
-      </p>
+        <a class="btn" href="/request.html">Start a pilot</a>
+      </nav>
     </div>
-  </section>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__body">
+        <h1><span class="line">Smaller models.</span> <em class="line">Tuned for your task.</em></h1>
+        <p class="lede">We replace expensive frontier models with smaller open-weight models trained on your own workload, and we prove they hold up before anything ships.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request.html">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/approach.html">How it works</a>
+        </div>
+      </div>
+      <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Now taking pilot partners</div>
+    </section>
 
-  <section class="ith-diagram" id="how-it-works">
-    <p class="ith-diagram__eyebrow">How it works</p>
-    <div class="ith-diagram__panel">
+    <section class="section" id="what-we-do">
+      <div class="wrap statement">
+        <h2>Most production AI does one job, <em>thousands of times a day.</em></h2>
+        <div class="prose">
+          <p>Frontier models are built to do anything, and they’re priced that way. If your workload is a single task that repeats, you’re paying for capability you don’t use.</p>
+          <p>We take the examples your system already produces, post-train a smaller open-weight model on them, and build the automation it needs to run in production. Then we test it against the model you use today, on work it has never seen. If it doesn’t hold up, it doesn’t ship.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="how-it-works">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>How it works</h2>
+        </div>
+        <div class="process">
+          <ol class="steps">
+            <li><h3>Learn from your workload</h3><p>We start from the inputs and outputs your current model already handles.</p></li>
+            <li><h3>Train a smaller model</h3><p>We fine-tune an open-weight model on those examples and build the pipeline around it.</p></li>
+            <li><h3>Test before anything changes</h3><p>Both models run on held-out work and are scored with your own measure of quality.</p></li>
+            <li><h3>Go live only if it’s ready</h3><p>If the smaller model meets your bar and costs less to run, it ships. If not, nothing changes.</p></li>
+          </ol>
+          <div class="diagram">
       <svg class="ith-dg" viewBox="80 0 1000 640" role="img" aria-labelledby="ith-dg-title ith-dg-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="ith-dg-title">Task-specific model specialization and evaluation</title>
         <desc id="ith-dg-desc">Post-train a smaller open-weight model on workload examples. Compare it with the current frontier model on held-out tasks for quality and inference cost. Deploy only if the candidate meets the workload’s quality requirements and lowers inference costs.</desc>
@@ -613,129 +169,136 @@
         <text x="600" y="620" class="caption step step-3">Deploy if it meets quality targets and costs less.</text>
         <text x="600" y="620" class="caption static-caption">Post-train on examples, then verify before deployment.</text>
       </svg>
-    </div>
-  </section>
 
-  <!-- Add published research results here after the methodology diagram. -->
-  <section class="ith-cta" id="design-partners">
-    <div class="ith-container">
-      <p class="ith-cta__eyebrow">Design partners</p>
-      <h2 class="ith-cta__title">Running a frontier model?<br>Test a smaller replacement.</h2>
-      <p class="ith-cta__body">We’re looking for design partners with an existing language model workload and a clear way to measure quality.</p>
-      <div class="ith-cta__actions">
-        <a class="ith-btn" href="request.html">Apply as a design partner <span aria-hidden="true">→</span></a>
-        <span class="ith-cta__alt">or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></span>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer class="ith-footer">
-    <div class="ith-container">
-      <div class="ith-footer__top">
-        <a href="#top" aria-label="Ithil Labs, back to top"><img class="ith-footer__logo" src="logo-white.png" alt="Ithil Labs"></a>
-        <nav aria-label="Footer">
-          <ul class="ith-footer__links">
-            <li><a href="#top">Home</a></li>
-            <li><a href="#what-we-do">What we do</a></li>
-            <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="guide-replace-frontier-model.html">Guide</a></li>
-            <li><a href="request.html">Apply as a design partner</a></li>
+    <section class="section" id="pilots">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Start with a one-month pilot.</h2>
+          <p class="lede">The simplest way to find out whether a smaller model can take over your workload is to run one on it.</p>
+        </div>
+        <div class="phases">
+          <div class="phase"><p class="phase__when">Month one</p><h3>We build it</h3><p>You cover the compute. We train the model and set up the system around it, on your workload.</p></div>
+          <div class="phase"><p class="phase__when">During the pilot</p><h3>You test it</h3><p>Your team runs it on real work and compares it with what you use today.</p></div>
+          <div class="phase"><p class="phase__when">After the pilot</p><h3>You choose</h3><p>Buy the system outright for a flat fee, or lease it from us and we keep it running.</p></div>
+        </div>
+        <p style="margin-top:40px"><a class="link" href="/pilots.html">How pilots work</a></p>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="fit">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Is your workload a fit?</h2>
+        </div>
+        <div class="fit">
+          <div class="yes">
+            <h3>Good candidates</h3>
+            <ul>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A narrow task that repeats: classification, extraction, routing, tagging, structured summaries</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Steady volume, so model costs add up</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A clear way to tell a good output from a bad one</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Examples of the work, from logs or labels</li>
+            </ul>
+          </div>
+          <div class="no">
+            <h3>Probably not yet</h3>
+            <ul>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Open-ended chat across any topic</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Requirements that change every week</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>No reliable way to measure quality</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Low volume, where the current bill doesn’t matter</li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin-top:40px"><a class="link" href="/guide-replace-frontier-model.html">Read the full guide to replacing a frontier model</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Who we are</h2>
+          <p class="lede">Ithil Labs is three Texas A&amp;M engineers who have built and shipped AI systems at startups and in industry.</p>
+        </div>
+      <div class="team team--compact">
+        <article class="person">
+          <div class="person__photo"><span class="person__initials" aria-hidden="true">SK</span></div>
+          <h3 class="person__name">Shivam Kanodia</h3>
+          <p class="person__school">Industrial and Systems Engineering, Texas A&M</p>
+          <p class="person__bio">Shivam is in the Engineering Honors program and the integrated M.S. in Finance at Mays Business School. At Matic, he led PulseMatic, an AI clinical inbox, from prototype to physician testing, including the evaluations that checked its drafts. He has also interned at Legends Global on concessions pricing for AT&T Stadium, joins Zipline in strategy and operations in spring 2027, and co-founded ClinicalHours out of Texas A&M’s Meloy Accelerator.</p>
+          <p class="person__links"><a class="link" href="https://www.linkedin.com/in/shivamkanodia19/" rel="noopener">LinkedIn</a></p>
+        </article>
+        <article class="person">
+          <div class="person__photo"><span class="person__initials" aria-hidden="true">AN</span></div>
+          <h3 class="person__name">Amritaraj Nair</h3>
+          <p class="person__school">Computer Science, Texas A&M</p>
+          <p class="person__bio">Amrit is in the Computer Science Honors program with a minor in mathematics, and is a President’s Endowed Scholar. At Matic, he built the multi-agent system behind PulseMatic on Google Cloud. Before that, he built data pipelines and LLM tooling at MagNet Agents, a Cornell-backed legal-tech startup. He also does undergraduate research in AI modeling and was CTO of ClinicalHours.</p>
+          <p class="person__links"><a class="link" href="https://www.linkedin.com/in/amritnair1/" rel="noopener">LinkedIn</a> <a class="link" href="https://github.com/amritnair" rel="noopener">GitHub</a></p>
+        </article>
+        <article class="person">
+          <div class="person__photo"><span class="person__initials" aria-hidden="true">RT</span></div>
+          <h3 class="person__name">Raghavsai Tirupati</h3>
+          <p class="person__school">Computer Science and Biology, Texas A&M</p>
+          <p class="person__bio">Raghav studies computer science and biology, and has worked as a software engineer at Brinks Home.</p>
+          <p class="person__links"><a class="link" href="https://github.com/Raghavsai-Tirupati" rel="noopener">GitHub</a></p>
+        </article>
+      </div>
+        <p style="margin-top:40px"><a class="link" href="/team.html">Meet the team</a></p>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request.html">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/approach.html">Approach</a></li>
+            <li><a href="/pilots.html">Pilots</a></li>
+            <li><a href="/team.html">Team</a></li>
           </ul>
-        </nav>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request.html">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
       </div>
-      <p class="ith-footer__copy">© 2026 Ithil Labs</p>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy.html">Privacy</a>
+      </div>
     </div>
   </footer>
-  <script>
-    const menu = document.querySelector('.menu');
-    const btn = menu.querySelector('.menu-btn');
-    const setOpen = (open) => {
-      menu.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', open);
-    };
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setOpen(!menu.classList.contains('open'));
-    });
-    document.addEventListener('click', (e) => {
-      if (!menu.contains(e.target)) setOpen(false);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { setOpen(false); btn.focus(); }
-    });
-    // Close the sidebar after choosing a link (e.g. About scrolls down the page)
-    menu.querySelectorAll('.menu-list a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-
-    /* "What we do" statement: words brighten as the reader scrolls */
-    (() => {
-      const el = document.querySelector('.ith-about__statement[data-reveal]');
-      if (!el) return;
-      const words = el.textContent.trim().split(/\s+/);
-      el.textContent = '';
-      words.forEach((word, i) => {
-        const span = document.createElement('span');
-        span.className = 'w';
-        span.textContent = word;
-        el.appendChild(span);
-        if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
-      });
-      const spans = el.querySelectorAll('.w');
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const update = () => {
-        const r = el.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const start = vh * 0.85;  // first word lights when the text's top reaches 85% down the screen
-        const end = vh * 0.45;    // last word lights when the text's bottom reaches 45% down the screen
-        const progress = reduceMotion
-          ? 1
-          : Math.min(1, Math.max(0, (start - r.top) / (start - end + r.height)));
-        const lit = Math.round(progress * spans.length);
-        spans.forEach((s, i) => s.classList.toggle('on', i < lit));
-      };
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      update();
-    })();
-
-    /* Golden-ratio layout guide: open the page with ?grid to see it */
-    if (new URLSearchParams(location.search).has('grid')) {
-      const W = 1618, H = 1000;
-      let x = 0, y = 0, w = W, h = H, d = `M ${W} ${H}`, squares = '';
-      for (let i = 0; i < 9; i++) {
-        let s, ex, ey;
-        switch (i % 4) {
-          case 0: s = h; ex = x + w - s; ey = y;         squares += `<rect x="${ex}" y="${y}" width="${s}" height="${s}"/>`; w -= s; break;
-          case 1: s = w; ex = x;         ey = y + s;     squares += `<rect x="${x}" y="${y}" width="${s}" height="${s}"/>`; y += s; h -= s; break;
-          case 2: s = h; ex = x + s;     ey = y + h;     squares += `<rect x="${x}" y="${y}" width="${s}" height="${s}"/>`; x += s; w -= s; break;
-          case 3: s = w; ex = x + w;     ey = y + h - s; squares += `<rect x="${x}" y="${y + h - s}" width="${s}" height="${s}"/>`; h -= s; break;
-        }
-        d += ` A ${s} ${s} 0 0 0 ${ex} ${ey}`;
-      }
-      const guide = document.createElement('div');
-      guide.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"
-             style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30">
-          <g transform="translate(${W} ${H}) scale(-1 -1)" fill="none" vector-effect="non-scaling-stroke">
-            <g stroke="rgba(255,255,255,.35)" stroke-width="1" vector-effect="non-scaling-stroke">${squares}</g>
-            <path d="${d}" stroke="#ffd36e" stroke-width="3" vector-effect="non-scaling-stroke"/>
-          </g>
-          <g stroke="rgba(120,200,255,.6)" stroke-dasharray="6 6" vector-effect="non-scaling-stroke">
-            <line x1="${W*.382}" y1="0" x2="${W*.382}" y2="${H}"/>
-            <line x1="${W*.618}" y1="0" x2="${W*.618}" y2="${H}"/>
-            <line x1="0" y1="${H*.382}" x2="${W}" y2="${H*.382}"/>
-            <line x1="0" y1="${H*.618}" x2="${W}" y2="${H*.618}"/>
-          </g>
-        </svg>
-        <style>
-          .zone{position:fixed;z-index:31;pointer-events:none;border:1.5px dashed #ff7ab6;
-                color:#ff9cc8;font:13px/1.2 "Times New Roman",serif;padding:6px 8px;background:rgba(255,122,182,.08)}
-        </style>
-        <div class="zone" style="left:2.5%;top:20%;width:35.7%;height:14%">1 · Headline</div>
-        <div class="zone" style="left:2.5%;top:35.5%;width:30%;height:5%">2 · Supporting line</div>
-        <div class="zone" style="left:2.5%;bottom:7%;width:35.7%;height:6%">3 · CTA / footnote</div>`;
-      document.body.appendChild(guide);
-    }
-  </script>
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

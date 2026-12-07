@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Approach · Ithil Labs</title>
+  <meta name="description" content="How Ithil Labs builds task-specific language models: post-training smaller open-weight models on your workload, building the system around them, and testing against your current model before going live.">
+  <link rel="canonical" href="https://www.ithillabs.com/approach.html">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/approach.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Approach · Ithil Labs">
+  <meta property="og:description" content="How Ithil Labs builds task-specific language models: post-training smaller open-weight models on your workload, building the system around them, and testing against your current model before going live.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Night sky over a mountain range, the Ithil Labs backdrop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Approach · Ithil Labs">
+  <meta name="twitter:description" content="How Ithil Labs builds task-specific language models: post-training smaller open-weight models on your workload, building the system around them, and testing against your current model before going live.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/approach.html" aria-current="page">Approach</a></li>
+          <li><a href="/pilots.html">Pilots</a></li>
+          <li><a href="/team.html">Team</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/request.html">Start a pilot</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Smaller models, <em>proven on your own work.</em></h1>
+        <p class="lede">We build task-specific language models and the systems that run them, and we don’t ship anything we haven’t measured against what you use today.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="split">
+          <h2>Why smaller models</h2>
+          <div class="prose">
+            <p>A frontier model is a generalist. It can write a poem, review a contract and plan a trip, and every request pays for all of that range. Most AI in production doesn’t need it. It classifies the same kinds of tickets, extracts the same fields or routes the same messages, all day.</p>
+            <p>A smaller model trained on that one job can do it as well, for far less. Because it’s open-weight, it can run wherever you choose, keep your data in your environment, and it won’t change underneath you when a provider updates or retires a model.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>What we build</h2>
+          <div class="prose">
+            <p>Not just a model. Every engagement includes the system around it:</p>
+            <p><strong>The data pipeline</strong> that turns your existing inputs and outputs into training examples.</p>
+            <p><strong>The model</strong>, an open-weight model post-trained on your workload.</p>
+            <p><strong>The evaluation</strong> that compares it with your current model on work it has never seen.</p>
+            <p><strong>The automation</strong> that puts it into your workflow, so it runs as part of how your team already works.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>How we test</h2>
+          <div class="prose">
+            <p>Before training starts, we agree with you on what “good enough” means: the quality measure and the bar the new model has to clear.</p>
+            <p>We hold back real examples the model never sees during training. At the end, the smaller model and your current model both run on that held-out work and are scored the same way, and we compare what each costs to run. The decision to go live comes from those results, not from our opinion of the model.</p>
+          </div>
+        </div>
+        <div class="split">
+          <h2>Owning the result</h2>
+          <div class="prose">
+            <p>Engagements start with a one-month pilot. If the system works, you can buy it outright for a flat fee, or lease it and let us keep it running. Either way, you’re not locked into a frontier provider’s pricing.</p>
+            <p><a class="link" href="/pilots.html">How pilots work</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request.html">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/approach.html">Approach</a></li>
+            <li><a href="/pilots.html">Pilots</a></li>
+            <li><a href="/team.html">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request.html">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

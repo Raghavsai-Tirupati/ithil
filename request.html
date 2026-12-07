@@ -3,274 +3,197 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Apply as a Design Partner · Ithil Labs</title>
-  <meta name="description" content="Apply to work with Ithil Labs on post-training and evaluating a smaller open-weight model for an existing language model workload.">
+  <title>Start a pilot · Ithil Labs</title>
+  <meta name="description" content="Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.">
   <link rel="canonical" href="https://www.ithillabs.com/request.html">
+  <meta name="theme-color" content="#050d11">
   <meta property="og:url" content="https://www.ithillabs.com/request.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ithil Labs">
-  <meta property="og:title" content="Apply as a Design Partner · Ithil Labs">
-  <meta property="og:description" content="Apply to work with Ithil Labs on post-training and evaluating a smaller open-weight model for an existing language model workload.">
-  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta property="og:title" content="Start a pilot · Ithil Labs">
+  <meta property="og:description" content="Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Night sky over a mountain range, the Ithil Labs backdrop">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.ithillabs.com/hero-mountains.png">
-  <meta name="twitter:title" content="Apply as a Design Partner · Ithil Labs">
-  <meta name="twitter:description" content="Apply to work with Ithil Labs on post-training and evaluating a smaller open-weight model for an existing language model workload.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { min-height: 100%; }
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 32px 16px;
-      font-family: "Times New Roman", Times, serif;
-      color: #fff;
-      background: #0b1216 url("hero-mountains.png") center / cover no-repeat fixed;
-      position: relative;
+  <meta name="twitter:title" content="Start a pilot · Ithil Labs">
+  <meta name="twitter:description" content="Tell Ithil Labs about a workload where you’d like to replace a frontier model with a smaller, fine-tuned one. Pilots run for one month.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    },
+    {
+      "@type": "ContactPage",
+      "url": "https://www.ithillabs.com/request.html",
+      "about": {
+        "@id": "https://www.ithillabs.com/#org"
+      }
     }
-    /* Dim the mountains so the card reads first */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 11, 14, .62);
-      pointer-events: none;
-    }
-
-    .card {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      padding: 36px 36px 32px;
-      background: rgba(8, 14, 18, .72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,.12);
-    }
-
-    /* Close (×) back to the homepage */
-    .close {
-      position: fixed;     /* top-right of the screen, same spot as the homepage menu */
-      top: 22px;
-      right: clamp(16px, 2.5vw, 40px);
-      z-index: 2;
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      opacity: .4;
-      transition: opacity .15s ease;
-    }
-    .close:hover, .close:focus-visible { opacity: .8; outline: none; }
-    .close:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 2px; }
-    .close::before, .close::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 1px;
-      background: #fff;
-    }
-    .close::before { transform: rotate(45deg); }
-    .close::after { transform: rotate(-45deg); }
-
-    .logo-link { display: block; width: fit-content; margin: 0 auto 32px; }
-    .logo {
-      display: block;
-      height: 30px;
-      width: auto;
-    }
-
-    h1 {
-      font-family: "Instrument Serif", "Times New Roman", serif;
-      font-weight: 400;
-      font-size: 38px;
-      line-height: 1.05;
-    }
-    .lede {
-      margin-top: 10px;
-      font-size: 17px;
-      line-height: 1.4;
-      color: rgba(255,255,255,.75);
-    }
-
-    form { margin-top: 28px; }
-    .field + .field { margin-top: 20px; }
-    label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 16px;
-      color: rgba(255,255,255,.9);
-    }
-    label .opt { color: rgba(255,255,255,.5); }
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      font: inherit;
-      font-size: 17px;
-      color: #fff;
-      background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.22);
-      border-radius: 0;
-      transition: border-color .15s ease, background .15s ease;
-    }
-    textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
-    input:hover, textarea:hover { border-color: rgba(255,255,255,.38); }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: #fff;
-      background: rgba(255,255,255,.09);
-    }
-    [aria-invalid="true"] { border-color: #ff9d8f; }
-    .error {
-      margin-top: 6px;
-      font-size: 15px;
-      color: #ffb3a8;
-    }
-    .error:empty { display: none; }
-
-    button {
-      width: 100%;
-      margin-top: 28px;
-      padding: 14px 18px;
-      font: inherit;
-      font-size: 18px;
-      color: #0b1216;
-      background: #fff;
-      border: 0;
-      cursor: pointer;
-      transition: background .15s ease, transform .1s ease;
-    }
-    button:hover { background: #e6eef0; }
-    button:active { transform: translateY(1px); }
-    button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-
-    .privacy {
-      margin-top: 14px;
-      font-size: 14px;
-      line-height: 1.4;
-      color: rgba(255,255,255,.55);
-      text-align: center;
-    }
-    .privacy a { color: inherit; text-underline-offset: 3px; }
-    .privacy a:hover, .privacy a:focus-visible { color: #fff; }
-
-    @media (max-width: 480px) {
-      .card { padding: 28px 22px 24px; }
-      h1 { font-size: 34px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; }
-    }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
-  <a class="close" href="index.html" aria-label="Close and return home"></a>
-  <main class="card" id="card">
-    <a class="logo-link" href="index.html" aria-label="Ithil Labs home">
-      <img class="logo" src="logo-white.png" alt="Ithil Labs">
-    </a>
-
-    <div class="intro">
-      <h1>Apply as a design partner</h1>
-      <p class="lede">Tell us about a workload where you’d like to replace a frontier model.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/approach.html">Approach</a></li>
+          <li><a href="/pilots.html">Pilots</a></li>
+          <li><a href="/team.html">Team</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/request.html">Start a pilot</a>
+      </nav>
     </div>
-
-    <form id="request-form" action="mailto:hello@ithillabs.com" method="post" enctype="text/plain">
-      <div class="field">
-        <label for="email">Work email</label>
-        <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
-               required aria-describedby="email-error">
-        <p class="error" id="email-error" aria-live="polite"></p>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>Start a pilot</h1>
+        <p class="lede">Tell us about a workload where you’d like to replace a frontier model. We’ll follow up to set up a short call.</p>
       </div>
+    </section>
 
-      <div class="field">
-        <label for="company">Company</label>
-        <input id="company" name="company" type="text" autocomplete="organization"
-               required aria-describedby="company-error">
-        <p class="error" id="company-error" aria-live="polite"></p>
+    <section class="section">
+      <div class="wrap form-grid">
+        <form class="form" id="pilot-form" action="mailto:hello@ithillabs.com" method="post" enctype="text/plain" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <p class="error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error">
+            <p class="error" id="company-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="workload">What does your model do today? <span class="opt">(optional)</span></label>
+            <textarea id="workload" name="workload" placeholder="The task, the model you use, and how you judge a good output."></textarea>
+          </div>
+          <button class="btn" type="submit">Send <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="note">Sending opens an email to hello@ithillabs.com in your mail app, with your answers filled in.</p>
+        </form>
+
+        <aside class="contact-aside">
+          <h2 class="h3" style="font-size:30px">Prefer email?</h2>
+          <p class="lede" style="font-size:18px;margin-top:14px">Write to us directly. A sentence or two about the workload is plenty to start.</p>
+          <dl>
+            <div><dt>Email</dt><dd><a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></dd></div>
+            <div><dt>How pilots work</dt><dd><a class="link" href="/pilots.html">One month, then buy or lease</a></dd></div>
+            <div><dt>Common questions</dt><dd><a class="link" href="/faq.html">FAQ</a></dd></div>
+          </dl>
+        </aside>
       </div>
-
-      <div class="field">
-        <label for="workload">Workload and current model <span class="opt">(optional)</span></label>
-        <textarea id="workload" name="workload" rows="3"
-                  placeholder="What task does your model handle, and how do you measure quality?"></textarea>
-      </div>
-
-      <button type="submit">Open email draft</button>
-      <p class="privacy">Send the draft from your email app or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.</p>
-    </form>
+    </section>
   </main>
-
   <script>
-    // Clicking the dimmed background (outside the card) goes home.
-    // Only when the press also started outside, so dragging to select text
-    // in a field and releasing outside the card doesn't throw away input.
-    let downOutside = false;
-    document.addEventListener('pointerdown', (e) => { downOutside = !card.contains(e.target); });
-    document.addEventListener('click', (e) => {
-      if (downOutside && !card.contains(e.target)) location.href = 'index.html';
-    });
-
-    // Escape closes the page too
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') location.href = 'index.html'; });
-
-    const form = document.getElementById('request-form');
-    const card = document.getElementById('card');
-    form.noValidate = true;
-
-    const rules = {
-      email: (el) => {
-        if (!el.value.trim()) return 'Enter your work email.';
-        if (el.validity.typeMismatch || !/\S+@\S+\.\S+/.test(el.value)) return 'Enter an email like name@company.com.';
-        return '';
-      },
-      company: (el) => el.value.trim() ? '' : 'Enter your company name.',
-    };
-
-    // Gentle inline validation: check on blur (only once something's typed),
-    // and once a field has shown an error, re-check as they type so it clears.
-    const shown = new Set();
-    const check = (name) => {
-      const el = form.elements[name];
-      const msg = rules[name](el);
-      document.getElementById(name + '-error').textContent = msg;
-      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-      if (msg) shown.add(name); else shown.delete(name);
-      return !msg;
-    };
-    Object.keys(rules).forEach((name) => {
-      const el = form.elements[name];
-      el.addEventListener('blur', () => { if (el.value.trim() || shown.has(name)) check(name); });
-      el.addEventListener('input', () => { if (shown.has(name)) check(name); });
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const results = Object.keys(rules).map(check);
-      if (results.includes(false)) {
-        form.querySelector('[aria-invalid="true"]').focus();
-        return;
-      }
-
-      const { email, company, workload } = form.elements;
-      const lines = [
-        `Work email: ${email.value.trim()}`,
-        `Company: ${company.value.trim()}`,
-      ];
-      if (workload.value.trim()) {
-        lines.push('', 'Workload and current model:', workload.value.trim());
-      }
-
-      const subject = encodeURIComponent('Ithil Labs design partner application');
-      const body = encodeURIComponent(lines.join('\r\n').replace(/\r?\n/g, '\r\n'));
-      const draft = document.createElement('a');
-      draft.href = `${form.action}?subject=${subject}&body=${body}`;
-      draft.click();
-    });
+    (() => {
+      const form = document.getElementById('pilot-form');
+      const rules = {
+        name: (el) => el.value.trim() ? '' : 'Enter your name.',
+        email: (el) => !el.value.trim() ? 'Enter your work email.' : (!/^\S+@\S+\.\S+$/.test(el.value.trim()) ? 'Enter an email like name@company.com.' : ''),
+        company: (el) => el.value.trim() ? '' : 'Enter your company name.',
+      };
+      const shown = new Set();
+      const check = (name) => {
+        const el = form.elements[name];
+        const msg = rules[name](el);
+        document.getElementById(name + '-error').textContent = msg;
+        el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+        msg ? shown.add(name) : shown.delete(name);
+        return !msg;
+      };
+      Object.keys(rules).forEach((name) => {
+        const el = form.elements[name];
+        el.addEventListener('blur', () => { if (el.value.trim() || shown.has(name)) check(name); });
+        el.addEventListener('input', () => { if (shown.has(name)) check(name); });
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok = Object.keys(rules).map(check);
+        if (ok.includes(false)) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+        const f = form.elements;
+        const lines = ['Name: ' + f.name.value.trim(), 'Work email: ' + f.email.value.trim(), 'Company: ' + f.company.value.trim()];
+        if (f.workload.value.trim()) lines.push('', 'What our model does today:', f.workload.value.trim());
+        const subject = encodeURIComponent('Pilot inquiry: ' + f.company.value.trim());
+        const body = encodeURIComponent(lines.join('\r\n'));
+        window.location.href = 'mailto:hello@ithillabs.com?subject=' + subject + '&body=' + body;
+      });
+    })();
   </script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/approach.html">Approach</a></li>
+            <li><a href="/pilots.html">Pilots</a></li>
+            <li><a href="/team.html">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request.html">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

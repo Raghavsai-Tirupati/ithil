@@ -3,148 +3,192 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>When to Replace GPT or Claude With a Smaller Fine-Tuned Model · Ithil Labs</title>
-  <meta name="description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude to cut inference cost, and how to test it before switching.">
+  <title>When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs</title>
+  <meta name="description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.">
   <link rel="canonical" href="https://www.ithillabs.com/guide-replace-frontier-model.html">
+  <meta name="theme-color" content="#050d11">
   <meta property="og:url" content="https://www.ithillabs.com/guide-replace-frontier-model.html">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ithil Labs">
-  <meta property="og:title" content="When to replace GPT or Claude with a smaller fine-tuned model">
-  <meta property="og:description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude to cut inference cost, and how to test it before switching.">
-  <meta property="og:image" content="https://www.ithillabs.com/hero-mountains.png">
+  <meta property="og:title" content="When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs">
+  <meta property="og:description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Night sky over a mountain range, the Ithil Labs backdrop">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://www.ithillabs.com/hero-mountains.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet">
+  <meta name="twitter:title" content="When to replace GPT or Claude with a smaller fine-tuned model · Ithil Labs">
+  <meta name="twitter:description" content="A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "When to replace GPT or Claude with a smaller fine-tuned model",
-    "description": "A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude to cut inference cost, and how to test it before switching.",
-    "url": "https://www.ithillabs.com/guide-replace-frontier-model.html",
-    "datePublished": "2026-12-06",
-    "dateModified": "2026-12-06",
-    "image": "https://www.ithillabs.com/hero-mountains.png",
-    "author": { "@type": "Organization", "@id": "https://www.ithillabs.com/#org", "name": "Ithil Labs", "url": "https://www.ithillabs.com/" },
-    "publisher": { "@type": "Organization", "@id": "https://www.ithillabs.com/#org", "name": "Ithil Labs", "logo": { "@type": "ImageObject", "url": "https://www.ithillabs.com/logo.png" } },
-    "about": ["LLM fine-tuning", "model distillation", "inference cost reduction", "open-weight language models"]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "When to replace GPT or Claude with a smaller fine-tuned model",
+      "description": "A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.",
+      "url": "https://www.ithillabs.com/guide-replace-frontier-model.html",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-07",
+      "image": "https://www.ithillabs.com/assets/img/og.jpg",
+      "author": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "about": [
+        "LLM fine-tuning",
+        "model distillation",
+        "inference cost reduction",
+        "open-weight language models"
+      ]
+    }
+  ]
+}
   </script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
-      padding: 96px 16px 64px;
-      font-family: "Times New Roman", Times, serif;
-      color: #fff;
-      background: #0b1216 url("hero-mountains.png") center / cover no-repeat fixed;
-      position: relative;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 11, 14, .72);
-      pointer-events: none;
-    }
-    .close {
-      position: fixed; top: 22px; right: clamp(16px, 2.5vw, 40px); z-index: 2;
-      width: 44px; height: 44px; display: grid; place-items: center;
-      opacity: .4; transition: opacity .15s ease;
-    }
-    .close:hover, .close:focus-visible { opacity: .8; outline: none; }
-    .close:focus-visible { outline: 1px solid rgba(255,255,255,.7); outline-offset: 2px; }
-    .close::before, .close::after { content: ""; position: absolute; width: 14px; height: 1px; background: #fff; }
-    .close::before { transform: rotate(45deg); }
-    .close::after { transform: rotate(-45deg); }
-    .card {
-      position: relative;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 44px 44px 40px;
-      background: rgba(8, 14, 18, .78);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,.12);
-    }
-    .logo-link { display: block; width: fit-content; margin-bottom: 36px; }
-    .logo { display: block; height: 28px; width: auto; }
-    h1 { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; font-size: 44px; line-height: 1.05; }
-    .lede { margin-top: 12px; font-size: 18px; line-height: 1.45; color: rgba(255,255,255,.75); }
-    h2 { font-family: "Instrument Serif", "Times New Roman", serif; font-weight: 400; font-size: 26px; line-height: 1.15; margin-top: 36px; }
-    p { margin-top: 10px; font-size: 18px; line-height: 1.55; color: rgba(255,255,255,.85); }
-    a { color: #fff; text-underline-offset: 3px; }
-    .cta { margin-top: 44px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); }
-    .cta a.button {
-      display: inline-block; margin-top: 16px; padding: 14px 20px; font-size: 18px;
-      color: #0b1216; background: #fff; text-decoration: none; transition: background .15s ease;
-    }
-    .cta a.button:hover { background: #e6eef0; }
-    ol, ul { margin-top: 12px; padding-left: 24px; }
-    li { margin-top: 8px; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.85); }
-    li strong, p strong { color: #fff; font-weight: 400; font-style: italic; }
-    .meta { margin-top: 14px; font-size: 15px; color: rgba(255,255,255,.55); }
-    @media (max-width: 520px) {
-      body { padding-top: 80px; }
-      .card { padding: 30px 22px 28px; }
-      h1 { font-size: 36px; }
-    }
-  </style>
 </head>
 <body>
-  <a class="close" href="index.html" aria-label="Close and return home"></a>
-  <main class="card">
-    <a class="logo-link" href="index.html" aria-label="Ithil Labs home">
-      <img class="logo" src="logo-white.png" alt="Ithil Labs">
-    </a>
-    <article>
-    <h1>When to replace GPT or Claude with a smaller fine-tuned model</h1>
-    <p class="lede">A smaller open-weight model fine-tuned on your task can replace a frontier model when the task is narrow, repeated, high-volume and measurable. If any of those is missing, keep the frontier model. Whatever you decide, test the replacement on held-out examples before you switch.</p>
-    <p class="meta">Ithil Labs · Updated December 6, 2026</p>
-
-    <h2>The short answer</h2>
-    <p>Frontier models like GPT, Claude and Gemini are built to handle almost anything, and their price reflects that. Most production workloads don’t need almost anything. They need one job done the same way thousands or millions of times. For that kind of job, a smaller model trained on examples of the job is often enough, and it is much cheaper to run.</p>
-
-    <h2>Checklist: is your workload a good candidate?</h2>
-    <ol>
-      <li><strong>It’s one narrow task.</strong> Classification, extraction, routing, tagging, structured summarization, or a fixed transformation. Not open-ended conversation.</li>
-      <li><strong>It runs at volume.</strong> Inference spend is a real line item, so a lower cost per request adds up. Low-volume tasks rarely repay the effort.</li>
-      <li><strong>You can measure quality.</strong> You have labeled examples, a scoring rubric, or an existing eval that tells you whether an output is right.</li>
-      <li><strong>You have examples.</strong> Logged inputs and outputs from the current model, or examples you can label, to train on and to hold out for testing.</li>
-      <li><strong>The task is stable.</strong> Requirements don’t change every week. A trained model learns the task as it was when the examples were collected.</li>
-    </ol>
-    <p>Latency, privacy and vendor independence are extra reasons to switch. An open-weight model can run on infrastructure you choose.</p>
-
-    <h2>When not to replace your frontier model</h2>
-    <ul>
-      <li>The task needs broad world knowledge or open-ended reasoning across many topics.</li>
-      <li>You have no reliable way to tell a good output from a bad one.</li>
-      <li>Volume is low enough that the frontier bill doesn’t matter.</li>
-      <li>The prompt and requirements are still changing quickly.</li>
-    </ul>
-
-    <h2>How to test a replacement before switching</h2>
-    <ol>
-      <li><strong>Hold out a test set.</strong> Set aside real workload examples that the smaller model never sees during training.</li>
-      <li><strong>Score both models the same way.</strong> Run your current frontier model and the candidate on the held-out set and score both with your quality measure.</li>
-      <li><strong>Compare cost per request.</strong> Include hosting and serving, not just token prices.</li>
-      <li><strong>Set the bar first.</strong> Decide what quality is acceptable before you see the results, and deploy only if the candidate meets it and costs less.</li>
-    </ol>
-
-    <h2>Post-training, fine-tuning and distillation</h2>
-    <p><strong>Post-training</strong> is any training after a model’s initial pre-training. <strong>Fine-tuning</strong> on examples of your task is one form of it. <strong>Distillation</strong> trains a smaller model on a larger model’s outputs, which is a natural fit when you already have a frontier model doing the job.</p>
-
-    <h2>How Ithil Labs does this</h2>
-    <p>Ithil Labs post-trains smaller open-weight models on examples from your existing workload, compares each candidate with your frontier model on held-out tasks for quality and inference cost, and deploys only if it meets the workload’s quality requirements and lowers cost. See the <a href="faq.html">FAQ</a> for more.</p>
-    </article>
-
-    <div class="cta">
-      <p>Running a frontier model on a narrow task? Test a smaller replacement.</p>
-      <a class="button" href="request.html">Apply as a design partner →</a>
-      <p>or email <a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/approach.html">Approach</a></li>
+          <li><a href="/pilots.html">Pilots</a></li>
+          <li><a href="/team.html">Team</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/request.html">Start a pilot</a>
+      </nav>
     </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>When to replace GPT or Claude with a smaller fine-tuned model</h1>
+        <p class="lede">A smaller open-weight model fine-tuned on your task can replace a frontier model when the task is narrow, repeated, high-volume and measurable. If any of those is missing, keep the frontier model. Either way, test the replacement on held-out examples before you switch.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta">Ithil Labs · Updated December 7, 2026</p>
+
+          <h2>The short answer</h2>
+          <p>Frontier models like GPT, Claude and Gemini are built to handle almost anything, and their price reflects that. Most production workloads don’t need almost anything. They need one job done the same way thousands or millions of times. For that kind of job, a smaller model trained on examples of the job is often enough, and it is much cheaper to run.</p>
+
+          <h2>Is your workload a good candidate?</h2>
+          <ol>
+            <li><strong>It’s one narrow task.</strong> Classification, extraction, routing, tagging, structured summarization or a fixed transformation. Not open-ended conversation.</li>
+            <li><strong>It runs at volume.</strong> Inference spend is a real line item, so a lower cost per request adds up. Low-volume tasks rarely repay the effort.</li>
+            <li><strong>You can measure quality.</strong> You have labeled examples, a scoring rubric or an existing evaluation that tells you whether an output is right.</li>
+            <li><strong>You have examples.</strong> Logged inputs and outputs from the current model, or examples you can label, to train on and to hold out for testing.</li>
+            <li><strong>The task is stable.</strong> Requirements don’t change every week. A trained model learns the task as it was when the examples were collected.</li>
+          </ol>
+          <p>Latency, privacy and vendor independence are extra reasons to switch. An open-weight model can run on infrastructure you choose.</p>
+
+          <h2>When not to replace your frontier model</h2>
+          <ul>
+            <li>The task needs broad world knowledge or open-ended reasoning across many topics.</li>
+            <li>You have no reliable way to tell a good output from a bad one.</li>
+            <li>Volume is low enough that the frontier bill doesn’t matter.</li>
+            <li>The prompt and requirements are still changing quickly.</li>
+          </ul>
+
+          <h2>How to test a replacement before switching</h2>
+          <ol>
+            <li><strong>Hold out a test set.</strong> Set aside real workload examples that the smaller model never sees during training.</li>
+            <li><strong>Score both models the same way.</strong> Run your current frontier model and the candidate on the held-out set, and score both with your quality measure.</li>
+            <li><strong>Compare cost per request.</strong> Include hosting and serving, not just token prices.</li>
+            <li><strong>Set the bar first.</strong> Decide what quality is acceptable before you see the results, and go live only if the candidate meets it and costs less.</li>
+          </ol>
+
+          <h2>Post-training, fine-tuning and distillation</h2>
+          <p><strong>Post-training</strong> is any training after a model’s initial pre-training. <strong>Fine-tuning</strong> on examples of your task is one form of it. <strong>Distillation</strong> trains a smaller model on a larger model’s outputs, which is a natural fit when a frontier model is already doing the job.</p>
+
+          <h2>How Ithil Labs does this</h2>
+          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. Engagements start with a <a class="link" href="/pilots.html">one-month pilot</a>. See the <a class="link" href="/faq.html">FAQ</a> for more.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request.html">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/approach.html">Approach</a></li>
+            <li><a href="/pilots.html">Pilots</a></li>
+            <li><a href="/team.html">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model.html">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request.html">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

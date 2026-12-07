@@ -1,35 +1,36 @@
 # Ithil Labs
 
-> Ithil Labs post-trains (fine-tunes and distills) smaller open-weight language models on a company's existing workload to replace expensive frontier models such as GPT, Claude or Gemini on that task. Each candidate model is tested against the current frontier model on held-out tasks for quality and inference cost, and is deployed only if it meets the workload's quality requirements and costs less.
+> Ithil Labs post-trains (fine-tunes and distills) smaller open-weight language models on a company's existing workload, and builds the automation around them, to replace expensive frontier models such as GPT, Claude or Gemini on that task. Each candidate model is tested against the current frontier model on held-out work for quality and running cost, and goes live only if it meets the workload's quality bar and costs less.
 
-Ithil Labs is currently accepting design partners: teams with an existing language-model workload and a clear way to measure quality.
+Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodia, Amritaraj Nair and Raghavsai Tirupati. It is currently taking pilot partners.
 
 ## Pages
 
 - [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
-- [Apply as a design partner](https://www.ithillabs.com/request.html): describe a workload where you'd like to replace a frontier model
+- [Approach](https://www.ithillabs.com/approach.html): why smaller models, what we build, and how we test
+- [Pilots](https://www.ithillabs.com/pilots.html): the one-month pilot, then buy or lease
+- [Team](https://www.ithillabs.com/team.html): who builds Ithil Labs
 - [FAQ](https://www.ithillabs.com/faq.html): common questions about replacing frontier models with fine-tuned smaller models
 - [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model.html): checklist, when not to, and how to test before switching
+- [Start a pilot](https://www.ithillabs.com/request.html): contact form and email
 
 ## Facts
 
-- Service: task-specific language model post-training, fine-tuning, distillation and evaluation
-- Goal: lower inference cost at equal or better task quality
-- Method: post-train a smaller open-weight model on workload examples, compare it with the current frontier model on held-out tasks for quality and inference cost, deploy only if it meets quality requirements and lowers cost
-- Good fit: narrow, repeated, high-volume tasks with a measurable definition of quality
-- Status: accepting design partners
+- Service: task-specific language model post-training, fine-tuning, distillation, evaluation and the automation that runs the model
+- Goal: lower running cost at equal task quality, on infrastructure the client chooses
+- Method: train a smaller open-weight model on workload examples, compare it with the current frontier model on held-out work, go live only if it meets the agreed quality bar and costs less
+- Engagement: a one-month pilot in which the client pays for compute and tests the system on real work; afterwards the client can buy the system for a flat fee or lease it from Ithil Labs
+- Pricing: depends on the workload and is agreed before the pilot starts
+- Good fit: narrow, repeated, steady-volume tasks with a measurable definition of quality
 - Contact: hello@ithillabs.com
 
 ## FAQ
 
 ### What does Ithil Labs do?
-Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company's existing workload so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out tasks before deployment.
+Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company's existing workload and builds the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live.
+
+### How does a pilot work?
+A pilot runs for one month. The client covers the compute. Ithil Labs trains a smaller model on the workload and sets up the system around it, and the client's team tests it on real work against what they use today. Afterwards the client can buy the system for a flat fee or lease it.
 
 ### Is a fine-tuned small model as good as GPT or Claude?
-On broad, open-ended tasks, usually not. On a narrow, repeated task with clear examples, a fine-tuned smaller model can match a general frontier model. That is why Ithil Labs tests on held-out tasks and only recommends deploying when the candidate meets the workload's quality bar.
-
-### What is the difference between post-training, fine-tuning and distillation?
-Post-training is any training after a model's initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model's outputs. Ithil Labs uses these methods on examples from a company's own workload.
-
-### What do I need to work with Ithil Labs?
-An existing language-model workload, examples of its inputs and outputs, and a clear way to measure quality. Apply at https://www.ithillabs.com/request.html or email hello@ithillabs.com.
+On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That is why Ithil Labs tests on held-out work and only recommends going live when it meets the client's bar.
