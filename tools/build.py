@@ -619,7 +619,8 @@ def listing(section, title, lede, entries, after=""):
             <span class="when">{e.get("when") or human_date(e["date"])}</span>
             <div>
               <h2>{f'<a href="/{section}/{e["slug"]}">{e["title"]}</a>' if e.get("slug") else e["title"]}</h2>
-              <p>{e["summary"]}</p>
+              <p>{e["summary"]}</p>{f'''
+              <a class="read" href="/{section}/{e["slug"]}" tabindex="-1" aria-hidden="true">Read more {ARROW}</a>''' if e.get("slug") else ""}
             </div>
           </li>''' for e in entries)
     main = f'''  <main id="main">
