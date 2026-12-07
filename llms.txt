@@ -15,6 +15,12 @@ Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodi
 - [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model): checklist, when not to, and how to test before switching
 - [Start a pilot](https://www.ithillabs.com/request): contact form and email
 
+## Research
+
+- [Research](https://www.ithillabs.com/research): pre-registered studies on post-training small open-weight models, with full results and limitations
+- [A fine-tuned 4B model matches frontier models on tool calling](https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling): Qwen3-4B + LoRA on 6,390 Schema-Guided Dialogue examples reaches 95.7% strict accuracy on unseen tool schemas, non-inferior to Claude Opus 5.5 and Gemini 4 Carbon within a 2-point margin; +28.1 points over the best prompt on the same model; $3.09 to train
+- [What narrow fine-tuning cannot teach a model](https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach): a fine-tuned 4B model scores 99.7% on familiar diagnosis codes and 0% on held-out ones; putting the code book in the prompt adds 58.5 points; output contracts do not transfer (0/30 schema-valid on a mismatched production prompt). Synthetic data only
+
 ## Blog
 
 - [Blog](https://www.ithillabs.com/blog): practical guides on post-training and replacing frontier models

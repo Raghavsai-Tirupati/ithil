@@ -22,7 +22,7 @@ CHECK = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5
 CROSS = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 PLUS = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 
-NAV = [("approach.html", "Approach"), ("use-cases.html", "Use cases"), ("pilots.html", "Pilots"), ("team.html", "Team"), ("faq.html", "FAQ")]
+NAV = [("approach.html", "Approach"), ("use-cases.html", "Use cases"), ("pilots.html", "Pilots"), ("team.html", "Team"), ("/research", "Research"), ("faq.html", "FAQ")]
 
 def header(current, overlay=False):
     links = "\n".join(
@@ -61,6 +61,8 @@ FOOTER = '''  <footer class="site-footer">
         <div>
           <h2>Resources</h2>
           <ul>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
             <li><a href="faq.html">FAQ</a></li>
             <li><a href="guide-replace-frontier-model.html">Replacing a frontier model</a></li>
           </ul>
@@ -636,6 +638,11 @@ notfound = f'''  <main id="main">
   </main>'''
 page("404.html", "Page not found · Ithil Labs", "This page doesn’t exist.", notfound)
 # ================================================================= SITEMAP
+# Hand-written sections (blog/, research/) are not generated here but belong in the sitemap.
+STATIC = ["blog", "blog/what-is-task-specific-post-training", "blog/small-models-vs-frontier-models",
+          "blog/how-to-evaluate-a-model-replacement", "research",
+          "research/fine-tuned-4b-model-vs-frontier-models-tool-calling", "research/what-narrow-fine-tuning-cannot-teach"]
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{UPDATED}</lastmod></url>" for p in PAGES)
+urls += "\n" + "\n".join(f"  <url><loc>{SITE}/{p}</loc><lastmod>{UPDATED}</lastmod></url>" for p in STATIC)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 print("built", len(PAGES), "pages")
