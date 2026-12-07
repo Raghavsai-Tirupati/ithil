@@ -141,22 +141,24 @@ h1 em, h2 em { font-style: normal; color: #9cc4cb; }
 /* Over the hero, the header floats on the photo */
 .site-header--overlay { position: absolute; inset: 0 0 auto 0; }
 
-@media (max-width: 860px) {
-  .nav-toggle { display: grid; position: relative; z-index: 31; }
-  .nav {
-    position: fixed; inset: 0; z-index: 30;
-    flex-direction: column; justify-content: center; align-items: flex-start; gap: 40px;
-    padding: 96px var(--gutter) 48px;
-    background: var(--night);
-    opacity: 0; visibility: hidden;
-    transition: opacity .3s ease, visibility 0s linear .3s;
-  }
-  .nav.is-open { opacity: 1; visibility: visible; transition: opacity .3s ease; }
-  .nav__links { flex-direction: column; gap: 6px; }
-  .nav__links a { font-family: var(--serif); font-size: 40px; line-height: 1.25; color: var(--text); }
-  .nav .btn { padding: 15px 24px; font-size: 16px; }
-  body.nav-open { overflow: hidden; }
+/* Menu: one button, a small dropdown at every width */
+.site-header .wrap { position: relative; }
+.nav-toggle { display: grid; position: relative; z-index: 31; }
+.nav {
+  position: absolute; top: calc(100% - 8px); right: var(--gutter); z-index: 30;
+  width: min(280px, calc(100vw - 2 * var(--gutter)));
+  flex-direction: column; align-items: stretch; gap: 18px;
+  padding: 22px 22px 22px;
+  background: var(--deep); border: 1px solid var(--line-strong); border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .2s ease, transform .2s var(--ease), visibility 0s linear .2s;
 }
+.nav.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s var(--ease); }
+.nav__links { flex-direction: column; gap: 4px; }
+.nav__links a { display: block; padding: 6px 0; font-family: var(--serif); font-size: 26px; line-height: 1.2; color: var(--text); }
+.nav__links a:hover, .nav__links a[aria-current="page"] { color: #9cc4cb; }
+.nav .btn { justify-content: center; padding: 14px 20px; font-size: 15px; }
 
 /* ---------- Hero (home) ---------- */
 .hero {
@@ -515,14 +517,6 @@ h1 .line, h2 .line { display: block; }
 .entries h2 a:hover { text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .entries p { margin-top: 10px; color: var(--muted); max-width: 60ch; }
 @media (max-width: 640px) { .entries li { grid-template-columns: 1fr; } .entries .when { padding-top: 0; } }
-
-/* ---------- Header: links centred between logo and button ---------- */
-@media (min-width: 861px) {
-  .site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .nav { display: contents; }
-  .nav__links { justify-self: center; }
-  .nav .btn { justify-self: end; }
-}
 
 /* ---------- Home: centred, one line per section ---------- */
 .home .hero__body { align-items: center; text-align: center; }

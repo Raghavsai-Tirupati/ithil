@@ -10,8 +10,6 @@ OUT = ROOT / "assets/img/og"
 W, H = 1200, 630
 
 PAGES = {
-    "approach": ("Smaller models,", "proven on your own work."),
-    "use-cases": ("Where a smaller model", "pays off."),
     "pilots": ("One month", "to find out."),
     "team": ("The team", "behind Ithil Labs."),
     "faq": ("Questions about", "smaller models."),

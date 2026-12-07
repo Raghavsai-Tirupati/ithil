@@ -7,8 +7,6 @@ Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodi
 ## Pages
 
 - [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
-- [Approach](https://www.ithillabs.com/approach): why smaller models, what we build, and how we test
-- [Use cases](https://www.ithillabs.com/use-cases): clinics and health systems, legal, support and operations
 - [Pilots](https://www.ithillabs.com/pilots): the one-month pilot, then buy or lease
 - [Team](https://www.ithillabs.com/team): who builds Ithil Labs
 - [FAQ](https://www.ithillabs.com/faq): common questions about replacing frontier models with fine-tuned smaller models

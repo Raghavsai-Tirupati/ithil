@@ -22,7 +22,7 @@ CHECK = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5
 CROSS = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 PLUS = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 
-NAV = [("approach.html", "Approach"), ("use-cases.html", "Use cases"), ("pilots.html", "Pilots"), ("team.html", "Team"), ("/research", "Research"), ("faq.html", "FAQ")]
+NAV = [("pilots.html", "Pilots"), ("/research", "Research"), ("faq.html", "FAQ")]
 
 def header(current, overlay=False):
     links = "\n".join(
@@ -52,8 +52,6 @@ FOOTER = '''  <footer class="site-footer">
         <div>
           <h2>Company</h2>
           <ul>
-            <li><a href="approach.html">Approach</a></li>
-            <li><a href="use-cases.html">Use cases</a></li>
             <li><a href="pilots.html">Pilots</a></li>
             <li><a href="team.html">Team</a></li>
           </ul>
@@ -215,7 +213,7 @@ home = f'''  <main id="main" class="home">
         <p class="lede">Open-weight models trained on your workload, proven before they ship.</p>
         <div class="btn-row">
           <a class="btn" href="request.html">Start a pilot {ARROW}</a>
-          <a class="btn btn--ghost" href="approach.html">How it works</a>
+          <a class="btn btn--ghost" href="#what-we-do">How it works</a>
         </div>
       </div>
       <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Now taking pilot partners</div>
@@ -225,7 +223,7 @@ home = f'''  <main id="main" class="home">
       <div class="wrap center">
         <h2>Most AI in production does one job, <em>over and over.</em></h2>
         <p class="lede">We train a smaller model to do that job just as well, for less.</p>
-        <p class="more"><a class="link" href="approach.html">Our approach</a><a class="link" href="/research">Our research</a></p>
+        <p class="more"><a class="link" href="/research">Our research</a></p>
       </div>
     </section>
 
@@ -265,43 +263,6 @@ page("index.html", "Ithil Labs — Own Your Intelligence",
          "areaServed": "Worldwide"}], overlay=True)
 
 # ================================================================= APPROACH
-approach = f'''  <main id="main">
-    <section class="page-head page-head--glow">
-      <div class="wrap">
-        <h1>Smaller models, <em>proven on your own work.</em></h1>
-        <p class="lede">Task-specific models, and the systems that run them, measured against what you use today.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="split">
-          <h2>Why smaller</h2>
-          <div class="prose">
-            <p>A frontier model charges for range you never use. A smaller model trained on your one task can match it there, cost far less to run, and stay wherever you put it, with your data in your own environment.</p>
-          </div>
-        </div>
-        <div class="split">
-          <h2>What we build</h2>
-          <div class="prose">
-            <p>The model, and everything it needs to do real work: the pipeline that feeds it, the tests that check it, and the automation that fits it into how your team already works.</p>
-          </div>
-        </div>
-        <div class="split">
-          <h2>How we decide</h2>
-          <div class="prose">
-            <p>Before training, we agree with you on what good looks like. At the end, both models run on real work the new one has never seen. The results decide whether it goes live, not our opinion.</p>
-            <p><a class="link" href="pilots.html">How pilots work</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-{closer()}
-  </main>'''
-page("approach.html", "Approach · Ithil Labs",
-     "How Ithil Labs builds task-specific language models: post-training smaller open-weight models on your workload, building the system around them, and testing against your current model before going live.",
-     approach, current="approach.html")
 
 # ================================================================= PILOTS
 pilots = f'''  <main id="main">
@@ -546,50 +507,6 @@ page("request.html", "Start a pilot · Ithil Labs",
      contact, current="request.html", schema=[{"@type": "ContactPage", "url": f"{SITE}/request", "about": {"@id": f"{SITE}/#org"}}])
 
 # ================================================================= USE CASES
-use_cases = f'''  <main id="main">
-    <section class="page-head page-head--glow">
-      <div class="wrap">
-        <h1>Where a smaller model <em>pays off.</em></h1>
-        <p class="lede">Narrow work that repeats at volume. These are the places we see it most.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <div class="split" id="healthcare">
-          <h2>Clinics and health systems</h2>
-          <div class="prose">
-            <p class="fit-line">Sorting patient messages, drafting replies for staff to review, and pulling fields from notes for billing.</p>
-            <p>Our team has built AI that physicians use.</p>
-          </div>
-        </div>
-        <div class="split" id="legal">
-          <h2>Legal</h2>
-          <div class="prose">
-            <p class="fit-line">Reading intake forms, extracting parties and dates from documents, and routing matters to the right team.</p>
-            <p>We’ve built data pipelines and LLM tooling for legal tech at MagNet Agents.</p>
-          </div>
-        </div>
-        <div class="split" id="support">
-          <h2>Support and operations</h2>
-          <div class="prose">
-            <p class="fit-line">Tagging and routing tickets, summarizing conversations into a fixed format, and checking outputs against a policy.</p>
-          </div>
-        </div>
-        <div class="split">
-          <h2>Not on the list?</h2>
-          <div class="prose">
-            <p>If the task is narrow, repeats, and has a clear right answer, it’s worth a look. <a class="link" href="guide-replace-frontier-model.html">How to tell</a></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-{closer()}
-  </main>'''
-page("use-cases.html", "Use cases · Ithil Labs",
-     "Where Ithil Labs replaces frontier models with smaller fine-tuned ones: patient message triage and billing extraction for clinics, legal intake and document extraction, and support ticket routing.",
-     use_cases, current="use-cases.html")
 
 # ================================================================= PRIVACY
 privacy = f'''  <main id="main">
