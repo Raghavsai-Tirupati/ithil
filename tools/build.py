@@ -258,8 +258,8 @@ home = f'''  <main id="main">
 
 {closer()}
   </main>'''
-page("index.html", "Ithil Labs · Smaller language models, tuned for your task",
-     "Ithil Labs fine-tunes smaller open-weight language models on your workload to replace costly frontier models like GPT or Claude, verified before deployment.",
+page("index.html", "Ithil Labs — Own Your Intelligence",
+     "Ithil Labs post-trains specialized open-weight language models for enterprises, reducing inference costs and enabling companies to own their AI.",
      home, schema=[
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Ithil Labs", "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "Service", "@id": f"{SITE}/#service", "name": "Task-specific language model post-training",
