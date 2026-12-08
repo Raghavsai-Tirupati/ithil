@@ -28,3 +28,23 @@
   }, { threshold: 0.35 });
   io.observe(flow);
 })();
+
+// Hero: each shooting star starts somewhere new, heading a new way, every time it comes round
+(() => {
+  const stars = document.querySelectorAll('.hero__sky b');
+  if (!stars.length || !document.documentElement.classList.contains('anim')) return;
+  const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+  const place = (el) => {
+    // Direction of travel: down and to the left or right, never straight down or flat
+    const deg = Math.random() < 0.5 ? rand(20, 55) : rand(125, 160);
+    const rad = deg * Math.PI / 180, len = rand(220, 360);
+    const goingRight = deg < 90;
+    el.style.setProperty('--x', rand(goingRight ? 8 : 35, goingRight ? 65 : 92) + '%');
+    el.style.setProperty('--y', rand(3, 22) + '%');
+    el.style.setProperty('--w', rand(90, 150) + 'px');
+    el.style.setProperty('--a', (deg + 180) + 'deg'); // bright head leads, tail trails behind
+    el.style.setProperty('--dx', Math.cos(rad) * len + 'px');
+    el.style.setProperty('--dy', Math.sin(rad) * len + 'px');
+  };
+  stars.forEach((el) => { place(el); el.addEventListener('animationiteration', () => place(el)); });
+})();
