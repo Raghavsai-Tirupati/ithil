@@ -645,13 +645,18 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
 }
 
 /* ---------- Hero sky: twinkling stars, shooting stars, parallax ---------- */
-.hero__sky { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.hero__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+/* Twinkling stars: six groups spread across the sky. Each fades in and out, then reappears a little
+   way off (--hx/--hy), so stars seem to light up in different places. */
 .hero__sky i {
-  position: absolute; top: 0; left: 0; width: 2px; height: 2px; border-radius: 50%; opacity: .25;
-  box-shadow: 58vw 8vh #e8f4f6, 71vw 17vh #e8f4f6, 86vw 6vh #e8f4f6, 93vw 24vh #e8f4f6;
+  position: absolute; top: 0; left: 0; width: 2.5px; height: 2.5px; border-radius: 50%; opacity: .45;
 }
-.hero__sky i:nth-child(2) { box-shadow: 64vw 13vh #e8f4f6, 79vw 4vh #e8f4f6, 89vw 19vh #e8f4f6, 52vw 21vh #e8f4f6; }
-.hero__sky i:nth-child(3) { box-shadow: 68vw 25vh #e8f4f6, 83vw 11vh #e8f4f6, 97vw 9vh #e8f4f6, 75vw 28vh #e8f4f6; }
+.hero__sky i:nth-child(1) { box-shadow: 15vw 4vh 1.5px .5px #f2fbfd, 53vw 19vh 1.5px 1px #f2fbfd, 38vw 16vh 1.5px .5px #f2fbfd, 52vw 12vh 1.5px .5px #f2fbfd, 31vw 4vh 1.5px 0px #f2fbfd; --hx: 6vw; --hy: 4vh; --d: 5.2s; --dl: 0s; }
+.hero__sky i:nth-child(2) { box-shadow: 26vw 21vh 1.5px .5px #f2fbfd, 45vw 19vh 1.5px 0px #f2fbfd, 82vw 19vh 1.5px 1px #f2fbfd, 49vw 10vh 1.5px 0px #f2fbfd, 8vw 12vh 1.5px .5px #f2fbfd; --hx: -7vw; --hy: 3vh; --d: 6.8s; --dl: -2.1s; }
+.hero__sky i:nth-child(3) { box-shadow: 18vw 15vh 1.5px .5px #f2fbfd, 76vw 5vh 1.5px .5px #f2fbfd, 12vw 21vh 1.5px 1px #f2fbfd, 60vw 10vh 1.5px .5px #f2fbfd, 65vw 20vh 1.5px .5px #f2fbfd; --hx: 5vw; --hy: -3vh; --d: 7.6s; --dl: -4.3s; }
+.hero__sky i:nth-child(4) { box-shadow: 5vw 18vh 1.5px 0px #f2fbfd, 84vw 20vh 1.5px .5px #f2fbfd, 42vw 19vh 1.5px 0px #f2fbfd, 74vw 11vh 1.5px 0px #f2fbfd, 91vw 9vh 1.5px .5px #f2fbfd; --hx: -5vw; --hy: -2vh; --d: 5.8s; --dl: -1.2s; }
+.hero__sky i:nth-child(5) { box-shadow: 80vw 30vh 1.5px .5px #f2fbfd, 68vw 8vh 1.5px 0px #f2fbfd, 69vw 9vh 1.5px .5px #f2fbfd, 57vw 9vh 1.5px 0px #f2fbfd, 22vw 15vh 1.5px .5px #f2fbfd; --hx: 8vw; --hy: 2vh; --d: 8.4s; --dl: -5.6s; }
+.hero__sky i:nth-child(6) { box-shadow: 37vw 22vh 1.5px .5px #f2fbfd, 33vw 17vh 1.5px 0px #f2fbfd, 95vw 32vh 1.5px 1px #f2fbfd, 90vw 4vh 1.5px .5px #f2fbfd, 22vw 19vh 1.5px 1px #f2fbfd; --hx: -6vw; --hy: 4vh; --d: 6.2s; --dl: -3.4s; }
 /* Two shooting stars on one 10s cycle, half a cycle apart: one streak about every 5s */
 .hero__sky b {
   position: absolute; top: 14%; left: 72%; width: 140px; height: 1.5px; border-radius: 1px; opacity: 0;
@@ -659,12 +664,13 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
   rotate: -20deg;
 }
 .hero__sky b + b { top: 6%; left: 88%; width: 110px; rotate: -26deg; }
-@keyframes twinkle { to { opacity: .9; } }
+@keyframes twinkle {
+  0% { opacity: 0; translate: 0 0; } 22% { opacity: 1; } 48% { opacity: 0; translate: 0 0; }
+  50% { opacity: 0; translate: var(--hx) var(--hy); } 74% { opacity: 1; } 98%, 100% { opacity: 0; translate: var(--hx) var(--hy); }
+}
 @keyframes shoot { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 9%, 100% { opacity: 0; translate: -320px 116px; } }
 @keyframes shoot-2 { 0% { opacity: 0; translate: 0 0; } 2% { opacity: .8; } 8%, 100% { opacity: 0; translate: -260px 127px; } }
-.anim .hero__sky i { animation: twinkle 3.2s ease-in-out infinite alternate; }
-.anim .hero__sky i:nth-child(2) { animation-duration: 4.6s; animation-delay: -1.5s; }
-.anim .hero__sky i:nth-child(3) { animation-duration: 5.8s; animation-delay: -3s; }
+.anim .hero__sky i { animation: twinkle var(--d) ease-in-out var(--dl) infinite; }
 .anim .hero__sky b { animation: shoot 10s ease-out 3s infinite; }
 .anim .hero__sky b + b { animation: shoot-2 10s ease-out 8s infinite; }
 /* Parallax: the photo scrolls at about two-thirds speed. Static where scroll timelines aren't supported. */

@@ -208,7 +208,7 @@ FAQ = [
 home = f'''  <main id="main" class="home">
     <section class="hero">
       <div class="hero__bg" aria-hidden="true"></div>
-      <div class="hero__sky" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
+      <div class="hero__sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div>
       <div class="wrap hero__body">
         <h1><span class="line">Smaller models.</span> <em class="line">Tuned for your task.</em></h1>
         <p class="lede">Open-weight models trained on your workload, proven before they ship.</p>
