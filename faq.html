@@ -101,6 +101,14 @@
         },
         {
           "@type": "Question",
+          "name": "How do you host and serve the model in production?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We serve your fine-tuned model with vLLM behind an OpenAI-compatible API, on our GPUs or in your own cloud, so switching over means changing a URL. If an answer fails its checks, the request falls back to your current frontier model, and we monitor quality continuously."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "What does a pilot cost?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -182,6 +190,10 @@
         <details>
           <summary>What happens after the pilot?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
           <div><p>If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today.</p></div>
+        </details>
+        <details>
+          <summary>How do you host and serve the model in production?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>We serve your fine-tuned model with vLLM behind an OpenAI-compatible API, on our GPUs or in your own cloud, so switching over means changing a URL. If an answer fails its checks, the request falls back to your current frontier model, and we monitor quality continuously.</p></div>
         </details>
         <details>
           <summary>What does a pilot cost?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>

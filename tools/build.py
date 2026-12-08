@@ -196,6 +196,8 @@ FAQ = [
      "A pilot runs for one month. You cover the compute. We train a smaller model on your workload and set up the system around it, and your team tests it on real work against what you use today."),
     ("What happens after the pilot?",
      "If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today."),
+    ("How do you host and serve the model in production?",
+     "We serve your fine-tuned model with vLLM behind an OpenAI-compatible API, on our GPUs or in your own cloud, so switching over means changing a URL. If an answer fails its checks, the request falls back to your current frontier model, and we monitor quality continuously."),
     ("What does a pilot cost?",
      "During the pilot you pay for the compute it uses. The flat purchase price or lease depends on the workload, and we agree on it with you before the pilot starts."),
     ("Which workloads are a good fit?",
