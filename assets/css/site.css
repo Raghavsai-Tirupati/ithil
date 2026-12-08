@@ -668,7 +668,7 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
   0% { opacity: 0; translate: 0 0; } 22% { opacity: 1; } 48% { opacity: 0; translate: 0 0; }
   50% { opacity: 0; translate: var(--hx) var(--hy); } 74% { opacity: 1; } 98%, 100% { opacity: 0; translate: var(--hx) var(--hy); }
 }
-@keyframes shoot { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 9%, 100% { opacity: 0; translate: var(--dx, -300px) var(--dy, 110px); } }
+@keyframes shoot { 0% { opacity: 0; translate: 0 0; } 3% { opacity: 1; } 16%, 100% { opacity: 0; translate: var(--dx, -300px) var(--dy, 110px); } }
 .anim .hero__sky i { animation: twinkle var(--d) ease-in-out var(--dl) infinite; }
 .anim .hero__sky b { animation: shoot 10s ease-out 3s infinite; }
 .anim .hero__sky b + b { animation-delay: 8s; }
