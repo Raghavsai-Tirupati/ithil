@@ -643,3 +643,36 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
   .flow li:not(:last-child)::after { top: 56px; bottom: -22px; left: 24px; right: auto; width: 1px; height: auto; transform-origin: top; }
   .anim .flow li::after { transform: scaleY(0); }
 }
+
+/* ---------- Hero sky: twinkling stars, shooting stars, parallax ---------- */
+.hero__sky { position: absolute; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+.hero__sky i {
+  position: absolute; top: 0; left: 0; width: 2px; height: 2px; border-radius: 50%; opacity: .25;
+  box-shadow: 58vw 8vh #e8f4f6, 71vw 17vh #e8f4f6, 86vw 6vh #e8f4f6, 93vw 24vh #e8f4f6;
+}
+.hero__sky i:nth-child(2) { box-shadow: 64vw 13vh #e8f4f6, 79vw 4vh #e8f4f6, 89vw 19vh #e8f4f6, 52vw 21vh #e8f4f6; }
+.hero__sky i:nth-child(3) { box-shadow: 68vw 25vh #e8f4f6, 83vw 11vh #e8f4f6, 97vw 9vh #e8f4f6, 75vw 28vh #e8f4f6; }
+/* Two shooting stars on one 10s cycle, half a cycle apart: one streak about every 5s */
+.hero__sky b {
+  position: absolute; top: 14%; left: 72%; width: 140px; height: 1.5px; border-radius: 1px; opacity: 0;
+  background: linear-gradient(90deg, rgba(240,250,252,.95), rgba(240,250,252,0));
+  rotate: -20deg;
+}
+.hero__sky b + b { top: 6%; left: 88%; width: 110px; rotate: -26deg; }
+@keyframes twinkle { to { opacity: .9; } }
+@keyframes shoot { 0% { opacity: 0; translate: 0 0; } 2% { opacity: 1; } 9%, 100% { opacity: 0; translate: -320px 116px; } }
+@keyframes shoot-2 { 0% { opacity: 0; translate: 0 0; } 2% { opacity: .8; } 8%, 100% { opacity: 0; translate: -260px 127px; } }
+.anim .hero__sky i { animation: twinkle 3.2s ease-in-out infinite alternate; }
+.anim .hero__sky i:nth-child(2) { animation-duration: 4.6s; animation-delay: -1.5s; }
+.anim .hero__sky i:nth-child(3) { animation-duration: 5.8s; animation-delay: -3s; }
+.anim .hero__sky b { animation: shoot 10s ease-out 3s infinite; }
+.anim .hero__sky b + b { animation: shoot-2 10s ease-out 8s infinite; }
+/* Parallax: the photo scrolls at about two-thirds speed. Static where scroll timelines aren't supported. */
+@keyframes parallax { to { translate: 0 32%; } }
+@supports (animation-timeline: scroll()) {
+  .anim .hero__bg {
+    animation: hero-bg 2.4s var(--ease) both, parallax linear both;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0 100vh;
+  }
+}
