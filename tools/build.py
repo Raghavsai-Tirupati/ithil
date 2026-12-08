@@ -227,6 +227,15 @@ home = f'''  <main id="main" class="home">
         <p class="more"><a class="link" href="/research">Our research</a></p>
         </div>
       </div>
+      <div class="wrap">
+        <ol class="flow" aria-label="How a pilot works">
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/></svg><b>Your frontier model</b><span>does the job today</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 14h28M10 24h28M10 34h18"/></svg><b>Workload examples</b><span>real inputs and outputs</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="moon" cx="24" cy="24" r="9"/></svg><b>A smaller model</b><span>post-trained on that work</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="24" r="11"/><circle class="moon" cx="34" cy="24" r="6"/></svg><b>Held-out test</b><span>side by side on quality and cost</span></li>
+          <li><svg viewBox="0 0 48 48" aria-hidden="true"><path class="tick" d="M12 25l8 8 16-17"/></svg><b>Deploy if it wins</b><span>or keep what you have</span></li>
+        </ol>
+      </div>
     </section>
 
     <section class="section section--ink" id="pilots">
