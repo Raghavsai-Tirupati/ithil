@@ -13,7 +13,7 @@ UPDATED = "2026-12-09"
 
 # Calendly booking link for the free AI spend audit (https://calendly.com/<username>/<event-slug>).
 # Until the placeholder is replaced, /audit shows an email fallback instead of a calendar.
-BOOKING_URL = "https://calendly.com/ITHIL-USERNAME/ai-spend-audit"
+BOOKING_URL = "https://calendly.com/shivamkanodia77/ai-spend-audit-call"
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "alternateName": ["Ithil", "ithillabs"], "url": f"{SITE}/",
        "logo": f"{SITE}/logo.png", "email": "hello@ithillabs.com",
