@@ -681,3 +681,68 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
     animation-range: normal, 0 100vh;
   }
 }
+
+/* ---------- Audit and calculator ---------- */
+.eyebrow { font-size: 14px; color: var(--teal); letter-spacing: .02em; }
+.page-head .eyebrow + h1 { margin-top: 18px; }
+.page-head .btn-row { margin-top: 36px; }
+h2.h3 { font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; }
+ol.phases { list-style: none; }
+.fit--audit { margin-top: 0; }
+.fit--audit h2 { padding-bottom: 18px; border-bottom: 1px solid var(--line-strong); }
+.ticks { list-style: none; margin: 18px 0; }
+.ticks li { position: relative; padding: 12px 0 12px 30px; border-bottom: 1px solid var(--line); }
+.ticks li:first-child { border-top: 1px solid var(--line); }
+.ticks svg { position: absolute; left: 0; top: 17px; width: 16px; height: 16px; color: var(--teal); }
+.row .big { margin-top: .4em; }
+
+.booker { margin-top: clamp(32px, 4vw, 56px); border: 1px solid var(--line); border-radius: 18px; background: var(--deep); overflow: hidden; }
+.booker__frame { width: 100%; min-height: 640px; overflow: auto; }
+.booker.is-fallback .booker__frame { display: none; }
+.booker__fallback { padding: clamp(28px, 4vw, 56px); }
+.booker__fallback p { margin-top: 12px; color: var(--muted); max-width: 52ch; }
+.booker__frame + .booker__fallback:not([hidden]) { border-top: 1px solid var(--line); }
+.booker.is-fallback .booker__fallback { border-top: 0; }
+@media (max-width: 560px) { .booker { border-radius: 12px; margin-inline: calc(var(--gutter) * -0.5); } .booker__frame { min-height: 560px; } }
+
+.calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.calc-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+.calc-form .field--wide { grid-column: 1 / -1; }
+.calc-form .hint { margin-top: 7px; font-size: 14px; color: var(--faint); }
+.calc-form fieldset { grid-column: 1 / -1; border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+.calc-form legend { padding: 0; margin-bottom: 14px; font: 400 24px/1.2 var(--serif); color: var(--text); }
+.calc-form details { grid-column: 1 / -1; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.calc-form summary { padding: 16px 0; cursor: pointer; color: var(--teal); font-size: 15px; }
+.calc-form details .calc-form__inner { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; padding-bottom: 22px; }
+.field input[type=number] { font-variant-numeric: tabular-nums; }
+.panel { position: sticky; top: 24px; background: var(--deep); border: 1px solid var(--line); border-radius: 18px; padding: clamp(22px, 3vw, 36px); }
+.panel h2 { font: 500 13px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.result { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.result dt { font-size: 14px; color: var(--muted); }
+.result dd { margin-top: 6px; font: 400 clamp(32px, 3.6vw, 46px)/1.05 var(--serif); color: var(--text); font-variant-numeric: tabular-nums; }
+.result dd small { display: block; margin-top: 8px; font: 400 14px/1.45 var(--sans); color: var(--faint); }
+.result--key dd { color: var(--moon); }
+.panel .verdict { margin-top: 20px; color: var(--text); }
+.panel .btn { margin-top: 22px; }
+.panel .fine { margin-top: 16px; font-size: 13px; line-height: 1.5; color: var(--faint); }
+@media (max-width: 960px) { .calc-grid { grid-template-columns: 1fr; } .panel { position: static; } }
+@media (max-width: 560px) { .calc-form, .calc-form fieldset, .calc-form details .calc-form__inner { grid-template-columns: 1fr; } }
+
+/* Header: the primary button sits beside the menu at every width; on small phones it lives in the menu instead */
+.header__actions { display: flex; align-items: center; gap: 14px; }
+.header__cta { padding: 11px 18px; font-size: 15px; white-space: nowrap; }
+.nav > .btn { display: none; }
+@media (max-width: 560px) { .header__cta { display: none; } .nav > .btn { display: inline-flex; } }
+
+/* Home: measured results, straight under the hero */
+.proof { padding-block: clamp(56px, 7vw, 96px) !important; }
+.proof__title { font: 500 13px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.big--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); margin-top: 28px; }
+.big--3 span { font-size: 15px; line-height: 1.5; max-width: 34ch; }
+.proof__note { margin-top: 32px; color: var(--muted); max-width: 70ch; }
+@media (max-width: 760px) { .big--3 { grid-template-columns: 1fr; } }
+
+/* Articles: one quiet route to the audit */
+.callout { margin-top: 56px; padding: 24px 26px; background: var(--deep); border: 1px solid var(--line); border-left: 2px solid var(--moon); border-radius: 0 14px 14px 0; }
+.article .callout p { color: var(--muted); }
+.article .callout p + p { margin-top: 14px; }

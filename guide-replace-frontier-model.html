@@ -28,6 +28,7 @@
   <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
 {
@@ -45,6 +46,19 @@
       "logo": "https://www.ithillabs.com/logo.png",
       "email": "hello@ithillabs.com",
       "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
       "knowsAbout": [
         "language model post-training",
         "LLM fine-tuning",
@@ -61,7 +75,7 @@
       "description": "A practical checklist for deciding when a smaller fine-tuned open-weight model can replace a frontier model like GPT or Claude, and how to test it before switching.",
       "url": "https://www.ithillabs.com/guide-replace-frontier-model",
       "datePublished": "2026-12-06",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-09",
       "image": "https://www.ithillabs.com/assets/img/og.jpg",
       "author": {
         "@id": "https://www.ithillabs.com/#org"
@@ -85,14 +99,21 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
           <li><a href="/pilots">Pilots</a></li>
           <li><a href="/research">Research</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/team">Team</a></li>
           <li><a href="/faq">FAQ</a></li>
         </ul>
-        <a class="btn" href="/request">Start a pilot</a>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
       </nav>
     </div>
   </header>
@@ -120,7 +141,7 @@
             <li><strong>You have examples.</strong> Logged inputs and outputs from the current model, or examples you can label, to train on and to hold out for testing.</li>
             <li><strong>The task is stable.</strong> Requirements don’t change every week. A trained model learns the task as it was when the examples were collected.</li>
           </ol>
-          <p>Latency, privacy and vendor independence are extra reasons to switch. An open-weight model can run on infrastructure you choose.</p>
+          <p>Latency and vendor independence are extra reasons to switch. An open-weight model doesn’t change under you when a provider updates or retires a model.</p>
 
           <h2>When not to replace your frontier model</h2>
           <ul>
@@ -142,7 +163,7 @@
           <p><strong>Post-training</strong> is any training after a model’s initial pre-training. <strong>Fine-tuning</strong> on examples of your task is one form of it. <strong>Distillation</strong> trains a smaller model on a larger model’s outputs, which is a natural fit when a frontier model is already doing the job.</p>
 
           <h2>How Ithil Labs does this</h2>
-          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. Engagements start with a <a class="link" href="/pilots">one-month pilot</a>. See the <a class="link" href="/faq">FAQ</a> for more.</p>
+          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. In <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>, a fine-tuned 4B model reached 95.7% strict accuracy on tools it never saw, for $3.09 of GPU time on the training run. That is one benchmark. To see what happens on your workload, start with the <a class="link" href="/audit" data-cta="guide">free AI spend audit</a>, then a <a class="link" href="/pilots">one-month pilot</a>.</p>
         </article>
       </div>
     </section>
@@ -150,9 +171,10 @@
     <section class="section section--rule">
       <div class="wrap closer">
         <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
-        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
         <div class="btn-row">
-          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
           <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
         </div>
       </div>
@@ -168,6 +190,7 @@
         <div>
           <h2>Company</h2>
           <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
             <li><a href="/pilots">Pilots</a></li>
             <li><a href="/team">Team</a></li>
           </ul>
@@ -175,6 +198,7 @@
         <div>
           <h2>Resources</h2>
           <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
             <li><a href="/research">Research</a></li>
             <li><a href="/blog">Blog</a></li>
             <li><a href="/faq">FAQ</a></li>
@@ -184,6 +208,7 @@
         <div>
           <h2>Contact</h2>
           <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
             <li><a href="/request">Start a pilot</a></li>
             <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
           </ul>

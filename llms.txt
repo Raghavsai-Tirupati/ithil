@@ -2,13 +2,17 @@
 
 > Ithil Labs post-trains (fine-tunes and distills) smaller open-weight language models on a company's existing workload, and builds the automation around them, to replace expensive frontier models such as GPT, Claude or Gemini on that task. Each candidate model is tested against the current frontier model on held-out work for quality and running cost, and goes live only if it meets the workload's quality bar and costs less.
 
-Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodia, Amritaraj Nair and Raghavsai Tirupati. It is currently taking pilot partners.
+Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodia, Amritaraj Nair and Raghavsai Tirupati. It is based in College Station, Texas, and is currently taking pilot partners. It offers a free AI spend audit as a first step.
+
+Ithil Labs (ithillabs.com) is a language model post-training company. It is not a space, satellite or radiation-computing company (an earlier idea that was dropped), and it has no connection to the Ithil DeFi protocol.
 
 Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 
 ## Pages
 
 - [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
+- [Free AI spend audit](https://www.ithillabs.com/audit): Ithil Labs trains a small model on 200 to 500 of a company's past examples, compares accuracy with the current model on held-out examples, and reports modeled monthly savings; book a 20-minute call
+- [AI spend calculator](https://www.ithillabs.com/ai-spend-calculator): enter monthly requests, tokens and API prices to get a modeled monthly cost for a fine-tuned small model
 - [Pilots](https://www.ithillabs.com/pilots): the one-month pilot, then buy or lease
 - [Team](https://www.ithillabs.com/team): who builds Ithil Labs
 - [FAQ](https://www.ithillabs.com/faq): common questions about replacing frontier models with fine-tuned smaller models
@@ -24,6 +28,14 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 ## Blog
 
 - [Blog](https://www.ithillabs.com/blog): practical guides on post-training and replacing frontier models
+- [What is an AI spend audit?](https://www.ithillabs.com/blog/what-is-an-ai-spend-audit): what an audit covers, how to run one yourself, and how to read the result
+- [Self-hosted LLM vs API: where is the break-even?](https://www.ithillabs.com/blog/self-hosted-llm-vs-api-cost): measured per-request costs, a modeled comparison at 1 million requests a month, and what moves the break-even
+- [Prompt engineering vs fine-tuning: when is a better prompt not enough?](https://www.ithillabs.com/blog/prompt-engineering-vs-fine-tuning): fine-tuning beat the best of four prompts by 28.1 points on unseen tools on the same 4B model; when to keep prompting
+- [How many examples do you need to fine-tune an LLM?](https://www.ithillabs.com/blog/how-many-examples-to-fine-tune-an-llm): accuracy at 100, 400, 1,600 and 6,400 training examples, and a case where more data made the model worse
+- [How small can a fine-tuned model be? 0.6B to 14B compared](https://www.ithillabs.com/blog/how-small-can-a-fine-tuned-model-be): Qwen3 from 0.6B to 14B fine-tuned the same way; 4B was the smallest that handled unseen tools well
+- [When not to fine-tune an LLM](https://www.ithillabs.com/blog/when-not-to-fine-tune-an-llm): five cases where fine-tuning is the wrong tool, from Ithil's own negative results
+- [Does constrained decoding guarantee correct structured output?](https://www.ithillabs.com/blog/constrained-decoding-structured-output): constrained decoding guarantees valid JSON, not correct content; put the schema in the prompt too
+- [Fine-tuning Qwen3-4B with LoRA: settings, results and cost](https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora): rank 16, alpha 32, learning rate 2e-4, two epochs, 42 minutes on one H100, $3.09 for the run
 - [What is task-specific post-training?](https://www.ithillabs.com/blog/what-is-task-specific-post-training): definition, how it differs from prompting, fine-tuning and distillation, and which tasks it suits
 - [When can a smaller model replace a frontier model?](https://www.ithillabs.com/blog/small-models-vs-frontier-models): checklist for deciding whether a workload is a good candidate
 - [Fine-tuning vs RAG: which does your task need?](https://www.ithillabs.com/blog/fine-tuning-vs-rag): fine-tuning teaches behaviour, retrieval supplies facts; when to use each or both
@@ -36,17 +48,22 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 ## Facts
 
 - Service: task-specific language model post-training, fine-tuning, distillation, evaluation and the automation that runs the model
-- Goal: lower running cost at equal task quality, on infrastructure the client chooses
+- Goal: lower running cost at equal task quality on one workload
 - Method: train a smaller open-weight model on workload examples, compare it with the current frontier model on held-out work, go live only if it meets the agreed quality bar and costs less
+- First step: a free AI spend audit on 200 to 500 past examples from one workload; savings figures in the report are modeled, not measured
+- Data: how examples are shared is agreed with the client before any data moves
 - Engagement: a one-month pilot in which the client pays for compute and tests the system on real work; afterwards the client can buy the system for a flat fee or lease it from Ithil Labs
 - Pricing: depends on the workload and is agreed before the pilot starts
 - Good fit: narrow, repeated, steady-volume tasks with a measurable definition of quality
-- Contact: hello@ithillabs.com
+- Contact: hello@ithillabs.com, or book a call at https://www.ithillabs.com/audit
 
 ## FAQ
 
 ### What does Ithil Labs do?
 Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company's existing workload and builds the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live.
+
+### What is the free AI spend audit?
+You share 200 to 500 past examples from one AI workload. Ithil Labs trains a small open-weight model on them, compares its accuracy with your current model on held-out examples, and reports modeled monthly savings. It is free and starts with a 20-minute call booked at https://www.ithillabs.com/audit.
 
 ### How does a pilot work?
 A pilot runs for one month. The client covers the compute. Ithil Labs trains a smaller model on the workload and sets up the system around it, and the client's team tests it on real work against what they use today. Afterwards the client can buy the system for a flat fee or lease it.

@@ -1,0 +1,32 @@
+<h2>Five sizes, one task</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a> we fine-tuned five sizes of the same open-weight model family, Qwen3, with the same LoRA recipe and the same training data. Each was tested on 3,000 held-out turns from a public benchmark, half of them on tools the model never saw in training.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Fine-tuned model</th><th class="n">Seen tools</th><th class="n">Unseen tools</th></tr></thead>
+  <tbody>
+    <tr><td>Qwen3-0.6B</td><td class="n">93.6%</td><td class="n">88.9%</td></tr>
+    <tr><td>Qwen3-1.7B</td><td class="n">97.0%</td><td class="n">88.9%</td></tr>
+    <tr class="ours"><td>Qwen3-4B</td><td class="n">97.2%</td><td class="n">95.7%</td></tr>
+    <tr><td>Qwen3-8B</td><td class="n">97.7%</td><td class="n">95.9%</td></tr>
+    <tr><td>Qwen3-14B</td><td class="n">97.9%</td><td class="n">96.9%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Strict accuracy: the call decision, the function and every argument must be right.</p>
+
+<h2>What the table says</h2>
+<ul>
+  <li><strong>On familiar tools, size barely mattered above 1.7B.</strong> From 1.7B to 14B the score moved by less than one point.</li>
+  <li><strong>On unfamiliar tools, 4B was the step.</strong> The two smallest models scored 88.9%. The 4B model scored 95.7%.</li>
+  <li><strong>Above 4B the gain was small.</strong> A model three and a half times larger added about one point on unseen tools.</li>
+</ul>
+<p>So on this task, the smallest models learned the patterns they were shown but handled new tools less well. The 4B model was the smallest one that did both.</p>
+
+<h2>How to choose a size for your task</h2>
+<ol>
+  <li><strong>Start near 4B.</strong> It trains on one GPU in under an hour and serves quickly.</li>
+  <li><strong>Test on inputs the model has not seen.</strong> The difference between sizes showed up there, not on familiar cases.</li>
+  <li><strong>Go smaller only if the inputs are closed.</strong> If every category or tool is known in advance and speed matters most, a 1.7B model may be enough.</li>
+  <li><strong>Go larger only when the test says so.</strong> If a 4B model misses your quality bar on held-out examples, try 8B before changing anything else.</li>
+</ol>
+<p>This is one model family on one benchmark. Tasks that need more reasoning or longer inputs may favour larger models, so run the comparison on your own examples.</p>

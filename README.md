@@ -30,9 +30,36 @@ Until these are set, the form shows an error with the email address instead.
 `hello@ithillabs.com` needs MX records on the domain (DNS is on Vercel). Any provider works,
 e.g. Google Workspace, or free forwarding through ImprovMX.
 
+## Free audit page and booking
+
+`/audit` embeds a Cal.com calendar. Set `CAL_LINK` near the top of `tools/build.py` to
+`<cal username>/ai-spend-audit` and rebuild. While the placeholder is in place the page shows
+an email link instead of a calendar. After a booking the page sends visitors to `/audit/booked`.
+
+`/ai-spend-calculator` runs in the browser only (`assets/js/calculator.js`). Its defaults match
+the modeled figures in the tool-calling study, so change both together.
+
 ## Analytics
 
 The pages load Vercel Web Analytics. Turn it on under the project's Analytics tab.
+
+Custom events (Vercel Pro plan or higher; the Hobby plan drops them):
+
+| Event | Fires when |
+|---|---|
+| `audit_cta_click` | any link with `data-cta` is clicked; data: `location`, `page` |
+| `audit_calendar_loaded` | the Cal.com embed is ready |
+| `audit_booking_success` | Cal.com reports a completed booking |
+| `calculator_used` | a visitor first changes a calculator input |
+
+On Hobby, read the funnel from page views instead: `/` → `/audit` → `/audit/booked`.
+
+## Search and answer engines
+
+- `tools/indexnow.py --send` tells Bing which URLs changed. Run it after a deploy is live.
+  The key file at the site root is public by design.
+- `tools/aeo/queries.csv` is the target query list. `tools/aeo/weekly.py` makes the weekly
+  worksheet for checking whether answer engines cite the site, and reports the rate.
 
 ## Deploying
 

@@ -1,0 +1,31 @@
+rank,query,intent,winnability,why,target_url,weekly_test
+1,what is an AI spend audit,evaluate,high,Few pages define the term and we offer one,/blog/what-is-an-ai-spend-audit,yes
+2,how many examples do you need to fine-tune an LLM,how-to,high,We publish a measured learning curve from 100 to 6400 examples,/blog/how-many-examples-to-fine-tune-an-llm,yes
+3,how small can a fine-tuned model be for tool calling,evaluate,high,We publish a 0.6B to 14B size table on one task,/blog/how-small-can-a-fine-tuned-model-be,yes
+4,when should you not fine-tune an LLM,evaluate,high,We publish our own negative results which few vendors do,/blog/when-not-to-fine-tune-an-llm,yes
+5,fine-tune Qwen3 4B with LoRA settings,how-to,high,Exact rank and learning rate with results and a failed run,/blog/fine-tuning-qwen3-4b-with-lora,yes
+6,self-hosted LLM vs API cost at 1 million requests a month,cost,medium,Crowded topic but we have per-1000-request numbers and a calculator,/blog/self-hosted-llm-vs-api-cost,yes
+7,prompt engineering vs fine-tuning for tool calling accuracy,evaluate,medium,Crowded topic but we have a same-test comparison,/blog/prompt-engineering-vs-fine-tuning,yes
+8,does constrained decoding fix structured output errors,how-to,medium,Specific finding: valid JSON every time but fewer correct fields,/blog/constrained-decoding-structured-output,yes
+9,AI spend calculator API vs fine-tuned small model,cost,medium,Tool page with stated assumptions,/ai-spend-calculator,yes
+10,free AI cost audit for LLM API spend,buy,medium,Direct offer page,/audit,yes
+11,fine-tuned small model vs frontier model tool calling benchmark,evaluate,medium,Original study with held-out test,/research/fine-tuned-4b-model-vs-frontier-models-tool-calling,yes
+12,how to replace a frontier model with a small model,how-to,medium,Step by step guide,/guide-replace-frontier-model,yes
+13,how much does it cost to fine-tune a small language model,cost,medium,Measured run cost with scope,/blog/cost-to-fine-tune-a-small-language-model,no
+14,how to evaluate a model replacement before switching,how-to,medium,Held-out test method,/blog/how-to-evaluate-a-model-replacement,no
+15,what fine-tuning cannot teach a small model,evaluate,medium,Original negative-result study,/research/what-narrow-fine-tuning-cannot-teach,no
+16,fine-tuning vs RAG for a repeated task,evaluate,low,Very crowded,/blog/fine-tuning-vs-rag,no
+17,LoRA vs full fine-tuning for a 4B model,evaluate,low,Very crowded,/blog/lora-vs-full-fine-tuning,no
+18,how to reduce LLM inference costs,cost,low,Very crowded and dominated by large vendors,/blog/how-to-reduce-llm-inference-costs,no
+19,small language models vs frontier models for production,evaluate,low,Very crowded,/blog/small-models-vs-frontier-models,no
+20,what is LLM distillation,learn,low,Definition query owned by large sites,/blog/what-is-llm-distillation,no
+21,what is task-specific post-training,learn,medium,Low volume and little competition,/blog/what-is-task-specific-post-training,no
+22,company that fine-tunes small models to replace OpenAI API,buy,medium,Vendor query where entity clarity matters most,/,yes
+23,fine-tuning as a service for startups,buy,low,Crowded with funded vendors,/pilots,no
+24,break-even volume for self-hosting an LLM,cost,medium,Calculator answers it directly,/ai-spend-calculator,no
+25,TF-IDF vs fine-tuned LLM for intent classification,evaluate,medium,We have a BANKING77 result where the simple baseline won,/blog/when-not-to-fine-tune-an-llm,no
+26,GPU cost per 1000 requests for a 4B model,cost,medium,Measured throughput and cost floor,/blog/self-hosted-llm-vs-api-cost,no
+27,does a fine-tuned model generalize to unseen tools,evaluate,medium,Seen vs unseen split in the study,/research/fine-tuned-4b-model-vs-frontier-models-tool-calling,no
+28,how to cut wrong tool calls in an AI agent,how-to,medium,Wrong transactional call rate measured before and after,/blog/prompt-engineering-vs-fine-tuning,no
+29,who owns the weights after fine-tuning,buy,medium,FAQ and pilots page answer it,/faq,no
+30,Ithil Labs,brand,high,Must return the language model company and not the old space description or the DeFi protocol,/,yes

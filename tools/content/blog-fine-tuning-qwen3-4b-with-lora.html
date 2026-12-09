@@ -1,0 +1,37 @@
+<h2>The setup</h2>
+<p>This is the recipe behind the headline model in <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>: Qwen3-4B, fine-tuned with LoRA on a public tool-calling dataset (Schema-Guided Dialogue).</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Base model</td><td>Qwen3-4B</td></tr>
+    <tr><td>Method</td><td>LoRA on all attention and MLP projections</td></tr>
+    <tr><td>Rank, alpha, dropout</td><td>16, 32, 0.05</td></tr>
+    <tr><td>Optimizer</td><td>AdamW, learning rate 2e-4, cosine schedule</td></tr>
+    <tr><td>Epochs</td><td>2</td></tr>
+    <tr><td>Loss</td><td>On the answer only, not the prompt</td></tr>
+    <tr><td>Training examples</td><td>6,400 selected, 6,390 used after a length filter</td></tr>
+    <tr><td>Hardware and time</td><td>One H100, 42 minutes</td></tr>
+    <tr><td>GPU cost of this run</td><td>$3.09</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The $3.09 is one training run. It is not the cost of the study, which included many other runs and API calls.</p>
+
+<h2>What it scored</h2>
+<p>On 3,000 held-out turns: 97.2% strict accuracy on tools seen in training and 95.7% on tools never seen. The best prompt on the same untrained model scored 73.6% and 67.7%. Three training seeds landed within half a point of each other: 95.7%, 95.3% and 95.7% on unseen tools.</p>
+
+<h2>What we would tell someone repeating it</h2>
+<ul>
+  <li><strong>Keep the learning rate modest.</strong> At 1e-3 training diverged. 2e-4 was stable.</li>
+  <li><strong>Compute loss on the answer only.</strong> The model does not need to learn to reproduce your prompt.</li>
+  <li><strong>Pick the checkpoint on development data.</strong> Keep the test set untouched until the end.</li>
+  <li><strong>Run more than one seed</strong> before trusting a small difference.</li>
+  <li><strong>Test on unseen cases.</strong> Our seen and unseen scores differed by 1.5 points here. On a knowledge-heavy task <a href="/research/what-narrow-fine-tuning-cannot-teach">they differed by almost 100</a>.</li>
+</ul>
+
+<h2>Tools</h2>
+<p>PyTorch, Hugging Face Transformers and PEFT for training. vLLM for serving. Rented GPUs by the hour.</p>
+
+<h2>Does the recipe transfer?</h2>
+<p>The settings are a reasonable starting point for narrow tasks with a fixed output format. The scores will not transfer. They belong to one dataset. Smaller and larger models from the same family are compared in <a href="/blog/how-small-can-a-fine-tuned-model-be">how small can a fine-tuned model be</a>, and the effect of training set size is in <a href="/blog/how-many-examples-to-fine-tune-an-llm">how many examples you need</a>.</p>

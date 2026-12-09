@@ -8,7 +8,7 @@
 We post-train (fine-tune) smaller open-weight language models on a company’s existing workload and build the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live.
 
 ### Why replace a frontier model with a smaller one?
-Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because it’s open-weight you can run it where you choose instead of depending on one provider.
+Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because the weights are open you aren’t tied to one provider’s pricing or model updates.
 
 ### Is a fine-tuned small model as good as GPT or Claude?
 On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That’s why we test on held-out work and only recommend going live when it meets your bar.
@@ -28,8 +28,53 @@ Narrow, repeated tasks that run at steady volume and have a clear measure of qua
 ### What is the difference between post-training, fine-tuning and distillation?
 Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload.
 
+### What is the free AI spend audit?
+A free first step before a pilot. You share 200 to 500 past examples from one workload, we train a small model on them, compare its accuracy with your current model on held-out examples, and report modeled monthly savings. Book a call at ithillabs.com/audit.
+
+### What happens to our data?
+We agree with you how examples are shared before any data moves, and the terms for a pilot are set out in writing before it starts.
+
+### Is Ithil Labs a space or blockchain company?
+No. Ithil Labs (ithillabs.com) works only on post-training small language models. An earlier idea about radiation-tolerant computing for space was dropped, and the company has no connection to the Ithil DeFi protocol.
+
 ### What do we need to get started?
-Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Start at ithillabs.com/request or email hello@ithillabs.com.
+Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Book a free audit call at ithillabs.com/audit or email hello@ithillabs.com.
+
+### What is an AI spend audit?
+A free test of one AI workload. We train a small open-weight model on 200 to 500 of your past examples, compare its accuracy with the model you run today on examples it never saw, and report a modeled estimate of what switching would save each month.
+
+### What does the audit cost?
+Nothing. If the result is good, the usual next step is a paid one-month pilot. You are under no obligation to continue.
+
+### How many examples do you need?
+200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that.
+
+### How is the savings figure calculated?
+From your monthly request volume, what you pay per request today, and a modeled serving cost for the small model. It is a modeled figure, not a measurement, and the report lists every assumption behind it.
+
+### How do you handle our examples?
+We will agree with you how the examples are shared before any data moves.
+
+### What if the small model is worse than what we use now?
+Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training.
+
+### Which workloads are worth auditing?
+One narrow task that repeats at volume and has a clear right answer: extraction, classification, routing, tool calling, coding against a fixed code set. If your AI bill is small, the audit will probably tell you to stay where you are.
+
+### How long does the audit take?
+It depends on how quickly the examples can be shared and how you measure quality. We will give you a date on the call.
+
+### How do I calculate what an LLM workload costs per month?
+Multiply monthly requests by the cost of one request. One request costs input tokens times the input price plus output tokens times the output price, with prices quoted per million tokens. For example, 1,000,000 requests at 1,500 input and 300 output tokens, priced at $3 and $15 per million, come to $9,000 a month.
+
+### When is a self-hosted fine-tuned model cheaper than an API?
+When volume is high enough to cover fixed serving costs. In our tool-calling study, the modeled cost at 1 million requests a month was about $1,200 to $1,700 including $1,000 of monthly overhead, against about $7,600 to $12,900 on the two frontier APIs we tested. Against the cheapest API tiers, self-hosting did not pay off below several million requests a month.
+
+### Are the savings from this calculator guaranteed?
+No. They are modeled from your inputs and from throughput we measured on one benchmark with short requests. Long prompts cost more to serve, and a saving only counts if the smaller model holds your accuracy. The free AI spend audit measures both on your own examples.
+
+### Does the calculator send my numbers anywhere?
+No. The arithmetic runs in your browser and the values you type are not sent to us.
 
 ## A fine-tuned 4B model matches frontier models on tool calling
 
@@ -264,6 +309,382 @@ We also learned something about constrained decoding. Under vLLM it enforces a s
 - A follow-up on independently written notes is in progress.
 
 This is a technical report, not a peer-reviewed paper. A preprint is in preparation. To read the full report, email hello@ithillabs.com.
+
+## What is an AI spend audit?
+
+URL: https://www.ithillabs.com/blog/what-is-an-ai-spend-audit
+
+An AI spend audit takes one AI workload you already run, measures what it costs, and tests whether a cheaper model can do the same job at the same quality. You end up with an accuracy comparison on held-out examples and a modeled monthly saving.
+
+### Definition
+
+An AI spend audit takes one AI workload you already run and answers two questions. What does it cost you each month? And could a cheaper model do the same job at the same quality? The output is a short report with a measured accuracy comparison and a modeled savings figure.
+
+### What an audit covers
+
+- Cost by call site. Which prompts account for the bill. In most products one or two calls carry most of the spend.
+
+- The task itself. What goes in, what comes out, and how you tell a good output from a bad one.
+
+- A candidate replacement. A smaller model, trained on past examples of the task.
+
+- A held-out comparison. Both models scored the same way on examples the candidate never saw.
+
+- Modeled savings. What the switch would save at your volume, with every assumption listed.
+
+### How to run one yourself
+
+- Export a month of usage and group it by prompt or endpoint.
+
+- Pick the largest call that does one narrow, repeated job.
+
+- Pull 200 to 500 logged inputs with the outputs you accepted.
+
+- Set aside a fifth of them for testing. Train or prompt a cheaper model on the rest.
+
+- Score the current model and the candidate on the held-out set with the same rule.
+
+- Estimate serving cost for the candidate. The AI spend calculator does the arithmetic.
+
+### How to read the result
+
+- Accuracy matches and modeled cost is much lower: worth a pilot on live traffic.
+
+- Accuracy is close but short: more examples or retrieval may close it. See how many examples you need.
+
+- Accuracy is far off, or the saving is small: keep what you have. That is a useful answer too.
+
+Treat any savings figure as a model until it has been measured on production traffic.
+
+### How Ithil Labs runs it
+
+Our free AI spend audit follows the steps above. You share 200 to 500 past examples from one workload. We train a small open-weight model on them, compare its accuracy with your current model on held-out examples, and report modeled monthly savings. We agree with you how examples are shared before any data moves.
+
+## Self-hosted LLM vs API: where is the break-even?
+
+URL: https://www.ithillabs.com/blog/self-hosted-llm-vs-api-cost
+
+Against frontier-tier APIs, a self-hosted fine-tuned small model can break even at tens to hundreds of thousands of requests a month. Against the cheapest API tiers it often needs several million. In our cost model at 1 million requests a month, self-hosting came to about $1,200 to $1,700 against $7,600 to $12,900 on two frontier APIs.
+
+### The answer depends on what you compare against
+
+Against a frontier-tier API, a self-hosted small model can break even at tens to hundreds of thousands of requests a month. Against the cheapest API tiers, it often needs several million. Both figures come from our own cost measurements on one task, and they move with your overhead and request size.
+
+### What we measured
+
+In our tool-calling study we recorded what each API charged for the same test requests, and benchmarked a fine-tuned 4B model on one H100 GPU.
+
+ | | Option | Cost per 1,000 requests
+
+ | Two frontier-tier APIs | $7.61 and $12.87
+
+ | Cheaper API tiers, with lower accuracy on the task | $0.14 to $0.47
+
+ | Fine-tuned 4B model, GPU time only, at full load | about $0.017
+
+The last row is a floor. It assumes the GPU is busy every second, at 72.5 requests a second, and it leaves out engineering, monitoring and idle time.
+
+### The modeled monthly picture
+
+Add $1,000 a month of overhead and realistic serving costs, and the modeled bill at 1 million requests a month is about $1,200 to $1,700. The two frontier APIs would charge about $7,600 to $12,900 for the same volume. That is 78 to 91% lower, as a model. No customer has measured it.
+
+At 100,000 requests a month the same model costs more than $1,000, while a $0.30 per 1,000 API tier costs $30. Fixed costs decide everything at low volume.
+
+### What moves the break-even
+
+- Your current price per request. The more you pay now, the sooner self-hosting pays back.
+
+- Utilization. A GPU that sits idle at night still bills. Steady traffic helps, spiky traffic hurts.
+
+- Request size. Our requests were short. Long documents take more GPU time each.
+
+- Overhead. Someone has to deploy, monitor and update the model.
+
+- Accuracy. A cheaper model only counts if it does the job. Test that first.
+
+### Work it out for your workload
+
+Put your own volume and prices into the AI spend calculator. It uses the assumptions above and lets you change them. For a broader list of cost levers, most of them cheaper than self-hosting, see how to reduce LLM inference costs.
+
+## Prompt engineering vs fine-tuning: when is a better prompt not enough?
+
+URL: https://www.ithillabs.com/blog/prompt-engineering-vs-fine-tuning
+
+Improve the prompt first, because it is fast and free. Fine-tune when the prompt has stopped improving and the task repeats at volume. On one tool-calling benchmark, fine-tuning a 4B model beat the best prompt we could write for it by 28.1 points on unseen tools, for $3.09 of GPU time on the training run.
+
+### The short version
+
+Improve the prompt first. It is free and fast. Fine-tune when the prompt has stopped improving, the task repeats at volume, and errors cost you something. On one benchmark we measured the gap directly, and it was large.
+
+### What we measured
+
+In our tool-calling study we wrote four prompts for Qwen3-4B, picked the best one on development data, and compared it with the same model fine-tuned with LoRA. The test was 3,000 held-out turns from a public benchmark.
+
+ | | Qwen3-4B | Seen tools | Unseen tools | Wrong transactional calls
+
+ | Best of four prompts | 73.6% | 67.7% | 10.3%
+
+ | Fine-tuned with LoRA | 97.2% | 95.7% | 0.7%
+
+Fine-tuning added 23.6 points on seen tools and 28.1 on unseen tools. The share of turns with a wrong transactional call, such as booking or paying with the wrong arguments, fell from 10.3% to 0.7%. The training run took 42 minutes on one H100 and cost $3.09 in GPU time.
+
+### A bigger model with a good prompt did not close the gap
+
+We also tried the best prompt on Qwen3-14B, a model more than three times the size. It scored 69.9% on unseen tools, about two points above the 4B model with the same treatment. A 4B model trained on 400 examples beat every prompt we tried on every open model up to 14B.
+
+### When the prompt is the right tool
+
+- Low volume. If the call runs a few hundred times a day, the engineering time for training will not pay back.
+
+- The task is still changing. A prompt can change this afternoon. A trained model needs new examples and a new test.
+
+- The model is missing facts. Training teaches behaviour and format. For facts, put them in the prompt with retrieval. See fine-tuning vs RAG.
+
+- You cannot score outputs. Without a test set you cannot tell whether training helped.
+
+### When to fine-tune
+
+- One call runs thousands of times a day with the same shape of input and output.
+
+- Your prompt has grown long, and each new rule breaks an old one.
+
+- Format errors or wrong actions reach users.
+
+- You pay frontier-model prices for a narrow job.
+
+These results come from one task and one dataset. On your task the gap could be smaller, so measure it on held-out examples before you decide.
+
+## How many examples do you need to fine-tune an LLM?
+
+URL: https://www.ithillabs.com/blog/how-many-examples-to-fine-tune-an-llm
+
+Fewer than most teams expect for a narrow task. In our tool-calling study, a 4B model fine-tuned on 100 examples already beat the best prompt on the same model. It reached 84.0% on unseen tools with 400 examples, 91.3% with 1,600 and 95.7% with 6,400.
+
+### What we measured
+
+In our tool-calling study we fine-tuned Qwen3-4B with LoRA on 100, 400, 1,600 and 6,400 examples from a public benchmark, then tested each model on 3,000 held-out turns. Half of those turns used tools the model had never seen.
+
+ | | Training examples | Seen tools | Unseen tools
+
+ | Best prompt, no training | 73.6% | 67.7%
+
+ | 100 | 80.3% | 73.9%
+
+ | 400 | 90.7% | 84.0%
+
+ | 1,600 | 95.6% | 91.3%
+
+ | 6,400 | 97.2% | 95.7%
+
+Strict accuracy on one benchmark, Schema-Guided Dialogue. The 1,600 and 6,400 rows are means of three training runs. The 100 and 400 rows are single runs, so read them as rough.
+
+### How to read the curve
+
+- 100 examples already beat the best prompt we could write for the same model, on both seen and unseen tools.
+
+- Each fourfold increase bought less. Going from 100 to 400 added about 10 points on unseen tools. Going from 1,600 to 6,400 added about 4.
+
+- The last points are the expensive ones. If 91% is good enough for your task, 1,600 examples got there. If you need 95%, plan for several thousand.
+
+### When more examples make things worse
+
+More data is not always safer. In a second study on diagnosis coding with synthetic notes, adapters trained on 1,600 examples still recalled one held-out code in up to 79 of 87 cases. At 6,400 examples, all three adapters recalled it in 0 of 87. The extra training taught the model to answer only from the codes it had seen. Accuracy on the development set gave no warning.
+
+### A practical starting point
+
+- Start with 200 to 500 real examples. That is enough to see whether training helps at all.
+
+- Hold some back. Never test on examples the model trained on.
+
+- Include cases the model has not seen: new categories, new tools, odd inputs.
+
+- Add examples in steps and stop when the held-out score flattens.
+
+The number depends on the task. A fixed output format with a few dozen labels needs far fewer examples than a task with thousands of possible answers.
+
+## How small can a fine-tuned model be? 0.6B to 14B compared
+
+URL: https://www.ithillabs.com/blog/how-small-can-a-fine-tuned-model-be
+
+On one tool-calling benchmark, a fine-tuned 4B model was the smallest that handled both familiar and unfamiliar tools well. It scored 95.7% on tools it never saw. The 0.6B and 1.7B models scored 88.9%, and going up to 14B added about one point.
+
+### Five sizes, one task
+
+In our tool-calling study we fine-tuned five sizes of the same open-weight model family, Qwen3, with the same LoRA recipe and the same training data. Each was tested on 3,000 held-out turns from a public benchmark, half of them on tools the model never saw in training.
+
+ | | Fine-tuned model | Seen tools | Unseen tools
+
+ | Qwen3-0.6B | 93.6% | 88.9%
+
+ | Qwen3-1.7B | 97.0% | 88.9%
+
+ | Qwen3-4B | 97.2% | 95.7%
+
+ | Qwen3-8B | 97.7% | 95.9%
+
+ | Qwen3-14B | 97.9% | 96.9%
+
+Strict accuracy: the call decision, the function and every argument must be right.
+
+### What the table says
+
+- On familiar tools, size barely mattered above 1.7B. From 1.7B to 14B the score moved by less than one point.
+
+- On unfamiliar tools, 4B was the step. The two smallest models scored 88.9%. The 4B model scored 95.7%.
+
+- Above 4B the gain was small. A model three and a half times larger added about one point on unseen tools.
+
+So on this task, the smallest models learned the patterns they were shown but handled new tools less well. The 4B model was the smallest one that did both.
+
+### How to choose a size for your task
+
+- Start near 4B. It trains on one GPU in under an hour and serves quickly.
+
+- Test on inputs the model has not seen. The difference between sizes showed up there, not on familiar cases.
+
+- Go smaller only if the inputs are closed. If every category or tool is known in advance and speed matters most, a 1.7B model may be enough.
+
+- Go larger only when the test says so. If a 4B model misses your quality bar on held-out examples, try 8B before changing anything else.
+
+This is one model family on one benchmark. Tasks that need more reasoning or longer inputs may favour larger models, so run the comparison on your own examples.
+
+## When not to fine-tune an LLM
+
+URL: https://www.ithillabs.com/blog/when-not-to-fine-tune-an-llm
+
+Do not fine-tune when a simple classifier already works, when the model is missing facts, when volume is low, when the format is still changing, or when you cannot score outputs. In our own tests a TF-IDF baseline beat a small fine-tuned model on intent classification, 91.4% to 83.9%.
+
+### Five cases where fine-tuning is the wrong tool
+
+We train small models for a living, and we still tell some teams not to. Each case below comes from a result in our own research, mostly the ones that went against us.
+
+### 1. A classical classifier already does the job
+
+On a short intent-classification test (BANKING77), a TF-IDF baseline scored 91.4% and a retrieval prompt scored 89.6%. Our small fine-tuned model scored 83.9%. It was a quick test and not a full study, but the lesson holds: for simple classification, try the cheap method first.
+
+### 2. The model needs facts it has never seen
+
+In our diagnosis-coding study, run on synthetic notes, a fine-tuned 4B model scored 99.7% on codes it had trained on and 0% on 200 diagnoses held out of training. Training taught it the format and the decisions. It did not teach it codes that were never in the data. Supplying the code list during training and in the prompt recovered much of the gap. If your task depends on a large or changing set of facts, use retrieval. See fine-tuning vs RAG.
+
+### 3. Your volume is low or a cheap API is good enough
+
+Against the cheapest API tiers, self-hosting a fine-tuned model did not pay off in our cost model below several million requests a month. Fixed serving costs dominate. Check your numbers with the AI spend calculator before you train anything.
+
+### 4. The prompt and output format are still changing
+
+A trained model learns the exact format it saw. One of our adapters, trained on one output format, produced 0 schema-valid answers out of 30 synthetic cases on a prompt that asked for a different one. If your format changes monthly, every change means new training data and a new test.
+
+### 5. You cannot measure quality
+
+Without held-out examples and a way to score them, you cannot tell whether the trained model is better, worse or broken. Build the test set first. See how to test a smaller model.
+
+### One more thing that did not work
+
+We also tested a router that sent hard requests to a frontier model and easy ones to the small model, using the small model's confidence to decide. We wrote the plan down before running it. It did not improve accuracy. Routing can work, but confidence scores alone were not enough in our test.
+
+### When fine-tuning does fit
+
+One narrow task, repeated at volume, with a stable format and a clear right answer. See when a smaller model can replace a frontier model.
+
+## Does constrained decoding guarantee correct structured output?
+
+URL: https://www.ithillabs.com/blog/constrained-decoding-structured-output
+
+No. Constrained decoding makes the output parse, and nothing more. In our tests a model held to a schema it was never shown got 0 of 30 cases fully right, and 10 of 30 once the schema was written into the prompt. A fine-tuned model produced valid JSON in 30 of 30 cases and still got many answers wrong.
+
+### The short answer
+
+No. Constrained decoding guarantees that the output parses. It does not guarantee that the content is right, and in some serving stacks the model never sees the schema it is being held to. We ran into both problems in our own research.
+
+### What constrained decoding does
+
+At each step the server blocks any token that would break the JSON schema or grammar. The model can only produce valid structure. That removes parse errors. It does nothing to help the model choose the right values.
+
+### Finding 1: the model may never read the schema
+
+Under vLLM, we passed a schema for constrained decoding and left it out of the prompt. The server enforced the schema, but the model had no description of the fields it was filling. On 30 synthetic test cases, a prompted 120B open-weight model got 0 fully correct. When we wrote the schema into the prompt, it got 10 of 30.
+
+If you use constrained decoding, also describe the schema in the prompt.
+
+### Finding 2: a fine-tuned model learns one format
+
+A 4B adapter that scored above 99% on its own test set was then run on a prompt that asked for a different output format. Across the same 30 synthetic cases it produced 0 schema-valid answers. It kept writing the format it was trained on.
+
+Train and test on the exact prompt, schema and delivery path you will use in production.
+
+### Finding 3: valid is not correct
+
+We retrained on the right format. The new adapter produced valid JSON in all 30 cases. It still matched only 22 to 26 of the 35 expected diagnosis entries across three training runs, no better than prompted models given the same candidate codes. The format problem was solved. The content problem was not.
+
+### A checklist for structured output
+
+- Put the schema in the prompt, even when the server enforces it.
+
+- Score validity and correctness separately. Report both.
+
+- Test on the production prompt, not a simplified one.
+
+- When you change the schema, retest. A trained model will not follow the change on its own.
+
+- Watch for truncation: a length limit can cut valid JSON in half.
+
+These results come from small synthetic test sets, so treat the counts as examples of failure modes and not as rates.
+
+## Fine-tuning Qwen3-4B with LoRA: settings, results and cost
+
+URL: https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora
+
+We fine-tuned Qwen3-4B with LoRA at rank 16, alpha 32 and learning rate 2e-4 for two epochs on 6,390 examples. The run took 42 minutes on one H100 and cost $3.09 in GPU time. On 3,000 held-out tool-calling turns it scored 97.2% on seen tools and 95.7% on unseen tools.
+
+### The setup
+
+This is the recipe behind the headline model in our tool-calling study: Qwen3-4B, fine-tuned with LoRA on a public tool-calling dataset (Schema-Guided Dialogue).
+
+ | | Setting | Value
+
+ | Base model | Qwen3-4B
+
+ | Method | LoRA on all attention and MLP projections
+
+ | Rank, alpha, dropout | 16, 32, 0.05
+
+ | Optimizer | AdamW, learning rate 2e-4, cosine schedule
+
+ | Epochs | 2
+
+ | Loss | On the answer only, not the prompt
+
+ | Training examples | 6,400 selected, 6,390 used after a length filter
+
+ | Hardware and time | One H100, 42 minutes
+
+ | GPU cost of this run | $3.09
+
+The $3.09 is one training run. It is not the cost of the study, which included many other runs and API calls.
+
+### What it scored
+
+On 3,000 held-out turns: 97.2% strict accuracy on tools seen in training and 95.7% on tools never seen. The best prompt on the same untrained model scored 73.6% and 67.7%. Three training seeds landed within half a point of each other: 95.7%, 95.3% and 95.7% on unseen tools.
+
+### What we would tell someone repeating it
+
+- Keep the learning rate modest. At 1e-3 training diverged. 2e-4 was stable.
+
+- Compute loss on the answer only. The model does not need to learn to reproduce your prompt.
+
+- Pick the checkpoint on development data. Keep the test set untouched until the end.
+
+- Run more than one seed before trusting a small difference.
+
+- Test on unseen cases. Our seen and unseen scores differed by 1.5 points here. On a knowledge-heavy task they differed by almost 100.
+
+### Tools
+
+PyTorch, Hugging Face Transformers and PEFT for training. vLLM for serving. Rented GPUs by the hour.
+
+### Does the recipe transfer?
+
+The settings are a reasonable starting point for narrow tasks with a fixed output format. The scores will not transfer. They belong to one dataset. Smaller and larger models from the same family are compared in how small can a fine-tuned model be, and the effect of training set size is in how many examples you need.
 
 ## Fine-tuning vs RAG: which does your task need?
 
@@ -543,7 +964,7 @@ A smaller model can replace a frontier model when the job is narrow, high-volume
 
 - Latency. Smaller models generate faster, which matters for voice and real-time products.
 
-- Control. Open weights can run where your data lives, and they do not change under you when a provider updates a model.
+- Control. Open weights do not change under you when a provider updates or retires a model.
 
 ### What can go wrong
 

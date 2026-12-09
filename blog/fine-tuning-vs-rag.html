@@ -28,6 +28,7 @@
   <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
 {
@@ -45,6 +46,19 @@
       "logo": "https://www.ithillabs.com/logo.png",
       "email": "hello@ithillabs.com",
       "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
       "knowsAbout": [
         "language model post-training",
         "LLM fine-tuning",
@@ -134,14 +148,21 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
           <li><a href="/pilots">Pilots</a></li>
           <li><a href="/research">Research</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/team">Team</a></li>
           <li><a href="/faq">FAQ</a></li>
         </ul>
-        <a class="btn" href="/request">Start a pilot</a>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
       </nav>
     </div>
   </header>
@@ -190,6 +211,10 @@
   <li><strong>Test on held-out categories</strong> either way, including ones absent from training, before anything ships. See <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model</a>.</li>
 </ol>
 
+          <aside class="callout">
+            <p><strong>Want this tested on your own workload?</strong> The free AI spend audit trains a small model on 200 to 500 of your past examples and compares it with the model you run today.</p>
+            <p><a class="link" href="/audit" data-cta="article">See how the audit works</a> &nbsp; <a class="link" href="/ai-spend-calculator">Estimate your savings</a></p>
+          </aside>
           <h2>Common questions</h2>
           <div class="faq">
             <details>
@@ -212,9 +237,10 @@
     <section class="section section--rule">
       <div class="wrap closer">
         <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
-        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
         <div class="btn-row">
-          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
           <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
         </div>
       </div>
@@ -230,6 +256,7 @@
         <div>
           <h2>Company</h2>
           <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
             <li><a href="/pilots">Pilots</a></li>
             <li><a href="/team">Team</a></li>
           </ul>
@@ -237,6 +264,7 @@
         <div>
           <h2>Resources</h2>
           <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
             <li><a href="/research">Research</a></li>
             <li><a href="/blog">Blog</a></li>
             <li><a href="/faq">FAQ</a></li>
@@ -246,6 +274,7 @@
         <div>
           <h2>Contact</h2>
           <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
             <li><a href="/request">Start a pilot</a></li>
             <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
           </ul>

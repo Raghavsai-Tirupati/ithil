@@ -1,0 +1,26 @@
+<h2>The short answer</h2>
+<p>No. Constrained decoding guarantees that the output parses. It does not guarantee that the content is right, and in some serving stacks the model never sees the schema it is being held to. We ran into both problems in <a href="/research/what-narrow-fine-tuning-cannot-teach">our own research</a>.</p>
+
+<h2>What constrained decoding does</h2>
+<p>At each step the server blocks any token that would break the JSON schema or grammar. The model can only produce valid structure. That removes parse errors. It does nothing to help the model choose the right values.</p>
+
+<h2>Finding 1: the model may never read the schema</h2>
+<p>Under vLLM, we passed a schema for constrained decoding and left it out of the prompt. The server enforced the schema, but the model had no description of the fields it was filling. On 30 synthetic test cases, a prompted 120B open-weight model got 0 fully correct. When we wrote the schema into the prompt, it got 10 of 30.</p>
+<p>If you use constrained decoding, also describe the schema in the prompt.</p>
+
+<h2>Finding 2: a fine-tuned model learns one format</h2>
+<p>A 4B adapter that scored above 99% on its own test set was then run on a prompt that asked for a different output format. Across the same 30 synthetic cases it produced 0 schema-valid answers. It kept writing the format it was trained on.</p>
+<p>Train and test on the exact prompt, schema and delivery path you will use in production.</p>
+
+<h2>Finding 3: valid is not correct</h2>
+<p>We retrained on the right format. The new adapter produced valid JSON in all 30 cases. It still matched only 22 to 26 of the 35 expected diagnosis entries across three training runs, no better than prompted models given the same candidate codes. The format problem was solved. The content problem was not.</p>
+
+<h2>A checklist for structured output</h2>
+<ul>
+  <li>Put the schema in the prompt, even when the server enforces it.</li>
+  <li>Score validity and correctness separately. Report both.</li>
+  <li>Test on the production prompt, not a simplified one.</li>
+  <li>When you change the schema, retest. A trained model will not follow the change on its own.</li>
+  <li>Watch for truncation: a length limit can cut valid JSON in half.</li>
+</ul>
+<p>These results come from small synthetic test sets, so treat the counts as examples of failure modes and not as rates.</p>

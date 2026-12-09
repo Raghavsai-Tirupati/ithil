@@ -1,4 +1,164 @@
 {
+ "what-is-an-ai-spend-audit": {
+  "title": "What is an AI spend audit?",
+  "desc": "An AI spend audit checks what one AI workload costs and whether a cheaper model could do it at the same quality. What it covers, how to run one, and how to read the result.",
+  "lede": "An AI spend audit takes one AI workload you already run, measures what it costs, and tests whether a cheaper model can do the same job at the same quality. You end up with an accuracy comparison on held-out examples and a modeled monthly saving.",
+  "faq": [
+   [
+    "What is the difference between an AI spend audit and a cloud cost review?",
+    "A cloud cost review looks at invoices and usage. An AI spend audit also tests a replacement: it trains or prompts a cheaper model on your past examples and scores it against your current model, so the saving comes with an accuracy result."
+   ],
+   [
+    "How many examples does an AI spend audit need?",
+    "A few hundred from one workload is enough for a first answer. Ithil Labs asks for 200 to 500 past inputs and outputs."
+   ],
+   [
+    "Is the savings number from an audit guaranteed?",
+    "No. It is modeled from your volume, your current cost per request and an estimated serving cost. It becomes a measurement only after a pilot on live traffic."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "self-hosted-llm-vs-api-cost": {
+  "title": "Self-hosted LLM vs API: where is the break-even?",
+  "desc": "When does running your own fine-tuned small model cost less than an LLM API? Measured per-request costs, a modeled monthly comparison at 1 million requests, and what moves the break-even.",
+  "lede": "Against frontier-tier APIs, a self-hosted fine-tuned small model can break even at tens to hundreds of thousands of requests a month. Against the cheapest API tiers it often needs several million. In our cost model at 1 million requests a month, self-hosting came to about $1,200 to $1,700 against $7,600 to $12,900 on two frontier APIs.",
+  "faq": [
+   [
+    "Is self-hosting an LLM cheaper than using an API?",
+    "Only at enough volume. Fixed serving and engineering costs dominate at low volume. In our model with $1,000 a month of overhead, self-hosting beat two frontier-tier APIs well before 1 million requests a month but lost to the cheapest API tiers below several million."
+   ],
+   [
+    "What does it cost to serve a fine-tuned 4B model?",
+    "In our benchmark, raw GPU time on one H100 at full load came to about $0.017 per 1,000 short requests. That is a floor, not an all-in price: it leaves out idle time, engineering and monitoring."
+   ],
+   [
+    "How much could self-hosting save at 1 million requests a month?",
+    "In our cost model, 78 to 91% against the two frontier APIs we tested. That figure is modeled from measured throughput and API charges on one task. No customer has measured it."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "prompt-engineering-vs-fine-tuning": {
+  "title": "Prompt engineering vs fine-tuning: when is a better prompt not enough?",
+  "desc": "On the same 4B model, fine-tuning beat the best of four prompts by 28 points on unseen tools and cut wrong transactional calls from 10.3% to 0.7%. When to keep prompting and when to train.",
+  "lede": "Improve the prompt first, because it is fast and free. Fine-tune when the prompt has stopped improving and the task repeats at volume. On one tool-calling benchmark, fine-tuning a 4B model beat the best prompt we could write for it by 28.1 points on unseen tools, for $3.09 of GPU time on the training run.",
+  "faq": [
+   [
+    "Is fine-tuning better than prompt engineering?",
+    "For a narrow task that repeats at volume, it often is. In our tool-calling study, fine-tuning added 23.6 points on seen tools and 28.1 on unseen tools over the best of four prompts on the same 4B model. For low-volume or fast-changing tasks, a prompt is the better tool."
+   ],
+   [
+    "Can a bigger model with a good prompt match a small fine-tuned model?",
+    "Not in our test. Qwen3-14B with its best prompt scored 69.9% on unseen tools. A fine-tuned Qwen3-4B scored 95.7%."
+   ],
+   [
+    "How many examples does fine-tuning need to beat a prompt?",
+    "In our study, 100 examples were enough to beat the best prompt on the same model, and 400 beat every prompt we tried on every open model up to 14B. That is one benchmark, so check on your own task."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "how-many-examples-to-fine-tune-an-llm": {
+  "title": "How many examples do you need to fine-tune an LLM?",
+  "desc": "Accuracy for a 4B model fine-tuned on 100, 400, 1,600 and 6,400 examples, measured on held-out data. Where the curve flattens, and a case where more data made the model worse.",
+  "lede": "Fewer than most teams expect for a narrow task. In our tool-calling study, a 4B model fine-tuned on 100 examples already beat the best prompt on the same model. It reached 84.0% on unseen tools with 400 examples, 91.3% with 1,600 and 95.7% with 6,400.",
+  "faq": [
+   [
+    "Can you fine-tune an LLM with 100 examples?",
+    "Yes, for a narrow task. In our study 100 examples lifted a 4B model from 67.7% to 73.9% on unseen tools, already ahead of the best prompt. That point is a single training run, so treat it as approximate."
+   ],
+   [
+    "Does more fine-tuning data always help?",
+    "No. In a second study on synthetic diagnosis-coding notes, adapters trained on 1,600 examples still recalled a held-out code in up to 79 of 87 cases. At 6,400 examples all three recalled it in 0 of 87. More data made the model more tied to what it had seen."
+   ],
+   [
+    "How do I know when I have enough examples?",
+    "Train on increasing amounts and score each model on the same held-out set. Stop when the score flattens or meets your quality bar."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "how-small-can-a-fine-tuned-model-be": {
+  "title": "How small can a fine-tuned model be? 0.6B to 14B compared",
+  "desc": "Five sizes of Qwen3, from 0.6B to 14B, fine-tuned the same way and tested on the same 3,000 held-out tool-calling turns. Where size stopped mattering and how to choose.",
+  "lede": "On one tool-calling benchmark, a fine-tuned 4B model was the smallest that handled both familiar and unfamiliar tools well. It scored 95.7% on tools it never saw. The 0.6B and 1.7B models scored 88.9%, and going up to 14B added about one point.",
+  "faq": [
+   [
+    "What is the smallest model worth fine-tuning?",
+    "It depends on the task. In our tool-calling study, fine-tuned 0.6B and 1.7B models scored 93.6% and 97.0% on familiar tools but 88.9% on unfamiliar ones. If your inputs are closed and known in advance, a very small model may be enough."
+   ],
+   [
+    "Is a bigger fine-tuned model always more accurate?",
+    "Slightly, in our test. From 4B to 14B, accuracy on unseen tools rose from 95.7% to 96.9%. Whether one point is worth the extra serving cost depends on your quality bar."
+   ],
+   [
+    "Which model size should I start with?",
+    "Around 4B is a reasonable start for narrow structured tasks: it trains on one GPU in under an hour. Move up only if it misses your bar on held-out examples."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "when-not-to-fine-tune-an-llm": {
+  "title": "When not to fine-tune an LLM",
+  "desc": "Five cases where fine-tuning is the wrong tool, each from our own results: a TF-IDF baseline that beat a fine-tune, 0% on held-out categories, low volume, changing formats and no test set.",
+  "lede": "Do not fine-tune when a simple classifier already works, when the model is missing facts, when volume is low, when the format is still changing, or when you cannot score outputs. In our own tests a TF-IDF baseline beat a small fine-tuned model on intent classification, 91.4% to 83.9%.",
+  "faq": [
+   [
+    "When is fine-tuning an LLM not worth it?",
+    "When volume is low, when a cheap API or classical model already meets your quality bar, when the task keeps changing, or when the model lacks facts that retrieval could supply."
+   ],
+   [
+    "Can a classical model beat a fine-tuned LLM?",
+    "Yes. On a quick BANKING77 intent-classification test, TF-IDF scored 91.4% and a retrieval prompt 89.6%, against 83.9% for our small fine-tuned model."
+   ],
+   [
+    "Does fine-tuning teach a model new facts?",
+    "Only the ones in the training examples. In our diagnosis-coding study on synthetic notes, a fine-tuned model scored 0% on categories held out of training."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "constrained-decoding-structured-output": {
+  "title": "Does constrained decoding guarantee correct structured output?",
+  "desc": "Constrained decoding guarantees valid JSON, not correct content. Three findings from our research: a schema the model never saw, a format that did not transfer, and valid output that was still wrong.",
+  "lede": "No. Constrained decoding makes the output parse, and nothing more. In our tests a model held to a schema it was never shown got 0 of 30 cases fully right, and 10 of 30 once the schema was written into the prompt. A fine-tuned model produced valid JSON in 30 of 30 cases and still got many answers wrong.",
+  "faq": [
+   [
+    "Does constrained decoding show the schema to the model?",
+    "Not necessarily. Under vLLM in our tests, the schema was enforced on the output but was not part of what the model read. Put the schema in the prompt as well."
+   ],
+   [
+    "Why does my fine-tuned model output the wrong JSON format?",
+    "A fine-tuned model reproduces the format it was trained on. One of our adapters produced 0 schema-valid answers out of 30 on a prompt that asked for a different format. Train on the exact production prompt and schema."
+   ],
+   [
+    "Is valid JSON the same as a correct answer?",
+    "No. After retraining on the right format, our adapter produced valid JSON in all 30 synthetic cases but matched only 22 to 26 of 35 expected entries across three runs. Score validity and correctness separately."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
+ "fine-tuning-qwen3-4b-with-lora": {
+  "title": "Fine-tuning Qwen3-4B with LoRA: settings, results and cost",
+  "desc": "The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.",
+  "lede": "We fine-tuned Qwen3-4B with LoRA at rank 16, alpha 32 and learning rate 2e-4 for two epochs on 6,390 examples. The run took 42 minutes on one H100 and cost $3.09 in GPU time. On 3,000 held-out tool-calling turns it scored 97.2% on seen tools and 95.7% on unseen tools.",
+  "faq": [
+   [
+    "What LoRA rank should I use for Qwen3-4B?",
+    "We used rank 16 with alpha 32 and dropout 0.05 on all attention and MLP projections. It is a reasonable starting point for narrow structured tasks."
+   ],
+   [
+    "What learning rate works for LoRA fine-tuning?",
+    "2e-4 with a cosine schedule was stable in our runs. At 1e-3, training diverged."
+   ],
+   [
+    "How long does it take to fine-tune Qwen3-4B?",
+    "42 minutes on one H100 for 6,390 examples and two epochs in our study, at a GPU cost of $3.09 for that run."
+   ]
+  ],
+  "date": "2026-12-09"
+ },
  "fine-tuning-vs-rag": {
   "title": "Fine-tuning vs RAG: which does your task need?",
   "desc": "Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.",
