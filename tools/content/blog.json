@@ -1,4 +1,104 @@
 {
+ "fine-tuning-vs-rag": {
+  "title": "Fine-tuning vs RAG: which does your task need?",
+  "desc": "Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.",
+  "lede": "Fine-tune when the model gets the format, style or decision wrong. Use retrieval (RAG) when it is missing facts. In our research, fine-tuning lifted a 4B model from 67.7% to 95.7% on tool calling, but could not teach it diagnosis codes it never saw; retrieval recovered most of that gap.",
+  "date": "2026-12-08",
+  "faq": [
+   [
+    "Is RAG better than fine-tuning?",
+    "Neither is better in general. RAG is better for supplying facts that change or are too many to memorise. Fine-tuning is better for teaching a fixed output format, labels or decision rules, and it lets a smaller, cheaper model do the job."
+   ],
+   [
+    "Can fine-tuning add new knowledge to a model?",
+    "Only the knowledge in the training examples, and unreliably. Our fine-tuned model scored 0% on categories held out of training. For facts, put them in the input with retrieval."
+   ],
+   [
+    "Can you use fine-tuning and RAG together?",
+    "Yes, and production systems often do: a fine-tuned smaller model handles the format and decisions, and retrieval supplies the facts for each request."
+   ]
+  ]
+ },
+ "cost-to-fine-tune-a-small-language-model": {
+  "title": "How much does it cost to fine-tune a small language model?",
+  "desc": "Fine-tuning a 4B open-weight model with LoRA cost us $3.09 in GPU time. What drives fine-tuning cost, the costs beyond the GPU, and when it pays back against an API.",
+  "lede": "Less than most people expect for the training itself. We fine-tuned Qwen3-4B with LoRA on 6,390 examples in 42 minutes on one H100 for $3.09. The larger costs are data, evaluation and serving, and whether it pays back depends on your request volume.",
+  "date": "2026-12-08",
+  "faq": [
+   [
+    "How much GPU time does it take to fine-tune a 4B model?",
+    "In our study, 42 minutes on one H100 for 6,390 examples with LoRA. Larger models and full fine-tuning take much longer."
+   ],
+   [
+    "Is fine-tuning cheaper than using a frontier model API?",
+    "Training is cheap; serving and engineering are the real costs. Against frontier-tier APIs a fine-tuned small model can break even at tens to hundreds of thousands of requests a month. Against the cheapest API tiers it often needs several million."
+   ],
+   [
+    "How many examples do I need to fine-tune a small model?",
+    "Narrow tasks often improve with hundreds to a few thousand examples. In our tool-calling study, 400 examples already beat every prompt we tried on the same model."
+   ]
+  ]
+ },
+ "lora-vs-full-fine-tuning": {
+  "title": "LoRA vs full fine-tuning: which should you use?",
+  "desc": "LoRA trains a small adapter instead of every weight. How LoRA compares with full fine-tuning on cost, memory, quality and serving, and when each is the right choice.",
+  "lede": "Start with LoRA. It trains a small adapter instead of every weight, fits on one GPU for small models, and on narrow tasks usually comes close to full fine-tuning. Use full fine-tuning only when LoRA plateaus below your quality bar and the volume justifies the extra cost.",
+  "date": "2026-12-08",
+  "faq": [
+   [
+    "Is LoRA as good as full fine-tuning?",
+    "On narrow, structured tasks it is usually close. Full fine-tuning can be slightly better when the task is far from what the base model knows."
+   ],
+   [
+    "What is a LoRA adapter?",
+    "A small set of trainable matrices added to a frozen base model. After training, the adapter can be loaded on top of the base model or merged into it."
+   ],
+   [
+    "Can one base model serve several LoRA adapters?",
+    "Yes. Many serving stacks load several adapters on one base model and choose one per request, which is cheaper than hosting a full model per task."
+   ]
+  ]
+ },
+ "what-is-llm-distillation": {
+  "title": "What is LLM distillation?",
+  "desc": "LLM distillation trains a smaller student model on a larger teacher model's outputs, so it can do one task at similar quality for less. How it works, when it fits, and its limits.",
+  "lede": "LLM distillation trains a smaller \"student\" model on the outputs of a larger \"teacher\" model, so the student learns to do the teacher's job on one task at a fraction of the cost. If a frontier model already runs your workload, its logged outputs are a ready-made training set.",
+  "date": "2026-12-08",
+  "faq": [
+   [
+    "Is distillation the same as fine-tuning?",
+    "Distillation is a kind of fine-tuning in which the training labels come from a larger model instead of humans or ground truth."
+   ],
+   [
+    "Can a distilled model be better than its teacher?",
+    "On a narrow task, sometimes, especially when the teacher's mistakes are filtered out of the training data. It should be measured on held-out data, not assumed."
+   ],
+   [
+    "Is it allowed to distill from a commercial API?",
+    "It depends on the provider's terms, and some restrict training competing models on their outputs. Check the terms for your use case."
+   ]
+  ]
+ },
+ "how-to-reduce-llm-inference-costs": {
+  "title": "How to reduce LLM inference costs",
+  "desc": "Seven ways to cut LLM API and inference costs, from prompt caching and batching to replacing a frontier model with a fine-tuned smaller one, and which fits which workload.",
+  "lede": "Find the one or two prompts that make up most of your bill, then work down the list: shorter prompts, prompt caching, capped outputs, batching, routing by difficulty and, for narrow high-volume tasks, a fine-tuned smaller model. Test quality on held-out traffic before each switch.",
+  "date": "2026-12-08",
+  "faq": [
+   [
+    "What is the fastest way to cut LLM costs?",
+    "Trim the prompt of your highest-volume call and turn on prompt caching. Both need no training and take effect immediately."
+   ],
+   [
+    "When does a fine-tuned small model beat an API on cost?",
+    "When one narrow task runs at high, steady volume. Against frontier-tier APIs that can be tens to hundreds of thousands of requests a month; against the cheapest tiers it can take several million."
+   ],
+   [
+    "Will a cheaper model hurt quality?",
+    "It can. Compare the old and new model on held-out examples from real traffic, against a quality bar set before you look at the results."
+   ]
+  ]
+ },
  "what-is-task-specific-post-training": {
   "title": "What is task-specific post-training?",
   "desc": "Task-specific post-training adapts a smaller open-weight language model to one narrow job using examples of that job, so it can match a larger model on that task at lower cost.",

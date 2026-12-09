@@ -1,0 +1,31 @@
+<h2>The one-line rule</h2>
+<p>Fine-tuning changes how a model behaves. Retrieval changes what a model can see. If the model gets the format, style or decision logic wrong, fine-tune. If it is missing facts, such as product details, policies or a code book, retrieve them and put them in the input.</p>
+
+<h2>Fine-tuning vs RAG at a glance</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th></th><th>Fine-tuning</th><th>Retrieval (RAG)</th></tr></thead>
+  <tbody>
+    <tr><td>Teaches</td><td>Behaviour: output format, labels, tone, which tool to call</td><td>Knowledge: facts the model needs for this input</td></tr>
+    <tr><td>Updating</td><td>Retrain when the task changes</td><td>Update the documents; no training</td></tr>
+    <tr><td>Handles new facts</td><td>Poorly: it only knows what it was trained on</td><td>Well, if retrieval finds the right passage</td></tr>
+    <tr><td>Cost per request</td><td>Lower: shorter prompts, can use a smaller model</td><td>Higher: longer prompts, plus a search step</td></tr>
+    <tr><td>Main failure</td><td>Confident wrong answers on unseen categories</td><td>Wrong or missing passage retrieved</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>What our research found</h2>
+<p>In <a href="/research/what-narrow-fine-tuning-cannot-teach">our held-out study</a>, a fine-tuned 4B model assigned diagnosis codes correctly 99.7% of the time when it had trained on them and 0% of the time on codes held out of training. More training data did not fix it. Putting the relevant part of the code book in the prompt recovered 58.5 points on the held-out cases. Fine-tuning had taught the task; it could not supply facts the model had never seen.</p>
+<p>On <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">tool calling</a>, the opposite held. The tool definitions were already in the input, so the missing piece was behaviour: picking the right tool and filling its arguments. Fine-tuning lifted the same 4B model from 67.7% with its best prompt to 95.7% on tools it never saw in training.</p>
+
+<h2>When to use both</h2>
+<p>Most production systems that replace a frontier model end up combining them: fine-tune a smaller model on the output format and decision rules, and retrieve the facts that change or that the model cannot memorise. The fine-tuned model learns to use what retrieval hands it, and the prompt stays short because the instructions now live in the weights.</p>
+
+<h2>How to decide for your task</h2>
+<ol>
+  <li><strong>Look at the errors.</strong> Pull 50 wrong outputs from your current system. Sort them into "wrong format or decision" and "missing or wrong fact".</li>
+  <li><strong>Format and decision errors</strong> point to fine-tuning.</li>
+  <li><strong>Fact errors</strong> point to retrieval.</li>
+  <li><strong>Test on held-out categories</strong> either way, including ones absent from training, before anything ships. See <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model</a>.</li>
+</ol>

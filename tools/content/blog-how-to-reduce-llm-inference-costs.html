@@ -1,0 +1,23 @@
+<h2>Start by measuring</h2>
+<p>Break your bill down by call site. In most products one or two prompts account for most of the spend. Optimise those first; the rest rarely matters.</p>
+
+<h2>Seven ways to cut LLM costs, cheapest first</h2>
+<ol>
+  <li><strong>Shorten prompts.</strong> Remove unused instructions and examples. Input tokens are billed on every request.</li>
+  <li><strong>Use prompt caching.</strong> Most providers discount repeated prompt prefixes. Put the fixed part of the prompt first.</li>
+  <li><strong>Cap output length.</strong> Ask for structured output and set a maximum token limit.</li>
+  <li><strong>Batch non-urgent work.</strong> Batch APIs are typically discounted against real-time calls.</li>
+  <li><strong>Route by difficulty.</strong> Send easy inputs to a cheaper model and escalate only the hard ones.</li>
+  <li><strong>Replace the frontier model on narrow tasks.</strong> Fine-tune a smaller open-weight model on that one job. In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our study</a> a fine-tuned 4B model matched two frontier models on tool calling at about $0.017 per 1,000 requests in GPU time, against $7.61 to $12.87 for the frontier APIs.</li>
+  <li><strong>Self-host at volume.</strong> Once volume is steady and high, running an open-weight model on your own GPUs can be cheaper than any API. Below a few million requests a month, a cheap API tier often wins.</li>
+</ol>
+
+<h2>Which option fits which workload</h2>
+<ul>
+  <li><strong>Low volume, many different tasks:</strong> prompt trimming, caching and a cheaper API model.</li>
+  <li><strong>High volume, one repeated task:</strong> a fine-tuned smaller model. See <a href="/blog/small-models-vs-frontier-models">when a smaller model can replace a frontier model</a>.</li>
+  <li><strong>Open-ended or fast-changing tasks:</strong> keep the frontier model and route only what you can.</li>
+</ul>
+
+<h2>Do not cut quality by accident</h2>
+<p>Every change above can lower quality without anyone noticing. Before switching, compare old and new on held-out examples from real traffic, with a quality bar set in advance. Our <a href="/blog/how-to-evaluate-a-model-replacement">evaluation guide</a> walks through it.</p>

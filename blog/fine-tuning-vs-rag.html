@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fine-tuning vs RAG: which does your task need? · Ithil Labs</title>
+  <meta name="description" content="Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.">
+  <link rel="canonical" href="https://www.ithillabs.com/blog/fine-tuning-vs-rag">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/blog/fine-tuning-vs-rag">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Fine-tuning vs RAG: which does your task need? · Ithil Labs">
+  <meta property="og:description" content="Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Fine-tuning vs RAG: which does your task need? · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fine-tuning vs RAG: which does your task need? · Ithil Labs">
+  <meta name="twitter:description" content="Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Fine-tuning vs RAG: which does your task need?",
+      "description": "Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.",
+      "url": "https://www.ithillabs.com/blog/fine-tuning-vs-rag",
+      "mainEntityOfPage": "https://www.ithillabs.com/blog/fine-tuning-vs-rag",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en",
+      "image": "https://www.ithillabs.com/assets/img/og.jpg",
+      "author": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ithillabs.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fine-tuning vs RAG: which does your task need?",
+          "item": "https://www.ithillabs.com/blog/fine-tuning-vs-rag"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/blog/fine-tuning-vs-rag",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is RAG better than fine-tuning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Neither is better in general. RAG is better for supplying facts that change or are too many to memorise. Fine-tuning is better for teaching a fixed output format, labels or decision rules, and it lets a smaller, cheaper model do the job."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can fine-tuning add new knowledge to a model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only the knowledge in the training examples, and unreliably. Our fine-tuned model scored 0% on categories held out of training. For facts, put them in the input with retrieval."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you use fine-tuning and RAG together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and production systems often do: a fine-tuned smaller model handles the format and decisions, and retrieval supplies the facts for each request."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/request">Start a pilot</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="small"><a class="link" href="/blog">Blog</a></p>
+        <h1 style="max-width:20ch;margin-top:18px">Fine-tuning vs RAG: which does your task need?</h1>
+        <p class="lede">Fine-tune when the model gets the format, style or decision wrong. Use retrieval (RAG) when it is missing facts. In our research, fine-tuning lifted a 4B model from 67.7% to 95.7% on tool calling, but could not teach it diagnosis codes it never saw; retrieval recovered most of that gap.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta"><time datetime="2026-12-08">December 8, 2026</time></p>
+<h2>The one-line rule</h2>
+<p>Fine-tuning changes how a model behaves. Retrieval changes what a model can see. If the model gets the format, style or decision logic wrong, fine-tune. If it is missing facts, such as product details, policies or a code book, retrieve them and put them in the input.</p>
+
+<h2>Fine-tuning vs RAG at a glance</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th></th><th>Fine-tuning</th><th>Retrieval (RAG)</th></tr></thead>
+  <tbody>
+    <tr><td>Teaches</td><td>Behaviour: output format, labels, tone, which tool to call</td><td>Knowledge: facts the model needs for this input</td></tr>
+    <tr><td>Updating</td><td>Retrain when the task changes</td><td>Update the documents; no training</td></tr>
+    <tr><td>Handles new facts</td><td>Poorly: it only knows what it was trained on</td><td>Well, if retrieval finds the right passage</td></tr>
+    <tr><td>Cost per request</td><td>Lower: shorter prompts, can use a smaller model</td><td>Higher: longer prompts, plus a search step</td></tr>
+    <tr><td>Main failure</td><td>Confident wrong answers on unseen categories</td><td>Wrong or missing passage retrieved</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>What our research found</h2>
+<p>In <a href="/research/what-narrow-fine-tuning-cannot-teach">our held-out study</a>, a fine-tuned 4B model assigned diagnosis codes correctly 99.7% of the time when it had trained on them and 0% of the time on codes held out of training. More training data did not fix it. Putting the relevant part of the code book in the prompt recovered 58.5 points on the held-out cases. Fine-tuning had taught the task; it could not supply facts the model had never seen.</p>
+<p>On <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">tool calling</a>, the opposite held. The tool definitions were already in the input, so the missing piece was behaviour: picking the right tool and filling its arguments. Fine-tuning lifted the same 4B model from 67.7% with its best prompt to 95.7% on tools it never saw in training.</p>
+
+<h2>When to use both</h2>
+<p>Most production systems that replace a frontier model end up combining them: fine-tune a smaller model on the output format and decision rules, and retrieve the facts that change or that the model cannot memorise. The fine-tuned model learns to use what retrieval hands it, and the prompt stays short because the instructions now live in the weights.</p>
+
+<h2>How to decide for your task</h2>
+<ol>
+  <li><strong>Look at the errors.</strong> Pull 50 wrong outputs from your current system. Sort them into "wrong format or decision" and "missing or wrong fact".</li>
+  <li><strong>Format and decision errors</strong> point to fine-tuning.</li>
+  <li><strong>Fact errors</strong> point to retrieval.</li>
+  <li><strong>Test on held-out categories</strong> either way, including ones absent from training, before anything ships. See <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model</a>.</li>
+</ol>
+
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>Is RAG better than fine-tuning?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Neither is better in general. RAG is better for supplying facts that change or are too many to memorise. Fine-tuning is better for teaching a fixed output format, labels or decision rules, and it lets a smaller, cheaper model do the job.</p></div>
+            </details>
+            <details>
+              <summary>Can fine-tuning add new knowledge to a model?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Only the knowledge in the training examples, and unreliably. Our fine-tuned model scored 0% on categories held out of training. For facts, put them in the input with retrieval.</p></div>
+            </details>
+            <details>
+              <summary>Can you use fine-tuning and RAG together?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Yes, and production systems often do: a fine-tuned smaller model handles the format and decisions, and retrieval supplies the facts for each request.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <div class="btn-row">
+          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

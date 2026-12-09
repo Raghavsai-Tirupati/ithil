@@ -9,9 +9,9 @@ ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__
 HERE = pathlib.Path(__file__).parent
 SITE = "https://www.ithillabs.com"
 PAGES = []  # filled by page(); used for sitemap.xml
-UPDATED = "2026-12-07"
+UPDATED = "2026-12-08"
 
-ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "url": f"{SITE}/",
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "alternateName": ["Ithil", "ithillabs"], "url": f"{SITE}/",
        "logo": f"{SITE}/logo.png", "email": "hello@ithillabs.com",
        "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
        "knowsAbout": ["language model post-training", "LLM fine-tuning", "model distillation",
@@ -81,12 +81,13 @@ FOOTER = '''  <footer class="site-footer">
   </footer>
   <script src="/assets/js/site.js" defer></script>'''
 
+def og_image(slug):
+    return f"{SITE}/assets/img/og/{slug.replace('/', '-')}.jpg" if (ROOT / "assets/img/og" / f"{slug.replace('/', '-')}.jpg").exists() else f"{SITE}/assets/img/og.jpg"
+
 def head(path, title, desc, schema=None, og_type="website"):
     url = f"{SITE}/" if path == "index.html" else f"{SITE}/{path[:-5]}"
-    slug = path[:-5]
-    has_og = (ROOT / "assets/img/og" / f"{slug}.jpg").exists()
-    og = f"{SITE}/assets/img/og/{slug}.jpg" if has_og else f"{SITE}/assets/img/og.jpg"
-    og_h = 630 if has_og else 750
+    og = og_image(path[:-5])
+    og_h = 750 if og.endswith("/og.jpg") else 630
     graph = [ORG] + (schema or [])
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
     t, d = html.escape(title), html.escape(desc)
@@ -112,7 +113,8 @@ def head(path, title, desc, schema=None, og_type="website"):
   <meta name="twitter:title" content="{t}">
   <meta name="twitter:description" content="{d}">
   <meta name="twitter:image" content="{og}">
-  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -217,7 +219,7 @@ home = f'''  <main id="main" class="home">
           <a class="btn btn--ghost" href="#what-we-do">How it works</a>
         </div>
       </div>
-      <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Now taking pilot partners</div>
+      <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Ithil Labs is now taking pilot partners</div>
     </section>
 
     <section class="section" id="what-we-do">
@@ -613,7 +615,7 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
 {closer()}
   </main>'''
     article = {"@type": kind, "headline": title, "description": desc, "url": url, "mainEntityOfPage": url,
-               "datePublished": date, "dateModified": UPDATED, "inLanguage": "en", "image": f"{SITE}/assets/img/og.jpg",
+               "datePublished": date, "dateModified": date, "inLanguage": "en", "image": og_image(f"{section}/{slug}"),
                "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}, **(extra or {})}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
@@ -715,4 +717,16 @@ listing("blog", "Blog",
 
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{UPDATED}</lastmod></url>" for p in PAGES)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
+def text(h):
+    h = re.sub(r"<(script|style|svg|figure)\b.*?</\1>", "", h, flags=re.S)
+    h = re.sub(r"<h[23][^>]*>", "\n### ", h); h = re.sub(r"<li[^>]*>", "\n- ", h)
+    h = re.sub(r"</(p|tr|h[23]|ul|ol|table)>", "\n", h); h = re.sub(r"<t[dh][^>]*>", " | ", h)
+    h = html.unescape(re.sub(r"<[^>]+>", "", h))
+    return re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t]+", " ", h)).strip()
+docs = [(f"{SITE}/research/{r['slug']}", r["title"], r["desc"], f"research-{n}.html")
+        for r, n in ((r1, "tool-calling"), (r2, "held-out"))]
+docs += [(f"{SITE}/blog/{k}", b["title"], b["lede"], f"blog-{k}.html") for k, b in BLOG.items()]
+full = "\n\n".join(f"## {t}\n\nURL: {u}\n\n{d}\n\n{text((CONTENT / f).read_text())}" for u, t, d, f in docs)
+faq_txt = "\n\n".join(f"### {q}\n{a}" for q, a in FAQ)
+(ROOT / "llms-full.txt").write_text(f"# Ithil Labs: full text\n\n> {ORG['description']} Contact: hello@ithillabs.com. Index: {SITE}/llms.txt\n\n## FAQ\n\n{faq_txt}\n\n{full}\n")
 print("built", len(PAGES), "pages")

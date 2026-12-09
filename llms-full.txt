@@ -1,0 +1,602 @@
+# Ithil Labs: full text
+
+> Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment. Contact: hello@ithillabs.com. Index: https://www.ithillabs.com/llms.txt
+
+## FAQ
+
+### What does Ithil Labs do?
+We post-train (fine-tune) smaller open-weight language models on a company’s existing workload and build the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live.
+
+### Why replace a frontier model with a smaller one?
+Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because it’s open-weight you can run it where you choose instead of depending on one provider.
+
+### Is a fine-tuned small model as good as GPT or Claude?
+On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That’s why we test on held-out work and only recommend going live when it meets your bar.
+
+### How does a pilot work?
+A pilot runs for one month. You cover the compute. We train a smaller model on your workload and set up the system around it, and your team tests it on real work against what you use today.
+
+### What happens after the pilot?
+If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today.
+
+### What does a pilot cost?
+During the pilot you pay for the compute it uses. The flat purchase price or lease depends on the workload, and we agree on it with you before the pilot starts.
+
+### Which workloads are a good fit?
+Narrow, repeated tasks that run at steady volume and have a clear measure of quality, such as classification, extraction, routing, tagging or structured summaries. Open-ended chat and tasks whose requirements change every week are usually a poor fit.
+
+### What is the difference between post-training, fine-tuning and distillation?
+Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload.
+
+### What do we need to get started?
+Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Start at ithillabs.com/request or email hello@ithillabs.com.
+
+## A fine-tuned 4B model matches frontier models on tool calling
+
+URL: https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling
+
+A Qwen3-4B model fine-tuned with LoRA on 6,390 examples reached 95.7% strict accuracy on unseen tool schemas, matched Claude Opus 5.5 and Gemini 4 Carbon within a 2-point margin, and cost $3.09 to train.
+
+### TL;DR
+
+- We trained a small, cheap AI model to do one job: read a conversation, choose the right action (a “tool”), and fill in its details.
+
+- On tools it had never seen, it was right 95.7% of the time. That is level with the two best large models we tested, and far ahead of the same small model given instructions alone (67.7%).
+
+- Training took 42 minutes and cost $3.09. Running it costs a small fraction of what the large models charge per request.
+
+ Key terms in plain English
+
+ Frontier modelThe largest, most capable models sold by AI labs through an API, such as Claude Opus or Gemini.
+ Open-weight modelA model whose files you can download and run on your own hardware. Qwen3-4B has about 4 billion parameters, small by today’s standards.
+ PromptingGiving a model written instructions and examples, without changing the model itself.
+ Fine-tuning (LoRA)Training a model further on examples of one job. LoRA is a cheap way to do it: it adds a small set of trainable weights instead of retraining the whole model.
+ Tool callThe model’s structured answer: which action to take and with what details, for example “reserve a table, party of 2, 7pm”.
+ Seen / unseen toolsSeen tools appeared in training. Unseen tools did not, so they test whether the model learned the skill or only memorised.
+ Transactional callAn action that changes something: a booking, a payment, a transfer. Calling one by mistake is worse than a wrong lookup.
+ Strict / lenient scoringStrict needs the exact expected wording. Lenient also accepts listed alternatives, such as “NYC” for “New York”.
+ 95% intervalThe range we are 95% confident the true number sits in. Narrow means precise.
+
+### Why we ran it
+
+A lot of production language-model traffic is one narrow job repeated: read a conversation, pick the right tool, fill in its arguments. Teams send it to a frontier model because that works on day one. We wanted to know whether a 4B open-weight model, trained on examples of that one job, can do it as well on tools it has never seen, and what that costs.
+
+### What we found
+
+- Training beat prompting by a wide margin. On the same 4B model, LoRA added 23.6 points on seen tools (95% CI 21.3 to 25.9) and 28.1 on unseen tools (25.6 to 30.5) over the best of four prompts chosen on dev data. Three training seeds landed within 0.4 points of each other.
+
+- It matched two frontier models. It did not beat them. Under lenient scoring the 4B model was within the 2-point margin of Claude Opus 5.5 (+1.4, CI −0.1 to +3.1) and Gemini 4 Carbon (+0.6, CI −1.0 to +2.1). Most of its strict-scoring lead comes from having learned the dataset’s value conventions.
+
+- 400 examples were enough to beat every prompt on every open model we tried, up to 14B.
+
+- It made fewer risky calls. A wrong transactional call happened on 0.7% of turns, against 10.3% for the best prompt and 1.8% for Opus.
+
+### Full results
+
+ Full table with 95% intervals
+
+ | | Model | Seen tools | Unseen tools | Wrong transactional calls
+
+ | Qwen3-4B, fine-tuned | 97.2 (96.2–97.9) | 95.7 (94.6–96.6) | 0.7%
+
+ | Qwen3-14B, fine-tuned | 97.9 | 96.9 | 0.3%
+
+ | Gemini 4 Carbon | 92.4 | 87.0 | 1.0%
+
+ | Claude Opus 5.5 | 91.0 | 84.5 | 1.8%
+
+ | GPT-6.2-sol | 85.1 | 79.6 | 1.8%
+
+ | Gemini 3.5 Flash-Lite | 81.9 | 72.3 | 4.9%
+
+ | Claude Haiku 5.5 | 74.6 | 73.3 | 2.3%
+
+ | Qwen3-14B, best prompt | 77.7 | 69.9 | 7.8%
+
+ | Qwen3-4B, best prompt | 73.6 | 67.7 | 10.3%
+
+ Strict turn accuracy in percent, with 95% Wilson intervals for our model. Every number was recomputed from the stored raw outputs.
+
+### The frontier comparison, scored fairly
+
+Lenient scoring also accepts the dataset’s listed alternate spellings, such as “NYC” for “New York”. Under it every difference with Opus and Carbon is small and every interval includes zero, which is why we say matches.
+
+ All differences, strict and lenient
+
+ | | Ours minus | Scoring | Seen (95% CI) | Unseen (95% CI)
+
+ | Same model, best prompt | strict | +23.6 (21.3 to 25.9) | +28.1 (25.6 to 30.5)
+
+ | Claude Opus 5.5 | strict | +6.4 (4.2 to 8.7) | +10.5 (7.7 to 13.2)
+
+ | Claude Opus 5.5 | lenient | +1.4 (−0.1 to +3.1) | +1.2 (−0.9 to +3.1)
+
+ | Gemini 4 Carbon | strict | +5.0 (2.9 to 7.1) | +8.0 (5.5 to 10.4)
+
+ | Gemini 4 Carbon | lenient | +0.6 (−1.0 to +2.1) | +0.8 (−1.0 to +2.6)
+
+### How much data it took
+
+### What it costs
+
+Drag the slider to your monthly request volume to see what each option would bill.
+
+ Cost next to accuracy
+
+ | | Model | Unseen tools | Cost per 1,000 requests
+
+ | Claude Opus 5.5 | 84.5% | $12.87
+
+ | Gemini 4 Carbon | 87.0% | $7.61
+
+ | GPT-6.2-sol | 79.6% | $2.70
+
+ | Gemini 3.5 Flash-Lite | 72.3% | $0.47
+
+ | Claude Haiku 5.5 | 73.3% | $0.31
+
+ | GPT-6-luna | 69.1% | $0.14
+
+ | Qwen3-4B, fine-tuned, H100 at full load | 95.7% | $0.017
+
+The headline model took 42 minutes on one H100 to train, for $3.09.
+
+In the study’s projection, a self-hosted model saves about $6,000 to $11,000 a month against the two frontier models at 1 million requests a month. Against the cheapest API tier it does not pay off below several million requests a month. Fixed overhead decides that, so we work it out per workload.
+
+### How we ran it
+
+- Task. Given tool schemas and a conversation, emit one tool call or a plain reply. Tools are marked read-only or transactional.
+
+- Data. Schema-Guided Dialogue (CC BY-SA 4.0), official splits. 6,390 training examples, 1,000 dev, 3,000 test, balanced across seen and unseen services and across call and no-call turns. Duplicate contexts were removed from training.
+
+- Training. LoRA rank 16, alpha 32, dropout 0.05 on all attention and MLP projections; AdamW at 2e-4 with a cosine schedule; loss on the answer only; two epochs.
+
+- Baselines. A TF-IDF classifier; Qwen3 at 4B, 8B and 14B with the best of four dev-chosen prompts; six proprietary models through native tool calling.
+
+- Decided in advance. Scoring rules, the headline comparison and the 2-point margin were fixed before the first run. Seen and unseen are never pooled.
+
+- Statistics. Wilson 95% intervals and a paired bootstrap with 10,000 resamples.
+
+### Limits
+
+- One task, one dataset, one model family. Unseen tools come from the same simulator and share its style.
+
+- Frontier models ran on a 1,500-turn subset with reasoning off or minimal and one untuned prompt. The most expensive tiers were not run.
+
+- The 2-point margin was declared on strict scoring, so the lenient reading is secondary. Intervals treat the two turns sampled from each dialogue as independent; the conclusion still holds at the worst case for that sampling.
+
+- A pre-registered router that sent hard requests to Opus did not improve accuracy.
+
+- On a simple classification task (BANKING77), a TF-IDF baseline beat a small fine-tune. Not every task needs training.
+
+This is a technical report, not a peer-reviewed paper. A preprint is in preparation. To read the full report, email hello@ithillabs.com.
+
+## What narrow fine-tuning cannot teach a model
+
+URL: https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach
+
+A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones. Putting the missing codes in the prompt recovered 58.5 points. What over-specialisation looks like, and how we test for it.
+
+### TL;DR
+
+- Training a small model on one narrow job made it excellent at what it had seen (99.7% right) and useless on what it hadn’t (0%).
+
+- Training teaches a model how to do a job. It cannot teach facts the model was never shown. When we put the missing information in front of it, it recovered most of the gap.
+
+- So before anything ships, we test on categories held back from training, and on the exact format production uses.
+
+ Key terms in plain English
+
+ Diagnosis codeA standard code for a medical condition, from the ICD-10-CM code book used in US billing. There are tens of thousands of them, grouped into families.
+ Familiar / held-outFamiliar codes appeared in training. Held-out (or unfamiliar) codes were kept out on purpose, to see what the model does with something new.
+ Fine-tuning (LoRA)Training a model further on examples of one job. LoRA does it cheaply by adding a small set of trainable weights, called an adapter.
+ SeedA random starting point for training. Training three times with different seeds shows whether a result is stable or luck.
+ RetrievalLooking up relevant reference material and putting it in the model’s input, like handing someone the right page of the manual.
+ SchemaThe exact structure an answer must follow, field by field. “Schema-valid” means the answer fits it.
+ Dev data / checkpointDev data is a practice set used to pick which saved version of the model (checkpoint) to keep.
+
+### Why we ran it
+
+Our tool-calling study showed a small trained model can match frontier models on a narrow task. The next question is where that stops. We built a harder task that depends on knowledge: turn a short clinical-style note into a structured claim with ICD-10-CM diagnosis codes. Then we held some diagnosis families out of training on purpose.
+
+Every note and label here is synthetic. No patient data was used. The study tests the output format and generalisation, not clinical coding accuracy.
+
+### What we found
+
+- Training teaches behaviour, not missing facts. The model could not write a code it was neither trained on nor shown. Held-out service tokens that appeared in the prompt were right 90–100% of the time; held-out diagnosis codes that appeared in neither were right 0–39% of the time.
+
+- More narrow data erased what the base model knew. At 1,600 examples, two of three adapters still recalled one held-out code in 69 and 79 of 87 cases. At 6,400 all three recalled it in 0 of 87 and wrote a familiar code instead.
+
+- Giving the model the codes fixed most of it. With the code book in the prompt, held-out accuracy rose 58.5 points (95% CI 42.6 to 72.2). The trained 4B model then beat a prompted GPT-OSS 120B, given the same codes, by 30.5 points (15.8 to 43.2).
+
+- The output format did not transfer. An adapter trained on a different output format produced 0 of 30 schema-valid answers on a real production prompt.
+
+### The same failure, at larger scale
+
+The follow-up used 3,200 training notes, a vocabulary of 1,571 codes, and 929 diagnoses from families the model never trained on. We added keyword retrieval from the public ICD-10-CM code book, which puts up to 24 candidate codes in the prompt.
+
+ Full table
+
+ | | Exact match, 800 cases each | Familiar, retrieval | Unfamiliar, retrieval | Unfamiliar, no retrieval
+
+ | Qwen3-4B, fine-tuned | 90.4% | 74.9% | 10.4%
+
+ | GPT-OSS 120B, best prompt | 57.4% | 54.2% | 13.8%
+
+ | Qwen3-4B, best prompt | 52.2% | 43.4% | 2.8%
+
+ | Rule-based coder | 37.4% | 36.2% | 36.2%
+
+With retrieval, the trained model leads every baseline by 20 to 53 points. Without it, on unfamiliar diagnoses, it falls 25.9 points below a rule-based coder that uses no model at all. It is only as good as the information it is given.
+
+### The format has to match production
+
+We ran the first adapter on a real production prompt from a structured-output workflow, over 30 synthetic cases. Trained on a different output format, it produced no schema-valid answers. Untrained Qwen3 models from 1.7B to 14B got no case fully right either.
+
+We also learned something about constrained decoding. Under vLLM it enforces a schema that the model never gets to read. GPT-OSS 120B went from 0 of 30 fully correct cases to 10 of 30 when we wrote the schema into the prompt instead.
+
+### What we do differently now
+
+- Hold out whole categories, not just random rows, and report them apart from the familiar test set.
+
+- Put reference knowledge in the input through retrieval when the set of possible answers is large or changing.
+
+- Train and test on the exact production format: the real prompt, the real schema and the real delivery path.
+
+- Never choose checkpoints on familiar dev data alone. Every 6,400-example checkpoint scored 0% on held-out cases.
+
+### How we ran it
+
+- First study. A generated task with real ICD-10-CM codes and invented service tokens. 6,400 training cases nested at 100, 400, 1,600 and 6,400; 600 test cases; 200 held-out cases; three seeds per size. LoRA rank 16, alpha 32, learning rate 2e-4. The largest adapter trained in 25 minutes for $1.81.
+
+- Follow-up. 16,200 case specifications from 1,571 codes in 307 families, chosen by a written rule from CDC NAMCS 2019 frequencies and frozen before any note was written. GPT-OSS 120B wrote the notes and Qwen3-14B checked them. 3,200 training cases, 800 familiar and 800 unfamiliar test cases. The adapter trained in 45 minutes for $3.31.
+
+- Both designs were fixed in advance, with deviations logged. Every number was recomputed from raw outputs. Serving on vLLM 0.34.0 with greedy decoding.
+
+### Limits
+
+- All data is synthetic and model-written. No certified coder reviewed the labels, so this says nothing about clinical accuracy.
+
+- The production-prompt set has 30 cases, so it can only show large gaps (about ±18 points).
+
+- Teaching the model to abstain did not carry over: it abstained on 60 of 929 unfamiliar diagnoses.
+
+- A follow-up on independently written notes is in progress.
+
+This is a technical report, not a peer-reviewed paper. A preprint is in preparation. To read the full report, email hello@ithillabs.com.
+
+## Fine-tuning vs RAG: which does your task need?
+
+URL: https://www.ithillabs.com/blog/fine-tuning-vs-rag
+
+Fine-tune when the model gets the format, style or decision wrong. Use retrieval (RAG) when it is missing facts. In our research, fine-tuning lifted a 4B model from 67.7% to 95.7% on tool calling, but could not teach it diagnosis codes it never saw; retrieval recovered most of that gap.
+
+### The one-line rule
+
+Fine-tuning changes how a model behaves. Retrieval changes what a model can see. If the model gets the format, style or decision logic wrong, fine-tune. If it is missing facts, such as product details, policies or a code book, retrieve them and put them in the input.
+
+### Fine-tuning vs RAG at a glance
+
+ | | | Fine-tuning | Retrieval (RAG)
+
+ | Teaches | Behaviour: output format, labels, tone, which tool to call | Knowledge: facts the model needs for this input
+
+ | Updating | Retrain when the task changes | Update the documents; no training
+
+ | Handles new facts | Poorly: it only knows what it was trained on | Well, if retrieval finds the right passage
+
+ | Cost per request | Lower: shorter prompts, can use a smaller model | Higher: longer prompts, plus a search step
+
+ | Main failure | Confident wrong answers on unseen categories | Wrong or missing passage retrieved
+
+### What our research found
+
+In our held-out study, a fine-tuned 4B model assigned diagnosis codes correctly 99.7% of the time when it had trained on them and 0% of the time on codes held out of training. More training data did not fix it. Putting the relevant part of the code book in the prompt recovered 58.5 points on the held-out cases. Fine-tuning had taught the task; it could not supply facts the model had never seen.
+
+On tool calling, the opposite held. The tool definitions were already in the input, so the missing piece was behaviour: picking the right tool and filling its arguments. Fine-tuning lifted the same 4B model from 67.7% with its best prompt to 95.7% on tools it never saw in training.
+
+### When to use both
+
+Most production systems that replace a frontier model end up combining them: fine-tune a smaller model on the output format and decision rules, and retrieve the facts that change or that the model cannot memorise. The fine-tuned model learns to use what retrieval hands it, and the prompt stays short because the instructions now live in the weights.
+
+### How to decide for your task
+
+- Look at the errors. Pull 50 wrong outputs from your current system. Sort them into "wrong format or decision" and "missing or wrong fact".
+
+- Format and decision errors point to fine-tuning.
+
+- Fact errors point to retrieval.
+
+- Test on held-out categories either way, including ones absent from training, before anything ships. See how to test a smaller model.
+
+## How much does it cost to fine-tune a small language model?
+
+URL: https://www.ithillabs.com/blog/cost-to-fine-tune-a-small-language-model
+
+Less than most people expect for the training itself. We fine-tuned Qwen3-4B with LoRA on 6,390 examples in 42 minutes on one H100 for $3.09. The larger costs are data, evaluation and serving, and whether it pays back depends on your request volume.
+
+### What we actually paid
+
+In our tool-calling study, fine-tuning Qwen3-4B with LoRA on 6,390 examples took 42 minutes on one H100 GPU and cost $3.09. All 21 adapters in the study, including every ablation and seed, cost $44.63 in GPU time. The resulting model scored 95.7% on tools it never saw in training.
+
+### The real cost is everything around the GPU
+
+Training compute is usually the smallest line. The larger costs are:
+
+- Data. Collecting, cleaning and checking examples of the task. Logged traffic from your current model is the cheapest source.
+
+- Evaluation. Building a held-out test set and running both the current model and the candidate on it.
+
+- Iteration. Several training runs to choose data size, learning rate and checkpoint.
+
+- Serving. A GPU or dedicated endpoint to run the model, and the engineering to keep it up.
+
+### What drives training cost
+
+- Model size. A 4B model trains on one GPU in under an hour; a 70B model needs several GPUs and much longer.
+
+- Method. LoRA trains a small set of added weights and is far cheaper than full fine-tuning. See LoRA vs full fine-tuning.
+
+- Data size. Cost grows roughly with the number of training tokens. Narrow tasks often need hundreds to a few thousand examples, not millions.
+
+- GPU price. Cloud H100 rental prices vary several-fold between providers.
+
+### Does it pay back?
+
+It depends on volume and on what you compare against. In our study, raw GPU time for the fine-tuned model came to about $0.017 per 1,000 requests at full load, against $7.61 to $12.87 for the two frontier models we tested. That projects to roughly $6,000 to $11,000 saved a month at 1 million requests. Against the cheapest small API models, self-hosting did not pay off below several million requests a month, because fixed serving costs dominate. Work it out on your own traffic.
+
+## LoRA vs full fine-tuning: which should you use?
+
+URL: https://www.ithillabs.com/blog/lora-vs-full-fine-tuning
+
+Start with LoRA. It trains a small adapter instead of every weight, fits on one GPU for small models, and on narrow tasks usually comes close to full fine-tuning. Use full fine-tuning only when LoRA plateaus below your quality bar and the volume justifies the extra cost.
+
+### What each method does
+
+Full fine-tuning updates every weight in the model. LoRA (low-rank adaptation) freezes the original weights and trains a small set of added matrices, called an adapter, that is typically well under 1% of the model's size.
+
+### LoRA vs full fine-tuning at a glance
+
+ | | | LoRA | Full fine-tuning
+
+ | Memory to train | Low: one GPU for small models | High: weights, gradients and optimizer state for every parameter
+
+ | Training cost | Low | Several times higher
+
+ | Output file | Small adapter (megabytes) | A full copy of the model (gigabytes)
+
+ | Many tasks, one base | Yes: swap adapters on one base model | One full model per task
+
+ | Quality on narrow tasks | Usually close to full fine-tuning | Can be slightly higher, especially on large shifts
+
+### When LoRA is enough
+
+For narrow, structured tasks such as classification, extraction, routing and tool calling, LoRA is usually the right first choice. In our tool-calling study, a LoRA adapter on Qwen3-4B reached 95.7% on unseen tools, level with the frontier models we tested, for $3.09 of training compute.
+
+### When to consider full fine-tuning
+
+- The task is far from anything the base model saw, such as a new language or a very unusual format, and LoRA plateaus below your quality bar.
+
+- You serve one task at very high volume and want to merge every last point of quality into the weights.
+
+- You have the GPU memory and data to justify it.
+
+### What neither can do
+
+Neither method teaches facts the training data does not contain. A LoRA or fully fine-tuned model can still fail on categories held out of training. If the task needs knowledge that changes or is too large to memorise, add retrieval. See fine-tuning vs RAG.
+
+## What is LLM distillation?
+
+URL: https://www.ithillabs.com/blog/what-is-llm-distillation
+
+LLM distillation trains a smaller "student" model on the outputs of a larger "teacher" model, so the student learns to do the teacher's job on one task at a fraction of the cost. If a frontier model already runs your workload, its logged outputs are a ready-made training set.
+
+### How distillation works
+
+- Collect inputs. Real requests from your workload, or a representative sample.
+
+- Label them with the teacher. Run the large model on those inputs and keep its outputs. If you already run a frontier model in production, your logs are this dataset.
+
+- Filter. Drop outputs that fail validation or that humans corrected, so the student does not learn the teacher's mistakes.
+
+- Train the student. Fine-tune a smaller open-weight model on the input and output pairs, often with LoRA.
+
+- Test on held-out data. Compare student and teacher on examples neither trained on, for quality and cost.
+
+### Distillation vs fine-tuning
+
+Distillation is a kind of fine-tuning. The difference is where the labels come from: in plain fine-tuning they come from humans or ground truth; in distillation they come from a larger model. Many projects mix both, using human-checked outputs where they exist and teacher outputs to fill the gaps.
+
+### When distillation is a good fit
+
+- A frontier model already does the job well, and you want the same quality cheaper.
+
+- The task is narrow and repeated, so a small model can learn it.
+
+- You have plenty of inputs but few human-verified outputs.
+
+### Limits
+
+- The student inherits the teacher's errors. Filter and validate the labels.
+
+- Check the provider's terms. Some API terms restrict using outputs to train competing models. Read them for your use case.
+
+- The student only knows its training distribution. Test on categories it has not seen; our research shows how sharply a narrow model can fail outside it.
+
+## How to reduce LLM inference costs
+
+URL: https://www.ithillabs.com/blog/how-to-reduce-llm-inference-costs
+
+Find the one or two prompts that make up most of your bill, then work down the list: shorter prompts, prompt caching, capped outputs, batching, routing by difficulty and, for narrow high-volume tasks, a fine-tuned smaller model. Test quality on held-out traffic before each switch.
+
+### Start by measuring
+
+Break your bill down by call site. In most products one or two prompts account for most of the spend. Optimise those first; the rest rarely matters.
+
+### Seven ways to cut LLM costs, cheapest first
+
+- Shorten prompts. Remove unused instructions and examples. Input tokens are billed on every request.
+
+- Use prompt caching. Most providers discount repeated prompt prefixes. Put the fixed part of the prompt first.
+
+- Cap output length. Ask for structured output and set a maximum token limit.
+
+- Batch non-urgent work. Batch APIs are typically discounted against real-time calls.
+
+- Route by difficulty. Send easy inputs to a cheaper model and escalate only the hard ones.
+
+- Replace the frontier model on narrow tasks. Fine-tune a smaller open-weight model on that one job. In our study a fine-tuned 4B model matched two frontier models on tool calling at about $0.017 per 1,000 requests in GPU time, against $7.61 to $12.87 for the frontier APIs.
+
+- Self-host at volume. Once volume is steady and high, running an open-weight model on your own GPUs can be cheaper than any API. Below a few million requests a month, a cheap API tier often wins.
+
+### Which option fits which workload
+
+- Low volume, many different tasks: prompt trimming, caching and a cheaper API model.
+
+- High volume, one repeated task: a fine-tuned smaller model. See when a smaller model can replace a frontier model.
+
+- Open-ended or fast-changing tasks: keep the frontier model and route only what you can.
+
+### Do not cut quality by accident
+
+Every change above can lower quality without anyone noticing. Before switching, compare old and new on held-out examples from real traffic, with a quality bar set in advance. Our evaluation guide walks through it.
+
+## What is task-specific post-training?
+
+URL: https://www.ithillabs.com/blog/what-is-task-specific-post-training
+
+Task-specific post-training takes a smaller, open-weight language model and trains it further on examples of one narrow job, such as picking the right tool call or turning a document into a fixed JSON format. The goal is a model that does that one job as well as a large general-purpose model, at a fraction of the cost to run.
+
+### How it differs from prompting a frontier model
+
+A frontier model is trained to be good at almost everything. You steer it with a prompt, and you pay for its full size on every request, even when the task only uses a sliver of what it knows.
+
+Post-training moves the task knowledge out of the prompt and into the model's weights. After training, the smaller model already knows your output format, your edge cases and your conventions, so it needs shorter prompts and less compute per request.
+
+### How it relates to fine-tuning and distillation
+
+Post-training is the umbrella term for anything done to a model after pre-training: supervised fine-tuning, preference tuning, reinforcement learning. Task-specific post-training narrows that to one workload.
+
+- Supervised fine-tuning trains on input and correct-output pairs. It is the most common starting point.
+
+- Parameter-efficient methods such as LoRA train a small set of added weights instead of the whole model. That makes training cheaper and lets one base model serve several tasks.
+
+- Distillation uses a larger model's outputs as training labels. It helps when you have inputs but few verified outputs.
+
+### Which tasks it suits
+
+It works best when the task is:
+
+- Narrow and repetitive: the same kind of request, many times a day.
+
+- Structured: the output has a fixed shape, such as a tool call, a label or a JSON record, so quality can be scored automatically.
+
+- Measurable: you can tell a right answer from a wrong one without a human reading every output.
+
+- High volume: enough requests that inference cost matters.
+
+Open-ended writing, broad research and tasks that change every week are poor fits. A smaller model has less general knowledge to fall back on when the input drifts away from what it was trained on.
+
+### What you need to start
+
+- Examples of the task from real traffic, ideally with outputs that were checked or corrected.
+
+- A clear definition of a correct output, including the exact format your application expects.
+
+- A held-out set of examples the model never sees during training, used only for the final comparison.
+
+### The main risk: it only knows what it was shown
+
+A specialized model can score near-perfectly on inputs like its training data and still fail on categories it never saw, or on a slightly different output format. That is why any replacement should be tested on held-out tasks, including unseen categories and the exact production format, before it goes live. We cover how in how to test a smaller model before it replaces your frontier model.
+
+## When can a smaller model replace a frontier model?
+
+URL: https://www.ithillabs.com/blog/small-models-vs-frontier-models
+
+A smaller model can replace a frontier model when the job is narrow, high-volume and has outputs you can score automatically, and when you have enough real examples to train and test on. If the task is open-ended, changes often or runs rarely, keep the frontier model.
+
+### Signs a workload is a good candidate
+
+- One call dominates your model bill. A single prompt that runs thousands of times a day, such as classification, extraction, routing or tool selection, is where savings add up.
+
+- The output has a fixed shape. If your application parses the result as JSON, a function call or a label, correctness can be checked by code.
+
+- You already know what "good" looks like. There is a metric, a validator, or human corrections you trust.
+
+- You have real examples. Logged inputs with accepted or corrected outputs are the raw material for both training and testing.
+
+- The task is stable. The categories, tools and format change rarely, so a trained model stays current.
+
+### Signs it is not
+
+- The task needs broad world knowledge or long multi-step reasoning across topics.
+
+- Outputs are free-form text with no agreed way to score them.
+
+- Volume is low, so the cost of training and evaluation outweighs inference savings.
+
+- The set of categories, tools or rules changes every few weeks.
+
+### Why replace it at all
+
+- Cost. A small model on your own GPU, or a dedicated endpoint, can cost far less per request than a frontier API at high volume. Measure this on your own traffic rather than trusting list prices.
+
+- Latency. Smaller models generate faster, which matters for voice and real-time products.
+
+- Control. Open weights can run where your data lives, and they do not change under you when a provider updates a model.
+
+### What can go wrong
+
+The common failure is a model that looks perfect on familiar inputs and breaks on new ones: a category it never trained on, or a production prompt that differs slightly from the training format. The fix is not a bigger model. It is a test set that includes those cases, and a rule that the smaller model only goes live if it passes. See how to test a smaller model before it replaces your frontier model.
+
+### A practical way to decide
+
+Pick one high-volume call. Pull a few thousand logged examples. Train a candidate, then compare it with your current model on held-out examples for both quality and cost. If it meets your quality bar and costs less, switch that one call. If not, you have lost a sample of logs and gained a clear answer.
+
+## How to test a smaller model before it replaces your frontier model
+
+URL: https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement
+
+Run both models on the same held-out examples from your real traffic, score them against the exact output format your application uses, include categories the smaller model never trained on, and compare cost per request at realistic load. Switch only if the smaller model meets a quality margin you set in advance and costs less.
+
+### 1. Build a held-out set from real traffic
+
+Set aside examples before training starts and never train on them. Draw them from production logs, not from the same synthetic generator or template used for training data. If your traffic comes in conversations or sessions, split by conversation, not by individual turn, so near-duplicates do not leak into the test set.
+
+### 2. Include what the model has not seen
+
+Add a slice of inputs from categories, tools or customers absent from training. A specialized model can be near-perfect on familiar inputs and fail completely on new ones. Report this slice separately so it cannot hide inside an average.
+
+### 3. Score against the production contract
+
+Test with the exact prompt and output schema your application uses in production. A model trained on a slightly different format can produce outputs that look right but fail to parse. Count schema-valid outputs first, then correctness.
+
+### 4. Compare the two models on the same inputs
+
+Run your current frontier model and the candidate on identical examples and compare them pair by pair. Paired comparisons need fewer examples to reach a confident answer than comparing two separate accuracy numbers.
+
+### 5. Decide the margin before you look
+
+Write down what "good enough" means first, for example "no more than 2 percentage points worse than the current model, with 95% confidence". This is a non-inferiority test. Setting the margin after seeing results makes almost any candidate look acceptable.
+
+### 6. Measure cost the way you will run it
+
+Compute cost per 1,000 requests for both models on the held-out inputs. For the frontier model, use actual API charges for your prompts. For the smaller model, measure throughput on the hardware you will use, at realistic load, and note whether the figure covers only GPU time or full operating cost.
+
+### 7. Set a deployment gate, then monitor
+
+Deploy only if the candidate passes the quality margin on every slice you care about and lowers cost. After launch, keep validating outputs and sample them for review. Route inputs that fail validation back to the frontier model while you collect them as new training examples.
+
+### Checklist
+
+- Held-out set drawn from real traffic, split by conversation or session
+
+- Separate slice of unseen categories
+
+- Production prompt and schema, with schema-valid rate reported
+
+- Paired comparison with a pre-set margin
+
+- Cost per 1,000 requests at realistic load, with what it includes stated
+
+- Fallback route and post-launch monitoring
