@@ -1,10 +1,10 @@
-// /audit: Cal.com inline booking embed, plus the analytics events that measure click-to-booking drop-off.
-// The booking link comes from data-cal-link on #booker (set by CAL_LINK in tools/build.py).
+// /audit: Calendly inline booking embed, plus the analytics events that measure click-to-booking drop-off.
+// The booking link comes from data-booking-url on #booker (set by BOOKING_URL in tools/build.py).
 (() => {
   const box = document.getElementById('booker');
   if (!box) return;
-  const link = box.dataset.calLink || '';
-  const ns = box.dataset.calNs || 'ai-spend-audit';
+  const url = box.dataset.bookingUrl || '';
+  const frame = document.getElementById('booking-audit');
   const fallback = document.getElementById('booker-fallback');
   const track = (name, data) => { try { window.va && window.va('event', data ? { name, data } : { name }); } catch (e) { /* analytics must never break booking */ } };
   const showFallback = (reason) => {
@@ -13,31 +13,48 @@
     track('audit_calendar_failed', { reason });
   };
 
-  // Until the real Cal.com link replaces the placeholder, show the email fallback rather than a broken calendar.
-  if (!link || link.indexOf('ITHIL-USERNAME') !== -1) return showFallback('placeholder');
+  // Until the real Calendly link replaces the placeholder, show the email fallback rather than a broken calendar.
+  if (!url || url.indexOf('ITHIL-USERNAME') !== -1 || !frame) return showFallback('placeholder');
 
-  // ---- Cal.com official inline embed snippet (the loader appends embed.js itself, so it loads async) ----
-  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-  Cal("init", ns, { origin: "https://app.cal.com" });
-  Cal.ns[ns]("inline", {
-    elementOrSelector: "#cal-audit",
-    config: { layout: "month_view", theme: "dark" },
-    calLink: link,
-  });
-  Cal.ns[ns]("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#d9ebee" } } });
-  // ---- end of Cal.com snippet ----
+  // Match the site's dark theme. Calendly takes colours as hex without the leading #.
+  const css = getComputedStyle(document.documentElement);
+  const hex = (name, fallbackHex) => {
+    const v = css.getPropertyValue(name).trim().replace('#', '');
+    return /^[0-9a-f]{6}$/i.test(v) ? v : fallbackHex;
+  };
+  const src = url + (url.indexOf('?') === -1 ? '?' : '&') +
+    'hide_gdpr_banner=1&background_color=' + hex('--deep', '0c1b21') +
+    '&text_color=' + hex('--moon', 'd9ebee') + '&primary_color=' + hex('--teal', '8fc0c8');
 
+  // Calendly's official inline widget: load widget.js async, then mount into the frame.
   let ready = false, booked = false;
-  Cal.ns[ns]("on", { action: "linkReady", callback: () => { ready = true; box.classList.add('is-ready'); track('audit_calendar_loaded'); } });
-  Cal.ns[ns]("on", { action: "linkFailed", callback: () => showFallback('link_failed') });
-  // Booking succeeded: record it, then move to the confirmation page so it also counts as a page view
-  // (page views work on every Vercel plan; custom events need Pro).
-  Cal.ns[ns]("on", { action: "bookingSuccessfulV2", callback: () => {
-    if (booked) return;
-    booked = true;
-    track('audit_booking_success');
-    setTimeout(() => { window.location.assign('/audit/booked'); }, 1800);
-  } });
+  const script = document.createElement('script');
+  script.src = 'https://assets.calendly.com/assets/external/widget.js';
+  script.async = true;
+  script.onload = () => {
+    if (!window.Calendly) return showFallback('script_failed');
+    window.Calendly.initInlineWidget({ url: src, parentElement: frame, resize: true });
+  };
+  script.onerror = () => showFallback('script_failed');
+  document.head.appendChild(script);
+
+  // Calendly reports progress with postMessage from its own origin.
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+    if (e.data.event === 'calendly.event_type_viewed' && !ready) {
+      ready = true;
+      box.classList.add('is-ready');
+      track('audit_calendar_loaded');
+    }
+    // Booking succeeded: record it, then move to the confirmation page so it also counts as a page view
+    // (page views work on every Vercel plan; custom events need Pro).
+    if (e.data.event === 'calendly.event_scheduled' && !booked) {
+      booked = true;
+      track('audit_booking_success');
+      setTimeout(() => { window.location.assign('/audit/booked'); }, 1800);
+    }
+  });
+
   // If nothing has loaded after 15 seconds (blocked script, offline), offer email as well as the calendar.
   setTimeout(() => { if (!ready && !booked && fallback && fallback.hidden) { fallback.hidden = false; track('audit_calendar_failed', { reason: 'timeout' }); } }, 15000);
 })();

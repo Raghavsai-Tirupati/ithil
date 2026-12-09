@@ -11,10 +11,9 @@ SITE = "https://www.ithillabs.com"
 PAGES = []  # filled by page(); used for sitemap.xml
 UPDATED = "2026-12-09"
 
-# Cal.com booking link for the free AI spend audit (cal.com/<username>/<event-slug>).
-# While this still contains ITHIL-USERNAME, /audit shows the email fallback instead of a broken calendar.
-CAL_LINK = "ITHIL-USERNAME/ai-spend-audit"
-CAL_NS = "ai-spend-audit"
+# Calendly booking link for the free AI spend audit (https://calendly.com/<username>/<event-slug>).
+# Until the placeholder is replaced, /audit shows an email fallback instead of a calendar.
+BOOKING_URL = "https://calendly.com/ITHIL-USERNAME/ai-spend-audit"
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "alternateName": ["Ithil", "ithillabs"], "url": f"{SITE}/",
        "logo": f"{SITE}/logo.png", "email": "hello@ithillabs.com",
@@ -400,8 +399,8 @@ audit_faq_items = "\n".join(
           <summary>{html.escape(q)}{PLUS}</summary>
           <div><p>{html.escape(a)}</p></div>
         </details>""" for q, a in AUDIT_FAQ)
-if "ITHIL-USERNAME" in CAL_LINK:
-    print("note: CAL_LINK is still the placeholder; /audit will show the email fallback until it is replaced")
+if "ITHIL-USERNAME" in BOOKING_URL:
+    print("note: BOOKING_URL is still the placeholder; /audit will show the email fallback until it is replaced")
 audit = f"""  <main id="main">
     <section class="page-head page-head--glow">
       <div class="wrap">
@@ -486,15 +485,15 @@ audit = f"""  <main id="main">
           <h2>Book your audit call</h2>
           <p class="lede">20 minutes. We’ll ask what the workload does, your monthly volume, the model you use now, and how you judge a good output.</p>
         </div>
-        <div class="booker" id="booker" data-cal-link="{CAL_LINK}" data-cal-ns="{CAL_NS}">
-          <div class="booker__frame" id="cal-audit" role="region" aria-label="Booking calendar"></div>
+        <div class="booker" id="booker" data-booking-url="{BOOKING_URL}">
+          <div class="booker__frame" id="booking-audit" role="region" aria-label="Booking calendar"></div>
           <div class="booker__fallback" id="booker-fallback" hidden>
             <h3>Book by email</h3>
             <p>The calendar isn’t available right now. Email <a class="link" href="mailto:hello@ithillabs.com?subject=AI%20spend%20audit" data-cta="audit-fallback-email">hello@ithillabs.com</a> with two times that work this week and we’ll confirm one.</p>
           </div>
           <noscript><div class="booker__fallback"><h3>Book by email</h3><p>The calendar needs JavaScript. Email <a class="link" href="mailto:hello@ithillabs.com?subject=AI%20spend%20audit">hello@ithillabs.com</a> with two times that work and we’ll confirm one.</p></div></noscript>
         </div>
-        <p class="options__note">Booking runs on Cal.com. See our <a class="link" href="privacy.html">privacy page</a> for what that means.</p>
+        <p class="options__note">Booking runs on Calendly. See our <a class="link" href="privacy.html">privacy page</a> for what that means.</p>
       </div>
     </section>
 
@@ -903,7 +902,7 @@ privacy = f'''  <main id="main">
           <p>When you contact us by email or through the pilot form, we receive what you choose to send: usually your name, work email, company and a description of your workload. When you submit the pilot form, our server passes what you entered to our email provider (Resend), which delivers it to our team’s inbox. The website itself doesn’t keep a copy.</p>
           <p>We use Vercel Web Analytics to count visits, see which pages are read, and count clicks on booking buttons and completed bookings. It doesn’t use cookies and doesn’t identify you personally. This site uses no advertising cookies. Like most websites, our hosting provider (Vercel) also keeps standard server logs, such as IP addresses and the pages requested, to run and secure the site.</p>
           <h2>Booking a call</h2>
-          <p>The calendar on our audit page is provided by Cal.com and loads from their servers. If you book a call, the details you enter (such as your name, email, company and answers to the booking questions) go to Cal.com, which sends them to us and adds the meeting to our calendar. Cal.com handles that information under its own privacy policy.</p>
+          <p>The calendar on our audit page is provided by Calendly and loads from their servers. If you book a call, the details you enter (such as your name, email, company and answers to the booking questions) go to Calendly, which sends them to us and adds the meeting to our calendar. Calendly handles that information under its own privacy policy.</p>
           <h2>How we use it</h2>
           <p>We use what you send to reply to you, understand your workload and scope a pilot. We don’t sell your information or share it with anyone for marketing.</p>
           <h2>Data from pilots</h2>
