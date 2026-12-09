@@ -20,7 +20,8 @@
   <meta name="twitter:title" content="Blog · Ithil Labs">
   <meta name="twitter:description" content="Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.">
   <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
-  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -36,6 +37,10 @@
       "@type": "Organization",
       "@id": "https://www.ithillabs.com/#org",
       "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
       "url": "https://www.ithillabs.com/",
       "logo": "https://www.ithillabs.com/logo.png",
       "email": "hello@ithillabs.com",
@@ -64,18 +69,48 @@
           {
             "@type": "ListItem",
             "position": 1,
+            "url": "https://www.ithillabs.com/blog/fine-tuning-vs-rag",
+            "name": "Fine-tuning vs RAG: which does your task need?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://www.ithillabs.com/blog/cost-to-fine-tune-a-small-language-model",
+            "name": "How much does it cost to fine-tune a small language model?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://www.ithillabs.com/blog/lora-vs-full-fine-tuning",
+            "name": "LoRA vs full fine-tuning: which should you use?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://www.ithillabs.com/blog/what-is-llm-distillation",
+            "name": "What is LLM distillation?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://www.ithillabs.com/blog/how-to-reduce-llm-inference-costs",
+            "name": "How to reduce LLM inference costs"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
             "url": "https://www.ithillabs.com/blog/what-is-task-specific-post-training",
             "name": "What is task-specific post-training?"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 7,
             "url": "https://www.ithillabs.com/blog/small-models-vs-frontier-models",
             "name": "When can a smaller model replace a frontier model?"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 8,
             "url": "https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement",
             "name": "How to test a smaller model before it replaces your frontier model"
           }
@@ -113,6 +148,46 @@
     <section class="section">
       <div class="wrap">
         <ol class="entries">
+          <li>
+            <span class="when">December 8, 2026</span>
+            <div>
+              <h2><a href="/blog/fine-tuning-vs-rag">Fine-tuning vs RAG: which does your task need?</a></h2>
+              <p>Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.</p>
+              <a class="read" href="/blog/fine-tuning-vs-rag" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 8, 2026</span>
+            <div>
+              <h2><a href="/blog/cost-to-fine-tune-a-small-language-model">How much does it cost to fine-tune a small language model?</a></h2>
+              <p>Fine-tuning a 4B open-weight model with LoRA cost us $3.09 in GPU time. What drives fine-tuning cost, the costs beyond the GPU, and when it pays back against an API.</p>
+              <a class="read" href="/blog/cost-to-fine-tune-a-small-language-model" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 8, 2026</span>
+            <div>
+              <h2><a href="/blog/lora-vs-full-fine-tuning">LoRA vs full fine-tuning: which should you use?</a></h2>
+              <p>LoRA trains a small adapter instead of every weight. How LoRA compares with full fine-tuning on cost, memory, quality and serving, and when each is the right choice.</p>
+              <a class="read" href="/blog/lora-vs-full-fine-tuning" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 8, 2026</span>
+            <div>
+              <h2><a href="/blog/what-is-llm-distillation">What is LLM distillation?</a></h2>
+              <p>LLM distillation trains a smaller student model on a larger teacher model's outputs, so it can do one task at similar quality for less. How it works, when it fits, and its limits.</p>
+              <a class="read" href="/blog/what-is-llm-distillation" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 8, 2026</span>
+            <div>
+              <h2><a href="/blog/how-to-reduce-llm-inference-costs">How to reduce LLM inference costs</a></h2>
+              <p>Seven ways to cut LLM API and inference costs, from prompt caching and batching to replacing a frontier model with a fine-tuned smaller one, and which fits which workload.</p>
+              <a class="read" href="/blog/how-to-reduce-llm-inference-costs" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
           <li>
             <span class="when">December 7, 2026</span>
             <div>

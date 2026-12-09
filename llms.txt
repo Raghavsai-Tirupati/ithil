@@ -4,6 +4,8 @@
 
 Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodia, Amritaraj Nair and Raghavsai Tirupati. It is currently taking pilot partners.
 
+Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
+
 ## Pages
 
 - [Home](https://www.ithillabs.com/): what Ithil Labs does and how it works
@@ -24,6 +26,11 @@ Ithil Labs is a team of three engineers from Texas A&M University: Shivam Kanodi
 - [Blog](https://www.ithillabs.com/blog): practical guides on post-training and replacing frontier models
 - [What is task-specific post-training?](https://www.ithillabs.com/blog/what-is-task-specific-post-training): definition, how it differs from prompting, fine-tuning and distillation, and which tasks it suits
 - [When can a smaller model replace a frontier model?](https://www.ithillabs.com/blog/small-models-vs-frontier-models): checklist for deciding whether a workload is a good candidate
+- [Fine-tuning vs RAG: which does your task need?](https://www.ithillabs.com/blog/fine-tuning-vs-rag): fine-tuning teaches behaviour, retrieval supplies facts; when to use each or both
+- [How much does it cost to fine-tune a small language model?](https://www.ithillabs.com/blog/cost-to-fine-tune-a-small-language-model): $3.09 for a 4B LoRA run, the costs beyond the GPU, and when it pays back
+- [LoRA vs full fine-tuning](https://www.ithillabs.com/blog/lora-vs-full-fine-tuning): cost, memory, quality and serving compared
+- [What is LLM distillation?](https://www.ithillabs.com/blog/what-is-llm-distillation): training a smaller student model on a larger teacher's outputs
+- [How to reduce LLM inference costs](https://www.ithillabs.com/blog/how-to-reduce-llm-inference-costs): seven ways, from prompt caching to replacing a frontier model on narrow tasks
 - [How to test a smaller model before it replaces your frontier model](https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement): step-by-step evaluation plan covering held-out data, output format, paired comparison and cost
 
 ## Facts

@@ -1,0 +1,29 @@
+<h2>What each method does</h2>
+<p><strong>Full fine-tuning</strong> updates every weight in the model. <strong>LoRA</strong> (low-rank adaptation) freezes the original weights and trains a small set of added matrices, called an adapter, that is typically well under 1% of the model's size.</p>
+
+<h2>LoRA vs full fine-tuning at a glance</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th></th><th>LoRA</th><th>Full fine-tuning</th></tr></thead>
+  <tbody>
+    <tr><td>Memory to train</td><td>Low: one GPU for small models</td><td>High: weights, gradients and optimizer state for every parameter</td></tr>
+    <tr><td>Training cost</td><td>Low</td><td>Several times higher</td></tr>
+    <tr><td>Output file</td><td>Small adapter (megabytes)</td><td>A full copy of the model (gigabytes)</td></tr>
+    <tr><td>Many tasks, one base</td><td>Yes: swap adapters on one base model</td><td>One full model per task</td></tr>
+    <tr><td>Quality on narrow tasks</td><td>Usually close to full fine-tuning</td><td>Can be slightly higher, especially on large shifts</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>When LoRA is enough</h2>
+<p>For narrow, structured tasks such as classification, extraction, routing and tool calling, LoRA is usually the right first choice. In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>, a LoRA adapter on Qwen3-4B reached 95.7% on unseen tools, level with the frontier models we tested, for $3.09 of training compute.</p>
+
+<h2>When to consider full fine-tuning</h2>
+<ul>
+  <li>The task is far from anything the base model saw, such as a new language or a very unusual format, and LoRA plateaus below your quality bar.</li>
+  <li>You serve one task at very high volume and want to merge every last point of quality into the weights.</li>
+  <li>You have the GPU memory and data to justify it.</li>
+</ul>
+
+<h2>What neither can do</h2>
+<p>Neither method teaches facts the training data does not contain. A LoRA or fully fine-tuned model can still fail on categories held out of training. If the task needs knowledge that changes or is too large to memorise, add retrieval. See <a href="/blog/fine-tuning-vs-rag">fine-tuning vs RAG</a>.</p>

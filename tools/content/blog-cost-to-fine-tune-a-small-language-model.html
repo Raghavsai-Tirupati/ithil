@@ -1,0 +1,22 @@
+<h2>What we actually paid</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>, fine-tuning Qwen3-4B with LoRA on 6,390 examples took 42 minutes on one H100 GPU and cost $3.09. All 21 adapters in the study, including every ablation and seed, cost $44.63 in GPU time. The resulting model scored 95.7% on tools it never saw in training.</p>
+
+<h2>The real cost is everything around the GPU</h2>
+<p>Training compute is usually the smallest line. The larger costs are:</p>
+<ul>
+  <li><strong>Data.</strong> Collecting, cleaning and checking examples of the task. Logged traffic from your current model is the cheapest source.</li>
+  <li><strong>Evaluation.</strong> Building a held-out test set and running both the current model and the candidate on it.</li>
+  <li><strong>Iteration.</strong> Several training runs to choose data size, learning rate and checkpoint.</li>
+  <li><strong>Serving.</strong> A GPU or dedicated endpoint to run the model, and the engineering to keep it up.</li>
+</ul>
+
+<h2>What drives training cost</h2>
+<ul>
+  <li><strong>Model size.</strong> A 4B model trains on one GPU in under an hour; a 70B model needs several GPUs and much longer.</li>
+  <li><strong>Method.</strong> LoRA trains a small set of added weights and is far cheaper than full fine-tuning. See <a href="/blog/lora-vs-full-fine-tuning">LoRA vs full fine-tuning</a>.</li>
+  <li><strong>Data size.</strong> Cost grows roughly with the number of training tokens. Narrow tasks often need hundreds to a few thousand examples, not millions.</li>
+  <li><strong>GPU price.</strong> Cloud H100 rental prices vary several-fold between providers.</li>
+</ul>
+
+<h2>Does it pay back?</h2>
+<p>It depends on volume and on what you compare against. In our study, raw GPU time for the fine-tuned model came to about $0.017 per 1,000 requests at full load, against $7.61 to $12.87 for the two frontier models we tested. That projects to roughly $6,000 to $11,000 saved a month at 1 million requests. Against the cheapest small API models, self-hosting did not pay off below several million requests a month, because fixed serving costs dominate. Work it out on your own traffic.</p>

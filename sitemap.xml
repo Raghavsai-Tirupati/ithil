@@ -1,17 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.ithillabs.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/pilots</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/team</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/faq</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/guide-replace-frontier-model</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/request</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/privacy</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/research</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/blog/what-is-task-specific-post-training</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/blog/small-models-vs-frontier-models</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://www.ithillabs.com/blog</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.ithillabs.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/pilots</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/team</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/faq</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/guide-replace-frontier-model</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/request</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/privacy</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/research</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/fine-tuning-vs-rag</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/cost-to-fine-tune-a-small-language-model</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/lora-vs-full-fine-tuning</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/what-is-llm-distillation</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/how-to-reduce-llm-inference-costs</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/what-is-task-specific-post-training</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/small-models-vs-frontier-models</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://www.ithillabs.com/blog</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

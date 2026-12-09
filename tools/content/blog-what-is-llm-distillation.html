@@ -1,0 +1,25 @@
+<h2>How distillation works</h2>
+<ol>
+  <li><strong>Collect inputs.</strong> Real requests from your workload, or a representative sample.</li>
+  <li><strong>Label them with the teacher.</strong> Run the large model on those inputs and keep its outputs. If you already run a frontier model in production, your logs are this dataset.</li>
+  <li><strong>Filter.</strong> Drop outputs that fail validation or that humans corrected, so the student does not learn the teacher's mistakes.</li>
+  <li><strong>Train the student.</strong> Fine-tune a smaller open-weight model on the input and output pairs, often with LoRA.</li>
+  <li><strong>Test on held-out data.</strong> Compare student and teacher on examples neither trained on, for quality and cost.</li>
+</ol>
+
+<h2>Distillation vs fine-tuning</h2>
+<p>Distillation is a kind of fine-tuning. The difference is where the labels come from: in plain fine-tuning they come from humans or ground truth; in distillation they come from a larger model. Many projects mix both, using human-checked outputs where they exist and teacher outputs to fill the gaps.</p>
+
+<h2>When distillation is a good fit</h2>
+<ul>
+  <li>A frontier model already does the job well, and you want the same quality cheaper.</li>
+  <li>The task is narrow and repeated, so a small model can learn it.</li>
+  <li>You have plenty of inputs but few human-verified outputs.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li><strong>The student inherits the teacher's errors.</strong> Filter and validate the labels.</li>
+  <li><strong>Check the provider's terms.</strong> Some API terms restrict using outputs to train competing models. Read them for your use case.</li>
+  <li><strong>The student only knows its training distribution.</strong> Test on categories it has not seen; <a href="/research/what-narrow-fine-tuning-cannot-teach">our research</a> shows how sharply a narrow model can fail outside it.</li>
+</ul>
