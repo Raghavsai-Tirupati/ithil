@@ -18,6 +18,7 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 - [FAQ](https://www.ithillabs.com/faq): common questions about replacing frontier models with fine-tuned smaller models
 - [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model): checklist, when not to, and how to test before switching
 - [Start a pilot](https://www.ithillabs.com/request): contact form and email
+- [Glossary](https://www.ithillabs.com/glossary): plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding and LLM cost per 1,000 requests
 
 ## Research
 
@@ -28,6 +29,14 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 ## Blog
 
 - [Blog](https://www.ithillabs.com/blog): practical guides on post-training and replacing frontier models
+- [Alternatives to the OpenAI API for high-volume tasks](https://www.ithillabs.com/blog/alternatives-to-openai-api): Six alternatives to the OpenAI API: other providers, cheaper tiers, hosted or self-hosted open-weight models, fine-tuned small models. Costs, fit and limits.
+- [How to cut OpenAI, Anthropic and Gemini API costs](https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs): Seven ways to cut OpenAI, Anthropic and Gemini API bills, from shorter prompts and caching to a fine-tuned small model, ordered by effort with a modeled saving.
+- [Open-weight models vs closed APIs: how to choose](https://www.ithillabs.com/blog/open-weight-vs-closed-models): Open-weight models publish their weights; closed models sit behind an API. How they differ on control, cost shape, accuracy and license, and a way to choose.
+- [What an LLM costs per 1,000 requests](https://www.ithillabs.com/blog/llm-cost-per-1000-requests): How to work out LLM cost per 1,000 requests from token counts, with measured figures: $7.61 to $12.87 on two frontier APIs and about $0.017 for a 4B model.
+- [Which small language model is best for function calling?](https://www.ithillabs.com/blog/small-language-model-for-function-calling): We fine-tuned five Qwen3 sizes for tool calling and scored them on 3,000 held-out turns. Qwen3-4B was the smallest strong one. How to test other families.
+- [Is fine-tuning an LLM worth it?](https://www.ithillabs.com/blog/is-fine-tuning-worth-it): Fine-tuning pays off for one narrow task at high volume with a stable format. Where it paid off in our tests, where it failed, and a seven-step way to decide.
+- [How to choose an LLM fine-tuning company](https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company): Four kinds of fine-tuning providers and an eight-point buyer checklist: held-out test on your data, weight ownership, license, support after training, pricing.
+- [How startups cut LLM costs without losing quality](https://www.ithillabs.com/blog/how-startups-cut-llm-costs): An eight-step order for cutting LLM spend: trim prompts, cache, batch, try cheaper tiers, then fine-tune a small model for one high-volume task. Test first.
 - [What is an AI spend audit?](https://www.ithillabs.com/blog/what-is-an-ai-spend-audit): what an audit covers, how to run one yourself, and how to read the result
 - [Self-hosted LLM vs API: where is the break-even?](https://www.ithillabs.com/blog/self-hosted-llm-vs-api-cost): measured per-request costs, a modeled comparison at 1 million requests a month, and what moves the break-even
 - [Prompt engineering vs fine-tuning: when is a better prompt not enough?](https://www.ithillabs.com/blog/prompt-engineering-vs-fine-tuning): fine-tuning beat the best of four prompts by 28.1 points on unseen tools on the same 4B model; when to keep prompting

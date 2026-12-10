@@ -9,6 +9,7 @@ ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__
 HERE = pathlib.Path(__file__).parent
 SITE = "https://www.ithillabs.com"
 PAGES = []  # filled by page(); used for sitemap.xml
+LASTMOD = {}  # path -> date for pages that carry their own date (articles)
 UPDATED = "2026-12-09"
 
 # Calendly booking link for the free AI spend audit (https://calendly.com/<username>/<event-slug>).
@@ -22,7 +23,8 @@ ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "al
        "address": {"@type": "PostalAddress", "addressLocality": "College Station", "addressRegion": "TX", "addressCountry": "US"},
        "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "hello@ithillabs.com", "url": f"{SITE}/audit"},
        "knowsAbout": ["language model post-training", "LLM fine-tuning", "model distillation",
-                      "open-weight language models", "LLM evaluation", "AI automation", "inference cost reduction"]}
+                      "open-weight language models", "LLM evaluation", "AI automation", "inference cost reduction",
+                      "small language models", "LoRA", "function calling", "structured output", "LLM API cost reduction"]}
 
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 CHECK = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -76,6 +78,7 @@ FOOTER = '''  <footer class="site-footer">
           <h2>Resources</h2>
           <ul>
             <li><a href="ai-spend-calculator.html">AI spend calculator</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
             <li><a href="/research">Research</a></li>
             <li><a href="/blog">Blog</a></li>
             <li><a href="faq.html">FAQ</a></li>
@@ -683,6 +686,73 @@ page("ai-spend-calculator.html", f"{calc_title} · Ithil Labs", calc_desc, calc_
     {"@type": "FAQPage", "url": f"{SITE}/ai-spend-calculator", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CALC_FAQ]}])
 
+# ================================================================= GLOSSARY
+# Plain definitions answer engines can quote. Each term links to the page that goes deeper.
+GLOSSARY = [
+    ("AI spend audit", "A check of what one AI workload costs and whether a cheaper model can do it at the same quality. It ends with an accuracy comparison on held-out examples and a modeled monthly saving.", "/blog/what-is-an-ai-spend-audit"),
+    ("Small language model", "A language model with a few billion parameters or fewer, small enough to train and serve on a single GPU. On one narrow task a fine-tuned small model can come close to much larger models; test it on your own held-out examples. On broad tasks it usually cannot.", "/blog/how-small-can-a-fine-tuned-model-be"),
+    ("Frontier model", "The largest general-purpose models from providers such as OpenAI, Anthropic and Google, usually reached through a paid API and billed per token.", "/blog/small-models-vs-frontier-models"),
+    ("Open-weight model", "A model whose trained weights are published, so anyone can download, fine-tune and run it under the terms of its license. Qwen, Llama, Mistral and Gemma are open-weight families.", "/blog/open-weight-vs-closed-models"),
+    ("Fine-tuning", "Further training of an existing model on examples of one task so it does that task better or more cheaply. It changes the model's weights, unlike prompting.", "/blog/is-fine-tuning-worth-it"),
+    ("Post-training", "Training done to a model after pretraining, such as supervised fine-tuning, preference training and reinforcement learning. Task-specific post-training aims one model at one job.", "/blog/what-is-task-specific-post-training"),
+    ("LoRA", "Low-rank adaptation. A fine-tuning method that trains a small set of added weights while the base model stays frozen, which cuts memory and training cost.", "/blog/lora-vs-full-fine-tuning"),
+    ("Distillation", "Training a smaller model to copy the outputs of a larger one on a task, so the small model can stand in for the large one.", "/blog/what-is-llm-distillation"),
+    ("Function calling", "Also called tool calling. The model decides whether to call a tool and returns the function name and arguments as structured data for software to run.", "/blog/small-language-model-for-function-calling"),
+    ("Structured output", "Model output that must follow a fixed format, usually JSON matching a schema, so other software can read it.", "/blog/constrained-decoding-structured-output"),
+    ("Constrained decoding", "Restricting which tokens a model may produce so its output always fits a grammar or schema. It guarantees the format. The content can still be wrong.", "/blog/constrained-decoding-structured-output"),
+    ("Held-out test set", "Examples kept out of training and used only to score the model. A result on held-out data is the honest estimate of how a model handles new inputs.", "/blog/how-to-evaluate-a-model-replacement"),
+    ("Strict accuracy", "A scoring rule where an answer counts only if every part is right. For a tool call that means the decision to call, the function and every argument.", "/research/fine-tuned-4b-model-vs-frontier-models-tool-calling"),
+    ("Prompt engineering", "Improving results by changing the instructions and examples sent to a model, without training it. Cheaper to try than fine-tuning, and often the right first step.", "/blog/prompt-engineering-vs-fine-tuning"),
+    ("Retrieval-augmented generation (RAG)", "Looking up relevant documents at request time and adding them to the prompt. It suits changing knowledge; fine-tuning suits a repeated behaviour.", "/blog/fine-tuning-vs-rag"),
+    ("Cost per 1,000 requests", "What a model costs to answer a thousand requests of a given size. It makes API pricing and self-served GPU cost comparable.", "/blog/llm-cost-per-1000-requests"),
+    ("Inference cost", "The running cost of using a trained model: API fees, or GPU time and the people and systems that keep it serving.", "/blog/how-to-reduce-llm-inference-costs"),
+]
+
+GLOSSARY_FAQ = [
+    ("What is the difference between a small language model and a frontier model?", "Size and scope. A frontier model is a very large general model reached through an API. A small language model has a few billion parameters and, once fine-tuned, is aimed at one task, where it can be much cheaper to run."),
+    ("Is fine-tuning the same as training a model from scratch?", "No. Fine-tuning starts from a model that is already trained and adjusts it with examples of one task. Training from scratch costs far more and is rarely needed."),
+]
+
+def glossary_page():
+    rows = "\n".join(f'''          <div id="{re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")}">
+            <dt>{t}</dt>
+            <dd>{d} <a class="link" href="{u}">Read more</a></dd>
+          </div>''' for t, d, u in GLOSSARY)
+    main = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>LLM cost and fine-tuning glossary</h1>
+        <p class="lede">Plain definitions of the terms that come up when you compare AI models, cut API spend or fine-tune a small model.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <dl class="termlist">
+{rows}
+        </dl>
+        <div class="faq" style="margin-top:56px">
+{faq_block(GLOSSARY_FAQ)}
+        </div>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+    url = f"{SITE}/glossary"
+    terms = {"@type": "DefinedTermSet", "@id": f"{url}#terms", "name": "LLM cost and fine-tuning glossary", "url": url,
+             "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t, "description": d, "url": f"{SITE}{u}",
+                                 "inDefinedTermSet": f"{url}#terms"} for t, d, u in GLOSSARY]}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Glossary", "item": url}]}
+    faqpage = {"@type": "FAQPage", "url": url, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in GLOSSARY_FAQ]}
+    page("glossary.html", "LLM cost and fine-tuning glossary · Ithil Labs",
+         "Plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding, held-out tests and LLM cost per 1,000 requests.",
+         main, schema=[terms, crumbs, faqpage])
+
+
 # ================================================================= TEAM
 founders = [{"@type": "Person", "name": p["name"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Texas A&M University"},
              "sameAs": [u for _, u in p["links"]], "worksFor": {"@id": f"{SITE}/#org"}} for p in TEAM]
@@ -944,8 +1014,11 @@ def faq_block(items):
               <div><p>{html.escape(a)}</p></div>
             </details>''' for q, a in items)
 
-def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPosting", extra=None, cite=None):
+def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPosting", extra=None, cite=None, related=None):
     path, url = f"{section}/{slug}.html", f"{SITE}/{section}/{slug}"
+    LASTMOD[path] = date
+    related_html = "" if not related else "\n          <h2>Keep reading</h2>\n          <ul class=\"related\">\n" + "\n".join(
+        f'            <li><a class="link" href="{u}">{t}</a></li>' for u, t in related) + "\n          </ul>"
     content = (CONTENT / body).read_text()
     cite_html = f'''
           <h2>Cite this work</h2>
@@ -971,7 +1044,7 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
           <h2>Common questions</h2>
           <div class="faq">
 {faq_block(faq)}
-          </div>{cite_html}
+          </div>{related_html}{cite_html}
         </article>
       </div>
     </section>
@@ -980,7 +1053,7 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
   </main>'''
     article = {"@type": kind, "headline": title, "description": desc, "url": url, "mainEntityOfPage": url,
                "datePublished": date, "dateModified": date, "inLanguage": "en", "image": og_image(f"{section}/{slug}"),
-               "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}, **(extra or {})}
+               "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}, "isPartOf": {"@id": f"{SITE}/#website"}, **(extra or {})}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
         {"@type": "ListItem", "position": 2, "name": section.capitalize(), "item": f"{SITE}/{section}"},
@@ -1073,13 +1146,22 @@ listing("research", "Research",
           summary="A code-book training stage plus a task adapter, tested on notes written outside our own data generator. We’ll publish when the study finishes.")])
 
 BLOG = json.loads((CONTENT / "blog.json").read_text())
-blog_entries = [dict(post("blog", slug, b["title"], b["desc"], b["lede"], b["date"], "", f"blog-{slug}.html", b["faq"]), summary=b["desc"])
+SLUGS = list(BLOG)
+def related_for(slug):
+    """Links at the end of each post: the post's own "related" list if set, else the next three posts,
+    always followed by the main study, so every article links into the evidence."""
+    picks = BLOG[slug].get("related") or [SLUGS[(SLUGS.index(slug) + k) % len(SLUGS)] for k in (1, 2, 3)]
+    out = [(f"/blog/{r}", BLOG[r]["title"]) for r in picks if r in BLOG and r != slug][:3]
+    return out + [("/research/fine-tuned-4b-model-vs-frontier-models-tool-calling", "Study: a fine-tuned 4B model vs frontier models on tool calling")]
+blog_entries = [dict(post("blog", slug, b["title"], b["desc"], b["lede"], b["date"], "", f"blog-{slug}.html", b["faq"],
+                          related=related_for(slug)), summary=b["desc"])
                 for slug, b in BLOG.items()]
 listing("blog", "Blog",
     "Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.",
     blog_entries)
 
-urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{UPDATED}</lastmod></url>" for p in PAGES)
+glossary_page()  # defined above; called here because it needs faq_block()
+urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>" for p in PAGES)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 def text(h):
     h = re.sub(r"<(script|style|svg|figure)\b.*?</\1>", "", h, flags=re.S)

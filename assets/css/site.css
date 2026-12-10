@@ -746,3 +746,14 @@ ol.phases { list-style: none; }
 .callout { margin-top: 56px; padding: 24px 26px; background: var(--deep); border: 1px solid var(--line); border-left: 2px solid var(--moon); border-radius: 0 14px 14px 0; }
 .article .callout p { color: var(--muted); }
 .article .callout p + p { margin-top: 14px; }
+
+/* ---- Related reading (end of articles) and glossary ---- */
+.article ul.related { list-style: none; padding: 0; margin-top: 16px; display: grid; gap: 10px; }
+.article ul.related li { padding-left: 0; list-style: none; }
+.article ul.related li::before { content: none; }
+.termlist { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.termlist > div { display: grid; grid-template-columns: minmax(180px, 1fr) 2.4fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.termlist dt { font-family: "Instrument Serif", serif; font-size: 1.35rem; color: var(--moon); }
+.termlist dd { margin: 0; color: var(--muted); }
+.termlist dd a { white-space: nowrap; }
+@media (max-width: 720px) { .termlist > div { grid-template-columns: 1fr; gap: 8px; } }

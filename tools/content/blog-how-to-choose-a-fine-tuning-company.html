@@ -1,0 +1,34 @@
+<h2>How do you choose an LLM fine-tuning company?</h2>
+<p>Choose by evidence on your own data. Ask each option to train on your examples, score the result on a held-out set you approve, and tell you who owns the trained weights and what happens after delivery. Price matters, but those four answers decide whether you end up with a model you can use and keep.</p>
+
+<h2>What kinds of providers are there?</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Category</th><th>What it is</th><th>Questions worth asking</th></tr></thead>
+  <tbody>
+    <tr><td>Model-provider fine-tuning APIs</td><td>The company that sells a frontier model offers tuning for its own models.</td><td>Can the tuned model be exported or run elsewhere? What does it cost per request afterward?</td></tr>
+    <tr><td>Managed training platforms</td><td>Software where you upload data and run training jobs, often self-serve.</td><td>Who builds the test set and judges quality? What support comes with it?</td></tr>
+    <tr><td>Consultancies</td><td>Teams that scope, build and hand over a custom AI project.</td><td>Is the result a model you own, or a service you keep paying for? Who maintains it?</td></tr>
+    <tr><td>Specialist teams</td><td>Small groups that fine-tune open-weight models for one repeated task. Ithil Labs is one.</td><td>How many tasks like yours have they finished? What are their negative results?</td></tr>
+  </tbody>
+</table>
+</div>
+<p>These categories overlap, and any one of them can be the right pick. A provider's own tuning API can be a quick way to test the idea if you already use that provider.</p>
+
+<h2>What should be on your buyer checklist?</h2>
+<ol>
+  <li><strong>A held-out test on your data.</strong> Set aside examples the provider never sees during training. Ask for results on those, plus categories the model did not train on.</li>
+  <li><strong>A fair baseline.</strong> The comparison should include your current model with a well-written prompt, plus a cheap alternative such as a classical model. In our own tests, a TF-IDF baseline beat a small fine-tune on one intent task, 91.4% to 83.9%.</li>
+  <li><strong>Who owns the weights.</strong> Get it in the contract: can you download the trained model, and can you run it where you choose?</li>
+  <li><strong>The model license.</strong> Open-weight does not always mean unrestricted. Read the base model's license for your use and your company size.</li>
+  <li><strong>What happens after training.</strong> Ask about retraining when your data changes, regression checks, monitoring for drift, and who answers when quality drops.</li>
+  <li><strong>The shape of the pricing.</strong> Compare a one-time project fee, a recurring fee, per-request charges and a share of savings. Ask for a worked example at your volume.</li>
+  <li><strong>How data is handled.</strong> Ask how your examples will be shared, stored and deleted before any data moves. We agree how examples are shared before any data moves.</li>
+  <li><strong>Honest limits.</strong> A good provider tells you where fine-tuning will not help. We publish ours in <a href="/blog/when-not-to-fine-tune-an-llm">when not to fine-tune an LLM</a>.</li>
+</ol>
+
+<h2>What should a first project look like?</h2>
+<p>Start with one workload and a few hundred past examples. A good first deliverable is an accuracy report against your current model plus a modeled monthly saving, with a go or no-go decision afterward. Ithil's version is the <a href="/audit">AI spend audit</a>, and what it covers is explained in <a href="/blog/what-is-an-ai-spend-audit">what is an AI spend audit</a>. Our <a href="/faq">FAQ</a> and <a href="/pilots">pilots page</a> describe how we work.</p>
+
+<h2>What results should you treat with caution?</h2>
+<p>Be wary of any accuracy number without a test set, savings quoted as fact before production traffic has run, and claims that a small model beats frontier models in general. Ours do not say that. We measured 96.5% strict accuracy on 3,000 held-out tool-calling turns, and our <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">study</a> lists where the approach failed. Use the <a href="/blog/how-to-evaluate-a-model-replacement">evaluation plan</a> to hold any provider, including us, to the same standard.</p>

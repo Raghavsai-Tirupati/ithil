@@ -1,0 +1,39 @@
+<h2>Which small language model is best for function calling?</h2>
+<p>We can only speak for the Qwen3 family, which is what we tested. After fine-tuning, Qwen3-4B was the smallest size that handled both familiar and unfamiliar tools well, scoring 95.7% strict accuracy on tools it never saw. Going up to 8B or 14B added at most 1.2 points, and going down to 1.7B or 0.6B cost about seven points on unseen tools.</p>
+
+<h2>What did we test?</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a> we fine-tuned five Qwen3 sizes with LoRA. We scored each on 3,000 held-out turns from a public benchmark: 1,500 on tools seen in training and 1,500 on tools that were not. Strict scoring means the call decision, the function and every argument must be correct.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Fine-tuned model</th><th class="n">Seen tools</th><th class="n">Unseen tools</th></tr></thead>
+  <tbody>
+    <tr><td>Qwen3-0.6B</td><td class="n">93.6%</td><td class="n">88.9%</td></tr>
+    <tr><td>Qwen3-1.7B</td><td class="n">97.0%</td><td class="n">88.9%</td></tr>
+    <tr class="ours"><td>Qwen3-4B</td><td class="n">97.2%</td><td class="n">95.7%</td></tr>
+    <tr><td>Qwen3-8B</td><td class="n">97.7%</td><td class="n">95.9%</td></tr>
+    <tr><td>Qwen3-14B</td><td class="n">97.9%</td><td class="n">96.9%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The size comparison is covered in more detail in <a href="/blog/how-small-can-a-fine-tuned-model-be">how small can a fine-tuned model be</a>.</p>
+
+<h2>Does fine-tuning matter more than model choice?</h2>
+<p>On this benchmark, yes. The same Qwen3-4B scored 64.6% on seen tools and 54.8% on unseen tools with a minimal prompt. With a tuned prompt it reached 73.6% and 67.7%. After LoRA fine-tuning on 6,400 selected examples it reached 97.2% and 95.7%. Critical transactional failures fell from 10.3% with the tuned prompt to 0.7% after training. The training run cost $3.09 in GPU time (42 minutes on one H100), which excludes data preparation and evaluation.</p>
+<p>On a matched 1,500-turn subset, the fine-tuned 4B model scored 96.1% strict. Two frontier APIs, run once each with minimal reasoning and a single prompt, scored 87.6% and 89.6%. Under lenient scoring, which accepts annotated surface forms, the gap shrank to 96.4% against 95.1% and 95.7%. We read that as roughly equal on this benchmark, and part of the strict gap reflects conventions the small model learned from the training data. It says nothing about frontier models on other tasks.</p>
+
+<h2>What about Llama, Mistral, Gemma and Phi?</h2>
+<p>They exist, they come in small sizes, and they may do better or worse than Qwen3 on your task. We have not tested them, so we will not rank them. Any ranking you read that was measured on someone else's data is a starting list, and the only answer that counts comes from your own examples.</p>
+
+<h2>How do you pick a small model for your own tool calls?</h2>
+<ol>
+  <li><strong>Collect real examples.</strong> Gather past requests with the correct tool call for each. Hundreds is enough to start.</li>
+  <li><strong>Split off a test set first.</strong> Include tools or argument values that never appear in training, because that is where sizes separated in our test.</li>
+  <li><strong>Shortlist two or three candidates.</strong> Pick models from different families and sizes, with licenses that allow your use.</li>
+  <li><strong>Score the prompted baseline.</strong> Run each candidate with a good prompt before any training.</li>
+  <li><strong>Fine-tune and rescore.</strong> Use the same data and recipe for each candidate so the comparison is fair.</li>
+  <li><strong>Check the costly errors.</strong> Count wrong calls that change data or move money separately from harmless misses.</li>
+  <li><strong>Add serving cost.</strong> Pick the smallest model that clears your quality bar. See <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model</a>.</li>
+</ol>
+
+<h2>Where does this not apply?</h2>
+<p>The unseen tools in our test share the style of the benchmark's simulator, so they are not real customer tools. Tasks that need multi-step reasoning, long inputs or constantly changing tool sets may favor larger models or a frontier API. We found the same pattern in <a href="/blog/prompt-engineering-vs-fine-tuning">prompt engineering vs fine-tuning</a>: training helps most on one narrow, repeated task.</p>

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM cost and fine-tuning glossary · Ithil Labs</title>
+  <meta name="description" content="Plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding, held-out tests and LLM cost per 1,000 requests.">
+  <link rel="canonical" href="https://www.ithillabs.com/glossary">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/glossary">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="LLM cost and fine-tuning glossary · Ithil Labs">
+  <meta property="og:description" content="Plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding, held-out tests and LLM cost per 1,000 requests.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="LLM cost and fine-tuning glossary · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LLM cost and fine-tuning glossary · Ithil Labs">
+  <meta name="twitter:description" content="Plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding, held-out tests and LLM cost per 1,000 requests.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://www.ithillabs.com/glossary#terms",
+      "name": "LLM cost and fine-tuning glossary",
+      "url": "https://www.ithillabs.com/glossary",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "AI spend audit",
+          "description": "A check of what one AI workload costs and whether a cheaper model can do it at the same quality. It ends with an accuracy comparison on held-out examples and a modeled monthly saving.",
+          "url": "https://www.ithillabs.com/blog/what-is-an-ai-spend-audit",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Small language model",
+          "description": "A language model with a few billion parameters or fewer, small enough to train and serve on a single GPU. On one narrow task a fine-tuned small model can come close to much larger models; test it on your own held-out examples. On broad tasks it usually cannot.",
+          "url": "https://www.ithillabs.com/blog/how-small-can-a-fine-tuned-model-be",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Frontier model",
+          "description": "The largest general-purpose models from providers such as OpenAI, Anthropic and Google, usually reached through a paid API and billed per token.",
+          "url": "https://www.ithillabs.com/blog/small-models-vs-frontier-models",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Open-weight model",
+          "description": "A model whose trained weights are published, so anyone can download, fine-tune and run it under the terms of its license. Qwen, Llama, Mistral and Gemma are open-weight families.",
+          "url": "https://www.ithillabs.com/blog/open-weight-vs-closed-models",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Fine-tuning",
+          "description": "Further training of an existing model on examples of one task so it does that task better or more cheaply. It changes the model's weights, unlike prompting.",
+          "url": "https://www.ithillabs.com/blog/is-fine-tuning-worth-it",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Post-training",
+          "description": "Training done to a model after pretraining, such as supervised fine-tuning, preference training and reinforcement learning. Task-specific post-training aims one model at one job.",
+          "url": "https://www.ithillabs.com/blog/what-is-task-specific-post-training",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "LoRA",
+          "description": "Low-rank adaptation. A fine-tuning method that trains a small set of added weights while the base model stays frozen, which cuts memory and training cost.",
+          "url": "https://www.ithillabs.com/blog/lora-vs-full-fine-tuning",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Distillation",
+          "description": "Training a smaller model to copy the outputs of a larger one on a task, so the small model can stand in for the large one.",
+          "url": "https://www.ithillabs.com/blog/what-is-llm-distillation",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Function calling",
+          "description": "Also called tool calling. The model decides whether to call a tool and returns the function name and arguments as structured data for software to run.",
+          "url": "https://www.ithillabs.com/blog/small-language-model-for-function-calling",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Structured output",
+          "description": "Model output that must follow a fixed format, usually JSON matching a schema, so other software can read it.",
+          "url": "https://www.ithillabs.com/blog/constrained-decoding-structured-output",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Constrained decoding",
+          "description": "Restricting which tokens a model may produce so its output always fits a grammar or schema. It guarantees the format. The content can still be wrong.",
+          "url": "https://www.ithillabs.com/blog/constrained-decoding-structured-output",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Held-out test set",
+          "description": "Examples kept out of training and used only to score the model. A result on held-out data is the honest estimate of how a model handles new inputs.",
+          "url": "https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Strict accuracy",
+          "description": "A scoring rule where an answer counts only if every part is right. For a tool call that means the decision to call, the function and every argument.",
+          "url": "https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Prompt engineering",
+          "description": "Improving results by changing the instructions and examples sent to a model, without training it. Cheaper to try than fine-tuning, and often the right first step.",
+          "url": "https://www.ithillabs.com/blog/prompt-engineering-vs-fine-tuning",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Retrieval-augmented generation (RAG)",
+          "description": "Looking up relevant documents at request time and adding them to the prompt. It suits changing knowledge; fine-tuning suits a repeated behaviour.",
+          "url": "https://www.ithillabs.com/blog/fine-tuning-vs-rag",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Cost per 1,000 requests",
+          "description": "What a model costs to answer a thousand requests of a given size. It makes API pricing and self-served GPU cost comparable.",
+          "url": "https://www.ithillabs.com/blog/llm-cost-per-1000-requests",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Inference cost",
+          "description": "The running cost of using a trained model: API fees, or GPU time and the people and systems that keep it serving.",
+          "url": "https://www.ithillabs.com/blog/how-to-reduce-llm-inference-costs",
+          "inDefinedTermSet": "https://www.ithillabs.com/glossary#terms"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Glossary",
+          "item": "https://www.ithillabs.com/glossary"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/glossary",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a small language model and a frontier model?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Size and scope. A frontier model is a very large general model reached through an API. A small language model has a few billion parameters and, once fine-tuned, is aimed at one task, where it can be much cheaper to run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is fine-tuning the same as training a model from scratch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Fine-tuning starts from a model that is already trained and adjusts it with examples of one task. Training from scratch costs far more and is rarely needed."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>LLM cost and fine-tuning glossary</h1>
+        <p class="lede">Plain definitions of the terms that come up when you compare AI models, cut API spend or fine-tune a small model.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <dl class="termlist">
+          <div id="ai-spend-audit">
+            <dt>AI spend audit</dt>
+            <dd>A check of what one AI workload costs and whether a cheaper model can do it at the same quality. It ends with an accuracy comparison on held-out examples and a modeled monthly saving. <a class="link" href="/blog/what-is-an-ai-spend-audit">Read more</a></dd>
+          </div>
+          <div id="small-language-model">
+            <dt>Small language model</dt>
+            <dd>A language model with a few billion parameters or fewer, small enough to train and serve on a single GPU. On one narrow task a fine-tuned small model can come close to much larger models; test it on your own held-out examples. On broad tasks it usually cannot. <a class="link" href="/blog/how-small-can-a-fine-tuned-model-be">Read more</a></dd>
+          </div>
+          <div id="frontier-model">
+            <dt>Frontier model</dt>
+            <dd>The largest general-purpose models from providers such as OpenAI, Anthropic and Google, usually reached through a paid API and billed per token. <a class="link" href="/blog/small-models-vs-frontier-models">Read more</a></dd>
+          </div>
+          <div id="open-weight-model">
+            <dt>Open-weight model</dt>
+            <dd>A model whose trained weights are published, so anyone can download, fine-tune and run it under the terms of its license. Qwen, Llama, Mistral and Gemma are open-weight families. <a class="link" href="/blog/open-weight-vs-closed-models">Read more</a></dd>
+          </div>
+          <div id="fine-tuning">
+            <dt>Fine-tuning</dt>
+            <dd>Further training of an existing model on examples of one task so it does that task better or more cheaply. It changes the model's weights, unlike prompting. <a class="link" href="/blog/is-fine-tuning-worth-it">Read more</a></dd>
+          </div>
+          <div id="post-training">
+            <dt>Post-training</dt>
+            <dd>Training done to a model after pretraining, such as supervised fine-tuning, preference training and reinforcement learning. Task-specific post-training aims one model at one job. <a class="link" href="/blog/what-is-task-specific-post-training">Read more</a></dd>
+          </div>
+          <div id="lora">
+            <dt>LoRA</dt>
+            <dd>Low-rank adaptation. A fine-tuning method that trains a small set of added weights while the base model stays frozen, which cuts memory and training cost. <a class="link" href="/blog/lora-vs-full-fine-tuning">Read more</a></dd>
+          </div>
+          <div id="distillation">
+            <dt>Distillation</dt>
+            <dd>Training a smaller model to copy the outputs of a larger one on a task, so the small model can stand in for the large one. <a class="link" href="/blog/what-is-llm-distillation">Read more</a></dd>
+          </div>
+          <div id="function-calling">
+            <dt>Function calling</dt>
+            <dd>Also called tool calling. The model decides whether to call a tool and returns the function name and arguments as structured data for software to run. <a class="link" href="/blog/small-language-model-for-function-calling">Read more</a></dd>
+          </div>
+          <div id="structured-output">
+            <dt>Structured output</dt>
+            <dd>Model output that must follow a fixed format, usually JSON matching a schema, so other software can read it. <a class="link" href="/blog/constrained-decoding-structured-output">Read more</a></dd>
+          </div>
+          <div id="constrained-decoding">
+            <dt>Constrained decoding</dt>
+            <dd>Restricting which tokens a model may produce so its output always fits a grammar or schema. It guarantees the format. The content can still be wrong. <a class="link" href="/blog/constrained-decoding-structured-output">Read more</a></dd>
+          </div>
+          <div id="held-out-test-set">
+            <dt>Held-out test set</dt>
+            <dd>Examples kept out of training and used only to score the model. A result on held-out data is the honest estimate of how a model handles new inputs. <a class="link" href="/blog/how-to-evaluate-a-model-replacement">Read more</a></dd>
+          </div>
+          <div id="strict-accuracy">
+            <dt>Strict accuracy</dt>
+            <dd>A scoring rule where an answer counts only if every part is right. For a tool call that means the decision to call, the function and every argument. <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Read more</a></dd>
+          </div>
+          <div id="prompt-engineering">
+            <dt>Prompt engineering</dt>
+            <dd>Improving results by changing the instructions and examples sent to a model, without training it. Cheaper to try than fine-tuning, and often the right first step. <a class="link" href="/blog/prompt-engineering-vs-fine-tuning">Read more</a></dd>
+          </div>
+          <div id="retrieval-augmented-generation-rag">
+            <dt>Retrieval-augmented generation (RAG)</dt>
+            <dd>Looking up relevant documents at request time and adding them to the prompt. It suits changing knowledge; fine-tuning suits a repeated behaviour. <a class="link" href="/blog/fine-tuning-vs-rag">Read more</a></dd>
+          </div>
+          <div id="cost-per-1-000-requests">
+            <dt>Cost per 1,000 requests</dt>
+            <dd>What a model costs to answer a thousand requests of a given size. It makes API pricing and self-served GPU cost comparable. <a class="link" href="/blog/llm-cost-per-1000-requests">Read more</a></dd>
+          </div>
+          <div id="inference-cost">
+            <dt>Inference cost</dt>
+            <dd>The running cost of using a trained model: API fees, or GPU time and the people and systems that keep it serving. <a class="link" href="/blog/how-to-reduce-llm-inference-costs">Read more</a></dd>
+          </div>
+        </dl>
+        <div class="faq" style="margin-top:56px">
+            <details>
+              <summary>What is the difference between a small language model and a frontier model?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Size and scope. A frontier model is a very large general model reached through an API. A small language model has a few billion parameters and, once fine-tuned, is aimed at one task, where it can be much cheaper to run.</p></div>
+            </details>
+            <details>
+              <summary>Is fine-tuning the same as training a model from scratch?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>No. Fine-tuning starts from a model that is already trained and adjusts it with examples of one task. Training from scratch costs far more and is rarely needed.</p></div>
+            </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

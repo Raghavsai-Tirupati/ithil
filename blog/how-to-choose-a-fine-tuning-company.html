@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to choose an LLM fine-tuning company · Ithil Labs</title>
+  <meta name="description" content="Four kinds of fine-tuning providers and an eight-point buyer checklist: held-out test on your data, weight ownership, license, support after training, pricing.">
+  <link rel="canonical" href="https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="How to choose an LLM fine-tuning company · Ithil Labs">
+  <meta property="og:description" content="Four kinds of fine-tuning providers and an eight-point buyer checklist: held-out test on your data, weight ownership, license, support after training, pricing.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="How to choose an LLM fine-tuning company · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to choose an LLM fine-tuning company · Ithil Labs">
+  <meta name="twitter:description" content="Four kinds of fine-tuning providers and an eight-point buyer checklist: held-out test on your data, weight ownership, license, support after training, pricing.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to choose an LLM fine-tuning company",
+      "description": "Four kinds of fine-tuning providers and an eight-point buyer checklist: held-out test on your data, weight ownership, license, support after training, pricing.",
+      "url": "https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company",
+      "mainEntityOfPage": "https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en",
+      "image": "https://www.ithillabs.com/assets/img/og.jpg",
+      "author": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "isPartOf": {
+        "@id": "https://www.ithillabs.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ithillabs.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to choose an LLM fine-tuning company",
+          "item": "https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What types of LLM fine-tuning providers are there?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four broad kinds: model-provider fine-tuning APIs, managed training platforms, consultancies, and specialist teams that fine-tune open-weight models for one repeated task. Ithil Labs is a specialist team."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I ask a fine-tuning company before signing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for a held-out test on your data, who owns the trained weights, the base model's license, what happens after training (retraining, monitoring, support) and the shape of the pricing with a worked example at your volume."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check a fine-tuning company's accuracy claims?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask for scores on examples that were never used in training, a fair baseline such as your current model with a good prompt, and the cases where fine-tuning failed. A claim with no test set cannot be checked."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="small"><a class="link" href="/blog">Blog</a></p>
+        <h1 style="max-width:20ch;margin-top:18px">How to choose an LLM fine-tuning company</h1>
+        <p class="lede">Choose by evidence on your own data. Ask each provider to train on your examples, score the result on a held-out set you approve, and tell you who owns the weights and what happens after delivery.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+<h2>How do you choose an LLM fine-tuning company?</h2>
+<p>Choose by evidence on your own data. Ask each option to train on your examples, score the result on a held-out set you approve, and tell you who owns the trained weights and what happens after delivery. Price matters, but those four answers decide whether you end up with a model you can use and keep.</p>
+
+<h2>What kinds of providers are there?</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Category</th><th>What it is</th><th>Questions worth asking</th></tr></thead>
+  <tbody>
+    <tr><td>Model-provider fine-tuning APIs</td><td>The company that sells a frontier model offers tuning for its own models.</td><td>Can the tuned model be exported or run elsewhere? What does it cost per request afterward?</td></tr>
+    <tr><td>Managed training platforms</td><td>Software where you upload data and run training jobs, often self-serve.</td><td>Who builds the test set and judges quality? What support comes with it?</td></tr>
+    <tr><td>Consultancies</td><td>Teams that scope, build and hand over a custom AI project.</td><td>Is the result a model you own, or a service you keep paying for? Who maintains it?</td></tr>
+    <tr><td>Specialist teams</td><td>Small groups that fine-tune open-weight models for one repeated task. Ithil Labs is one.</td><td>How many tasks like yours have they finished? What are their negative results?</td></tr>
+  </tbody>
+</table>
+</div>
+<p>These categories overlap, and any one of them can be the right pick. A provider's own tuning API can be a quick way to test the idea if you already use that provider.</p>
+
+<h2>What should be on your buyer checklist?</h2>
+<ol>
+  <li><strong>A held-out test on your data.</strong> Set aside examples the provider never sees during training. Ask for results on those, plus categories the model did not train on.</li>
+  <li><strong>A fair baseline.</strong> The comparison should include your current model with a well-written prompt, plus a cheap alternative such as a classical model. In our own tests, a TF-IDF baseline beat a small fine-tune on one intent task, 91.4% to 83.9%.</li>
+  <li><strong>Who owns the weights.</strong> Get it in the contract: can you download the trained model, and can you run it where you choose?</li>
+  <li><strong>The model license.</strong> Open-weight does not always mean unrestricted. Read the base model's license for your use and your company size.</li>
+  <li><strong>What happens after training.</strong> Ask about retraining when your data changes, regression checks, monitoring for drift, and who answers when quality drops.</li>
+  <li><strong>The shape of the pricing.</strong> Compare a one-time project fee, a recurring fee, per-request charges and a share of savings. Ask for a worked example at your volume.</li>
+  <li><strong>How data is handled.</strong> Ask how your examples will be shared, stored and deleted before any data moves. We agree how examples are shared before any data moves.</li>
+  <li><strong>Honest limits.</strong> A good provider tells you where fine-tuning will not help. We publish ours in <a href="/blog/when-not-to-fine-tune-an-llm">when not to fine-tune an LLM</a>.</li>
+</ol>
+
+<h2>What should a first project look like?</h2>
+<p>Start with one workload and a few hundred past examples. A good first deliverable is an accuracy report against your current model plus a modeled monthly saving, with a go or no-go decision afterward. Ithil's version is the <a href="/audit">AI spend audit</a>, and what it covers is explained in <a href="/blog/what-is-an-ai-spend-audit">what is an AI spend audit</a>. Our <a href="/faq">FAQ</a> and <a href="/pilots">pilots page</a> describe how we work.</p>
+
+<h2>What results should you treat with caution?</h2>
+<p>Be wary of any accuracy number without a test set, savings quoted as fact before production traffic has run, and claims that a small model beats frontier models in general. Ours do not say that. We measured 96.5% strict accuracy on 3,000 held-out tool-calling turns, and our <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">study</a> lists where the approach failed. Use the <a href="/blog/how-to-evaluate-a-model-replacement">evaluation plan</a> to hold any provider, including us, to the same standard.</p>
+
+          <aside class="callout">
+            <p><strong>Want this tested on your own workload?</strong> The free AI spend audit trains a small model on 200 to 500 of your past examples and compares it with the model you run today.</p>
+            <p><a class="link" href="/audit" data-cta="article">See how the audit works</a> &nbsp; <a class="link" href="/ai-spend-calculator">Estimate your savings</a></p>
+          </aside>
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>What types of LLM fine-tuning providers are there?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Four broad kinds: model-provider fine-tuning APIs, managed training platforms, consultancies, and specialist teams that fine-tune open-weight models for one repeated task. Ithil Labs is a specialist team.</p></div>
+            </details>
+            <details>
+              <summary>What should I ask a fine-tuning company before signing?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Ask for a held-out test on your data, who owns the trained weights, the base model&#x27;s license, what happens after training (retraining, monitoring, support) and the shape of the pricing with a worked example at your volume.</p></div>
+            </details>
+            <details>
+              <summary>How do I check a fine-tuning company&#x27;s accuracy claims?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Ask for scores on examples that were never used in training, a fair baseline such as your current model with a good prompt, and the cases where fine-tuning failed. A claim with no test set cannot be checked.</p></div>
+            </details>
+          </div>
+          <h2>Keep reading</h2>
+          <ul class="related">
+            <li><a class="link" href="/blog/how-startups-cut-llm-costs">How startups cut LLM costs without losing quality</a></li>
+            <li><a class="link" href="/blog/what-is-an-ai-spend-audit">What is an AI spend audit?</a></li>
+            <li><a class="link" href="/blog/self-hosted-llm-vs-api-cost">Self-hosted LLM vs API: where is the break-even?</a></li>
+            <li><a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Study: a fine-tuned 4B model vs frontier models on tool calling</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

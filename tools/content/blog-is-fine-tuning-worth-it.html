@@ -1,0 +1,41 @@
+<h2>Is fine-tuning an LLM worth it?</h2>
+<p>It is worth it when one narrow task repeats at high volume, the output format is stable, and you can score answers automatically. It is usually not worth it for low volume, changing formats, tasks that need facts the model has never seen, or cases where a cheap API already meets your quality bar. In our cost model at 1 million requests a month, a fine-tuned small model came to about $1,200 to $1,700 against $7,600 to $12,900 on two frontier APIs. That figure is modeled, and it fits one task.</p>
+
+<h2>What does fine-tuning cost?</h2>
+<p>The training run itself is small. Our headline 4B model trained in 42 minutes on one H100 for $3.09 of GPU time. That number leaves out the real work: assembling and checking examples, building a held-out test, engineering, serving and monitoring. Budget for those first. The <a href="/blog/cost-to-fine-tune-a-small-language-model">cost breakdown</a> covers each line.</p>
+
+<h2>What can it return?</h2>
+<ul>
+  <li><strong>Accuracy on the task.</strong> On 3,000 held-out tool-calling turns, the same 4B model went from 73.6% on seen tools and 67.7% on unseen tools with a tuned prompt to 97.2% and 95.7% after fine-tuning.</li>
+  <li><strong>Fewer costly errors.</strong> Wrong transactional calls fell from 10.3% to 0.7% across that test.</li>
+  <li><strong>Lower serving cost at volume.</strong> We modeled 78 to 91% lower cost than two tested frontier APIs at 1 million requests a month. No customer has measured this yet.</li>
+</ul>
+<p>These come from a public benchmark. No production traffic was involved.</p>
+
+<h2>When is it not worth it?</h2>
+<p>Our own negative results are the best guide.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Situation</th><th>What we saw</th></tr></thead>
+  <tbody>
+    <tr><td>A simple classifier is enough</td><td>On a quick intent test (BANKING77), TF-IDF scored 91.4% and a retrieval prompt 89.6%. Our small fine-tuned model scored 83.9%.</td></tr>
+    <tr><td>The model needs facts it never saw</td><td>On synthetic diagnosis-coding notes, a fine-tuned 4B model got 0% whole-case accuracy on 200 held-out diagnoses when no code list was supplied.</td></tr>
+    <tr><td>The format changes</td><td>An adapter trained on one output format produced 0 valid answers out of 30 on a prompt that asked for another.</td></tr>
+    <tr><td>Volume is low</td><td>Cheaper API tiers cost $0.14 to $0.47 per 1,000 requests in our test. Self-hosting can lose to them below several million requests a month.</td></tr>
+    <tr><td>Routing instead of replacing</td><td>A preregistered confidence router did not improve accuracy.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>More detail is in <a href="/blog/when-not-to-fine-tune-an-llm">when not to fine-tune an LLM</a> and <a href="/research/what-narrow-fine-tuning-cannot-teach">what narrow fine-tuning cannot teach</a>.</p>
+
+<h2>How do you decide for your workload?</h2>
+<ol>
+  <li><strong>Find the one task.</strong> Pick the single prompt that makes up most of your spend.</li>
+  <li><strong>Estimate monthly volume.</strong> Put your request count and current cost per request into the <a href="/ai-spend-calculator">AI spend calculator</a>.</li>
+  <li><strong>Try cheaper options first.</strong> A shorter prompt, caching, a cheaper API tier or a classical model may close the gap.</li>
+  <li><strong>Check stability.</strong> If the prompt or schema changes monthly, wait.</li>
+  <li><strong>Check that you can score outputs.</strong> You need held-out examples and an automatic check.</li>
+  <li><strong>Run a small trial.</strong> Fine-tune on a few hundred examples and compare with your current model on held-out data. A paid pilot or an <a href="/blog/what-is-an-ai-spend-audit">AI spend audit</a> can do this for you.</li>
+  <li><strong>Decide with the numbers.</strong> Switch only if quality meets a bar set before you saw the results and the modeled saving covers the engineering time.</li>
+</ol>
+<p>If the answer comes out as no, that is a useful result. Most of the steps above also help you pick a cheaper API tier with confidence.</p>

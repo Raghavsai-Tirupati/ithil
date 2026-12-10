@@ -310,6 +310,478 @@ We also learned something about constrained decoding. Under vLLM it enforces a s
 
 This is a technical report, not a peer-reviewed paper. A preprint is in preparation. To read the full report, email hello@ithillabs.com.
 
+## Alternatives to the OpenAI API for high-volume tasks
+
+URL: https://www.ithillabs.com/blog/alternatives-to-openai-api
+
+The main alternatives are another frontier provider, a cheaper model tier, an open-weight model hosted by a provider or self-hosted, a fine-tuned small model, and a classical method. For one repeated task at volume, our cost model put a fine-tuned small model at about $1,200 to $1,700 a month at 1 million requests, against about $7,600 to $12,900 on two frontier APIs.
+
+### What are the alternatives to the OpenAI API?
+
+There are six: a different frontier provider such as Anthropic or Google (Gemini), a cheaper model tier from the provider you already use, an open-weight model such as Llama, Qwen or Mistral hosted by a provider, the same kind of model self-hosted, a fine-tuned small model, and a classical method such as rules or a classifier. For a high-volume task that repeats, the choice comes down to cost per request, accuracy on your own examples and how much engineering work you can take on.
+
+### How do the options compare?
+
+ | | Option | What changes for you | Fits when | Watch for
+
+ | Another frontier provider | New API, new prompt tuning | You want a second source or better quality on a hard task | Prompts rarely carry over unchanged
+
+ | Cheaper tier, same provider | A model name in your config | The task is easy | Lower accuracy on harder inputs
+
+ | Open-weight model hosted by a provider | New API, no servers to run | You want lower prices without operating GPUs | You still pay per request
+
+ | Open-weight model self-hosted | You run the GPUs | Volume is high and steady | Fixed costs and on-call work
+
+ | Fine-tuned small model | Training, evaluation, serving | One task repeats at volume | It only covers that task
+
+ | Rules or a classifier | No LLM at all | Outputs come from a fixed set of labels | Free text and edge cases
+
+### How much cheaper can the options be?
+
+In our tool-calling study we measured API spend and GPU throughput on the same short test requests.
+
+ | | Option | Cost per 1,000 requests
+
+ | Two frontier-tier APIs | $7.61 and $12.87
+
+ | Cheaper API tiers, with lower accuracy on the task | $0.14 to $0.47
+
+ | Fine-tuned 4B model, GPU time only, at full load | about $0.017
+
+The last row is a floor. It leaves out idle time, engineering and monitoring. At 1 million requests a month, with $1,000 a month of overhead, our cost model put self-hosting at about $1,200 to $1,700 against about $7,600 to $12,900 on the two frontier APIs. That is a modeled saving of 78 to 91%. No customer has measured it.
+
+### Where does a fine-tuned small model fit?
+
+It fits one repeated, well-defined task that runs at volume and has outputs you can score. On 3,000 held-out tool-calling turns, a fine-tuned Qwen3-4B scored 96.5% strict accuracy. The best prompt we wrote for the same model scored 70.6%. The training run cost $3.09 in GPU time.
+
+That result is narrow. On a matched 1,500-turn subset the gap to two frontier APIs was small under lenient scoring, and part of the strict-scoring gap came from the small model learning the benchmark's conventions. We read it as close enough on that task. It says nothing about other tasks.
+
+### Where does it not fit?
+
+- Low volume. Below several million requests a month, the cheapest API tiers can cost less than running your own GPU.
+
+- Broad reasoning. Open-ended work needs a larger model.
+
+- Tasks that keep changing. A fine-tuned model reproduces what it was trained on.
+
+- Simple label tasks. On a quick intent-classification test, TF-IDF scored 91.4% and a retrieval prompt 89.6%, against 83.9% for our fine-tuned model.
+
+More cases are in when not to fine-tune an LLM.
+
+### How do you pick an alternative?
+
+- Find the call that costs the most. Usually one or two prompts make up most of the bill.
+
+- Collect 200 to 500 real inputs and the outputs you accepted. These become your test set.
+
+- Try the cheap options first. A cheaper tier or a hosted open-weight model takes an afternoon.
+
+- Score each on held-out examples. Set the quality bar before you look at results. How to test a model replacement has the steps.
+
+- Fine-tune only if the cheap options miss the bar and volume is high. Our guide to replacing a frontier model covers that path.
+
+To see what your own volume would cost, use the AI spend calculator.
+
+## How to cut OpenAI, Anthropic and Gemini API costs
+
+URL: https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs
+
+Find the one or two prompts that make up most of your bill, then work down the list: shorter prompts, capped outputs, prompt caching, batching, a cheaper tier, routing, and for a narrow high-volume task a fine-tuned small model. In our cost model that last step came to a modeled 78 to 91% below two tested frontier-tier APIs at 1 million requests a month, on one task.
+
+### How do you cut OpenAI, Anthropic and Gemini API costs?
+
+Find the one or two prompts that make up most of your bill, then work down a list of fixes in order of effort: shorter prompts, capped outputs, prompt caching, batching, a cheaper model tier, routing by difficulty, and for a narrow high-volume task a fine-tuned small model. The first four need no training. Check your provider's current docs for how it handles caching and batching. Test quality on held-out examples before each switch.
+
+### Where is the money going?
+
+Start by labeling each call site by feature, so you can see spend per feature. Then log four numbers per request: input tokens, output tokens, retries and whether a person accepted the result. Most teams find that a small share of call sites drive most of the spend. Work on those first.
+
+### Which fixes come first?
+
+ | | Fix | Effort | Needs a quality check
+
+ | Trim prompts and drop unused context | Hours | Yes, a quick one
+
+ | Cap output length and ask for a fixed format | Hours | Yes
+
+ | Prompt caching for repeated prefixes | Hours | No, output is unchanged
+
+ | Batch APIs for work that can wait | Days | No, output is unchanged
+
+ | Cheaper model tier for easy requests | Days | Yes
+
+ | Route by difficulty | Weeks | Yes
+
+ | Fine-tuned small model for one task | Weeks | Yes, in depth
+
+Each provider sets its own discounts, limits and rules for caching and batching, and they change. Check the current terms on your provider's pricing page before you plan around them. Our longer list is in how to reduce LLM inference costs.
+
+### What does the last step save?
+
+In our tool-calling study, two frontier-tier APIs cost $7.61 and $12.87 per 1,000 short requests. Cheaper API tiers cost $0.14 to $0.47 per 1,000, with lower accuracy on the task. A fine-tuned 4B model cost about $0.017 per 1,000 in GPU time alone at full load. At 1 million requests a month, with $1,000 a month of overhead, our cost model put self-hosting at about $1,200 to $1,700 against about $7,600 to $12,900 on the two frontier APIs. That is a modeled saving of 78 to 91%. It comes from one task and has not been measured at a customer.
+
+The same model shows the limit. Against the cheapest tiers, self-hosting can lose until volume reaches several million requests a month. If a cheaper tier meets your quality bar, use it and stop there.
+
+### When is a fine-tuned small model worth it?
+
+- One task makes up a large share of your bill.
+
+- The task repeats with the same input and output shape.
+
+- You can score outputs automatically.
+
+- You have a few hundred real examples to start from.
+
+- Volume is high and steady.
+
+If the task is open-ended, changes often or runs rarely, keep the large model. On one tool-calling benchmark a fine-tuned 4B model scored 96.5% strict accuracy on 3,000 held-out turns, but that tells you nothing about a different task until you test it.
+
+### What should you do this week?
+
+- Label every call site and rank them by monthly spend.
+
+- For the top one, trim the prompt, cap the output and turn on caching if the prefix repeats.
+
+- Pull 200 to 500 real examples and the outputs you accepted.
+
+- Score a cheaper tier on them using a fixed quality bar.
+
+- If volume is high and the cheaper tier falls short, run an AI spend audit or put your numbers into the AI spend calculator.
+
+## Open-weight models vs closed APIs: how to choose
+
+URL: https://www.ithillabs.com/blog/open-weight-vs-closed-models
+
+Use a closed API while you are still learning the task, at low volume, or for broad reasoning. Use an open-weight model when one task repeats at volume and you want to control or train the weights, after checking the model's license.
+
+### How do you choose between open-weight and closed models?
+
+Use a closed API when you are still working out the task, when volume is low, or when the task needs broad reasoning. Use an open-weight model when one task repeats at volume, when you want to control the weights, or when you want to train the model on your own examples. Many teams run both, with a closed model for hard cases and an open-weight model for the repeated ones.
+
+### What does open-weight mean?
+
+An open-weight model publishes its trained weights so you can download and run them. Llama from Meta, Qwen from Alibaba and models from Mistral are examples. Open-weight does not always mean open-source. Each model has its own license, and the license decides what you may do with it, including commercial use and training on top of it. Read it before you build on a model.
+
+A closed model is available only through its provider. You send requests and get answers. You can't download the weights. Some providers offer tuning through their own service, so ask whether you can export the result.
+
+### How do the options differ?
+
+ | | Option | Setup | Control of the weights | Cost shape
+
+ | Closed API | An API key | None | Per request
+
+ | Open-weight model hosted by a provider | An API key | None until you move it | Per request
+
+ | Open-weight model, self-hosted | GPUs and serving software | Full, within the license | Mostly fixed
+
+ | Fine-tuned open-weight model | Examples, training, evaluation, serving | Full, within the license | Mostly fixed
+
+The cost shape matters. Per-request pricing is cheap at low volume and grows with every call. Fixed cost is high at low volume and flat after that. Our own numbers show the cross-over. At 1 million requests a month with $1,000 a month of overhead, self-hosting a fine-tuned 4B model came to about $1,200 to $1,700 in our cost model, against about $7,600 to $12,900 on two frontier-tier APIs. Against cheaper API tiers it can take several million requests a month to break even. See self-hosted LLM vs API for the full picture.
+
+### Is an open-weight model as accurate as a closed one?
+
+Not in general. On one task, with training, it can come close. In our tool-calling study, a fine-tuned Qwen3-4B scored 96.5% strict accuracy on 3,000 held-out turns. On a matched 1,500-turn subset with lenient scoring it scored 96.40%, against 95.13% and 95.73% for two recorded frontier APIs. We call that narrow non-inferiority. The strict-scoring gap was larger, and part of it came from the small model learning the benchmark's conventions.
+
+The limits are real. On a separate synthetic coding task, models trained on one format failed to carry over to a different prompt, and a fine-tuned model scored 0% whole-case accuracy on 200 held-out diagnoses when no code list was supplied. More in what narrow fine-tuning cannot teach.
+
+### Which should you pick?
+
+- Start with a closed API or a hosted open-weight model. You learn what the task needs without building anything.
+
+- Collect examples as you go. Keep real inputs and the outputs people accepted.
+
+- Check the volume. If one task is a large share of the bill and runs steadily, price a self-hosted model with the AI spend calculator.
+
+- Check the license. Confirm it allows your use and any training you plan.
+
+- Test on held-out examples. Move only if the open-weight model meets a quality bar you set first.
+
+If you want help with steps three to five, the audit covers them for one workload.
+
+## What an LLM costs per 1,000 requests
+
+URL: https://www.ithillabs.com/blog/llm-cost-per-1000-requests
+
+It depends on your token counts and model. In our tool-calling tests, two frontier-tier APIs cost $7.61 and $12.87 per 1,000 short requests, cheaper API tiers cost $0.14 to $0.47, and a fine-tuned 4B model cost about $0.017 in GPU time at full load.
+
+### What does an LLM cost per 1,000 requests?
+
+It depends on your token counts and the model. In our tool-calling tests, two frontier-tier APIs cost $7.61 and $12.87 per 1,000 short requests, cheaper API tiers cost $0.14 to $0.47, and a fine-tuned 4B model cost about $0.017 in GPU time at full load. Your number will differ, so measure it on your own traffic.
+
+### How do you calculate it?
+
+For an API, the cost of one request is its input tokens times the input price, plus its output tokens times the output price. Multiply by 1,000 for the per-1,000 figure. Providers quote prices per million tokens and change them, so read the current rate from your provider's pricing page.
+
+- Pull 100 or more real requests and record input and output tokens for each.
+
+- Take the average of each, and note the longest cases too.
+
+- Apply the current per-million-token prices and scale to 1,000 requests.
+
+- Add retries, including calls that failed validation and ran again.
+
+- Add everything around the call, such as the long system prompt you send every time.
+
+For a self-hosted model, divide the monthly GPU bill by requests served. That figure depends heavily on how busy the GPU is.
+
+### What did we measure?
+
+These figures come from our tool-calling study. Requests were short, so long documents will cost more.
+
+ | | Option | Cost per 1,000 requests | At 1M requests a month
+
+ | Frontier-tier API, lower of the two | $7.61 | $7,610
+
+ | Frontier-tier API, higher of the two | $12.87 | $12,870
+
+ | Cheaper API tiers, with lower accuracy on the task | $0.14 to $0.47 | $140 to $470
+
+ | Fine-tuned 4B model, GPU only, at full load | about $0.017 | about $1,200 to $1,700 (modeled, includes $1,000 overhead)
+
+The last row is a floor. On one H100 the model served 72.5 requests a second at full load. It leaves out idle time, overhead and engineering. Once we added $1,000 a month of overhead, our cost model put self-hosting at about $1,200 to $1,700 a month at 1 million requests, against about $7,600 to $12,900 on the two frontier APIs. That is a modeled saving of 78 to 91%, and no customer has measured it.
+
+### What makes the number go up or down?
+
+- Prompt length. A long fixed prompt is paid for on every request.
+
+- Output length. Every output token is billed, so verbose answers add up. Ask for a fixed format and a length cap.
+
+- Retries. Each failed call is paid for twice.
+
+- Utilization. A self-hosted GPU bills while idle. Steady traffic helps.
+
+- Accuracy. A cheap request that needs a human fix is not cheap. The cheaper tiers above scored lower on our task.
+
+### When does the cheapest option win?
+
+At low volume. At 100,000 requests a month, a $0.30 per 1,000 API tier costs $30, while a self-hosted model carries more than $1,000 of fixed cost. Self-hosting can lose to the cheapest tiers until volume reaches several million requests a month. Check the break-even in self-hosted LLM vs API.
+
+### Where do you go next?
+
+Enter your own volume and prices in the AI spend calculator. If the numbers look high, how to reduce LLM inference costs lists the fixes in order of effort.
+
+## Which small language model is best for function calling?
+
+URL: https://www.ithillabs.com/blog/small-language-model-for-function-calling
+
+We can only speak for the Qwen3 sizes we tested. After fine-tuning, Qwen3-4B was the smallest that handled both familiar and unfamiliar tools well, scoring 95.7% strict accuracy on unseen tools across 3,000 held-out turns, while 8B and 14B added at most 1.2 points.
+
+### Which small language model is best for function calling?
+
+We can only speak for the Qwen3 family, which is what we tested. After fine-tuning, Qwen3-4B was the smallest size that handled both familiar and unfamiliar tools well, scoring 95.7% strict accuracy on tools it never saw. Going up to 8B or 14B added at most 1.2 points, and going down to 1.7B or 0.6B cost about seven points on unseen tools.
+
+### What did we test?
+
+In our tool-calling study we fine-tuned five Qwen3 sizes with LoRA. We scored each on 3,000 held-out turns from a public benchmark: 1,500 on tools seen in training and 1,500 on tools that were not. Strict scoring means the call decision, the function and every argument must be correct.
+
+ | | Fine-tuned model | Seen tools | Unseen tools
+
+ | Qwen3-0.6B | 93.6% | 88.9%
+
+ | Qwen3-1.7B | 97.0% | 88.9%
+
+ | Qwen3-4B | 97.2% | 95.7%
+
+ | Qwen3-8B | 97.7% | 95.9%
+
+ | Qwen3-14B | 97.9% | 96.9%
+
+The size comparison is covered in more detail in how small can a fine-tuned model be.
+
+### Does fine-tuning matter more than model choice?
+
+On this benchmark, yes. The same Qwen3-4B scored 64.6% on seen tools and 54.8% on unseen tools with a minimal prompt. With a tuned prompt it reached 73.6% and 67.7%. After LoRA fine-tuning on 6,400 selected examples it reached 97.2% and 95.7%. Critical transactional failures fell from 10.3% with the tuned prompt to 0.7% after training. The training run cost $3.09 in GPU time (42 minutes on one H100), which excludes data preparation and evaluation.
+
+On a matched 1,500-turn subset, the fine-tuned 4B model scored 96.1% strict. Two frontier APIs, run once each with minimal reasoning and a single prompt, scored 87.6% and 89.6%. Under lenient scoring, which accepts annotated surface forms, the gap shrank to 96.4% against 95.1% and 95.7%. We read that as roughly equal on this benchmark, and part of the strict gap reflects conventions the small model learned from the training data. It says nothing about frontier models on other tasks.
+
+### What about Llama, Mistral, Gemma and Phi?
+
+They exist, they come in small sizes, and they may do better or worse than Qwen3 on your task. We have not tested them, so we will not rank them. Any ranking you read that was measured on someone else's data is a starting list, and the only answer that counts comes from your own examples.
+
+### How do you pick a small model for your own tool calls?
+
+- Collect real examples. Gather past requests with the correct tool call for each. Hundreds is enough to start.
+
+- Split off a test set first. Include tools or argument values that never appear in training, because that is where sizes separated in our test.
+
+- Shortlist two or three candidates. Pick models from different families and sizes, with licenses that allow your use.
+
+- Score the prompted baseline. Run each candidate with a good prompt before any training.
+
+- Fine-tune and rescore. Use the same data and recipe for each candidate so the comparison is fair.
+
+- Check the costly errors. Count wrong calls that change data or move money separately from harmless misses.
+
+- Add serving cost. Pick the smallest model that clears your quality bar. See how to test a smaller model.
+
+### Where does this not apply?
+
+The unseen tools in our test share the style of the benchmark's simulator, so they are not real customer tools. Tasks that need multi-step reasoning, long inputs or constantly changing tool sets may favor larger models or a frontier API. We found the same pattern in prompt engineering vs fine-tuning: training helps most on one narrow, repeated task.
+
+## Is fine-tuning an LLM worth it?
+
+URL: https://www.ithillabs.com/blog/is-fine-tuning-worth-it
+
+Fine-tuning is worth it when one narrow task repeats at high volume, the output format is stable and you can score answers automatically. It is usually not worth it for low volume, changing formats, missing facts or cases where a cheap API already meets your bar.
+
+### Is fine-tuning an LLM worth it?
+
+It is worth it when one narrow task repeats at high volume, the output format is stable, and you can score answers automatically. It is usually not worth it for low volume, changing formats, tasks that need facts the model has never seen, or cases where a cheap API already meets your quality bar. In our cost model at 1 million requests a month, a fine-tuned small model came to about $1,200 to $1,700 against $7,600 to $12,900 on two frontier APIs. That figure is modeled, and it fits one task.
+
+### What does fine-tuning cost?
+
+The training run itself is small. Our headline 4B model trained in 42 minutes on one H100 for $3.09 of GPU time. That number leaves out the real work: assembling and checking examples, building a held-out test, engineering, serving and monitoring. Budget for those first. The cost breakdown covers each line.
+
+### What can it return?
+
+- Accuracy on the task. On 3,000 held-out tool-calling turns, the same 4B model went from 73.6% on seen tools and 67.7% on unseen tools with a tuned prompt to 97.2% and 95.7% after fine-tuning.
+
+- Fewer costly errors. Wrong transactional calls fell from 10.3% to 0.7% across that test.
+
+- Lower serving cost at volume. We modeled 78 to 91% lower cost than two tested frontier APIs at 1 million requests a month. No customer has measured this yet.
+
+These come from a public benchmark. No production traffic was involved.
+
+### When is it not worth it?
+
+Our own negative results are the best guide.
+
+ | | Situation | What we saw
+
+ | A simple classifier is enough | On a quick intent test (BANKING77), TF-IDF scored 91.4% and a retrieval prompt 89.6%. Our small fine-tuned model scored 83.9%.
+
+ | The model needs facts it never saw | On synthetic diagnosis-coding notes, a fine-tuned 4B model got 0% whole-case accuracy on 200 held-out diagnoses when no code list was supplied.
+
+ | The format changes | An adapter trained on one output format produced 0 valid answers out of 30 on a prompt that asked for another.
+
+ | Volume is low | Cheaper API tiers cost $0.14 to $0.47 per 1,000 requests in our test. Self-hosting can lose to them below several million requests a month.
+
+ | Routing instead of replacing | A preregistered confidence router did not improve accuracy.
+
+More detail is in when not to fine-tune an LLM and what narrow fine-tuning cannot teach.
+
+### How do you decide for your workload?
+
+- Find the one task. Pick the single prompt that makes up most of your spend.
+
+- Estimate monthly volume. Put your request count and current cost per request into the AI spend calculator.
+
+- Try cheaper options first. A shorter prompt, caching, a cheaper API tier or a classical model may close the gap.
+
+- Check stability. If the prompt or schema changes monthly, wait.
+
+- Check that you can score outputs. You need held-out examples and an automatic check.
+
+- Run a small trial. Fine-tune on a few hundred examples and compare with your current model on held-out data. A paid pilot or an AI spend audit can do this for you.
+
+- Decide with the numbers. Switch only if quality meets a bar set before you saw the results and the modeled saving covers the engineering time.
+
+If the answer comes out as no, that is a useful result. Most of the steps above also help you pick a cheaper API tier with confidence.
+
+## How to choose an LLM fine-tuning company
+
+URL: https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company
+
+Choose by evidence on your own data. Ask each provider to train on your examples, score the result on a held-out set you approve, and tell you who owns the weights and what happens after delivery.
+
+### How do you choose an LLM fine-tuning company?
+
+Choose by evidence on your own data. Ask each option to train on your examples, score the result on a held-out set you approve, and tell you who owns the trained weights and what happens after delivery. Price matters, but those four answers decide whether you end up with a model you can use and keep.
+
+### What kinds of providers are there?
+
+ | | Category | What it is | Questions worth asking
+
+ | Model-provider fine-tuning APIs | The company that sells a frontier model offers tuning for its own models. | Can the tuned model be exported or run elsewhere? What does it cost per request afterward?
+
+ | Managed training platforms | Software where you upload data and run training jobs, often self-serve. | Who builds the test set and judges quality? What support comes with it?
+
+ | Consultancies | Teams that scope, build and hand over a custom AI project. | Is the result a model you own, or a service you keep paying for? Who maintains it?
+
+ | Specialist teams | Small groups that fine-tune open-weight models for one repeated task. Ithil Labs is one. | How many tasks like yours have they finished? What are their negative results?
+
+These categories overlap, and any one of them can be the right pick. A provider's own tuning API can be a quick way to test the idea if you already use that provider.
+
+### What should be on your buyer checklist?
+
+- A held-out test on your data. Set aside examples the provider never sees during training. Ask for results on those, plus categories the model did not train on.
+
+- A fair baseline. The comparison should include your current model with a well-written prompt, plus a cheap alternative such as a classical model. In our own tests, a TF-IDF baseline beat a small fine-tune on one intent task, 91.4% to 83.9%.
+
+- Who owns the weights. Get it in the contract: can you download the trained model, and can you run it where you choose?
+
+- The model license. Open-weight does not always mean unrestricted. Read the base model's license for your use and your company size.
+
+- What happens after training. Ask about retraining when your data changes, regression checks, monitoring for drift, and who answers when quality drops.
+
+- The shape of the pricing. Compare a one-time project fee, a recurring fee, per-request charges and a share of savings. Ask for a worked example at your volume.
+
+- How data is handled. Ask how your examples will be shared, stored and deleted before any data moves. We agree how examples are shared before any data moves.
+
+- Honest limits. A good provider tells you where fine-tuning will not help. We publish ours in when not to fine-tune an LLM.
+
+### What should a first project look like?
+
+Start with one workload and a few hundred past examples. A good first deliverable is an accuracy report against your current model plus a modeled monthly saving, with a go or no-go decision afterward. Ithil's version is the AI spend audit, and what it covers is explained in what is an AI spend audit. Our FAQ and pilots page describe how we work.
+
+### What results should you treat with caution?
+
+Be wary of any accuracy number without a test set, savings quoted as fact before production traffic has run, and claims that a small model beats frontier models in general. Ours do not say that. We measured 96.5% strict accuracy on 3,000 held-out tool-calling turns, and our study lists where the approach failed. Use the evaluation plan to hold any provider, including us, to the same standard.
+
+## How startups cut LLM costs without losing quality
+
+URL: https://www.ithillabs.com/blog/how-startups-cut-llm-costs
+
+Work from cheap changes to larger ones and test quality on held-out examples before each switch. If one narrow task still runs at high volume, a fine-tuned small model is the biggest lever, with a modeled saving of 78 to 91% against two tested frontier-tier APIs at 1 million requests a month.
+
+### How do startups cut LLM costs without losing quality?
+
+Work from cheap changes to larger ones, and test quality on held-out examples before each switch. Start by finding the one or two prompts that drive your bill, then shorten them, cache what repeats and cap output length. If one narrow task still runs at high volume, a fine-tuned small model is the biggest lever, with a modeled saving of 78 to 91% against two tested frontier-tier APIs at 1 million requests a month.
+
+### What should you do first?
+
+- Break the bill down by prompt. Most startups find that one or two calls cause most of the spend. Work on those only.
+
+- Shorten the prompt. Remove old instructions and unused examples. Fewer input tokens cost less on every call.
+
+- Turn on prompt caching. If your provider supports it, a long fixed prefix can be reused across calls. Check the provider's current pricing for the discount.
+
+- Cap output length. Ask for the fields you use and stop there.
+
+- Batch work that can wait. Overnight jobs rarely need real-time responses.
+
+- Try a cheaper tier. Run it on your held-out examples and see if it clears your quality bar.
+
+- Route by difficulty, with a test. Be careful here. In our research, a router that used model confidence did not improve accuracy.
+
+- Replace one task with a fine-tuned small model. Do this last, and only for a narrow, repeated job.
+
+The first seven steps are covered in how to reduce LLM inference costs.
+
+### When does a fine-tuned small model pay off?
+
+It pays off at volume. In our tool-calling cost model, two frontier APIs cost $7.61 and $12.87 per 1,000 short requests. A fine-tuned Qwen3-4B on one H100 handled 72.5 requests a second at full load, a raw GPU floor of about $0.017 per 1,000 requests. That floor excludes idle time, engineering and monitoring. With $1,000 of monthly overhead added, we modeled about $1,200 to $1,700 a month at 1 million requests, against $7,600 to $12,900 on the two APIs.
+
+Cheaper API tiers in that test cost $0.14 to $0.47 per 1,000 requests, with lower task accuracy. Against those, self-hosting can lose below several million requests a month. Read the full comparison in self-hosted LLM vs API.
+
+### How do you protect quality?
+
+- Build the test set before you change anything. Use real traffic and score it with an automatic check.
+
+- Set the margin first. Decide how much accuracy you can give up, then compare against it.
+
+- Include inputs the new model has not seen. On unseen tools, our fine-tuned 4B model scored 95.7% and a tuned prompt on the same model scored 67.7%.
+
+- Count the costly errors. Wrong transactional calls fell from 10.3% to 0.7% after fine-tuning in that test.
+
+- Keep a fallback. Send inputs that fail validation to the stronger model.
+
+### What does this not cover?
+
+These results come from a public tool-calling benchmark, and the savings are modeled. No customer has measured them. A small model fits one repeated, well-defined task at volume. It is a poor fit for broad reasoning, changing tasks or low volume, as we describe in when not to fine-tune an LLM.
+
+To estimate your own numbers, use the AI spend calculator, or ask for an AI spend audit on one workload.
+
 ## What is an AI spend audit?
 
 URL: https://www.ithillabs.com/blog/what-is-an-ai-spend-audit

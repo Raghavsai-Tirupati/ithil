@@ -29,3 +29,12 @@ rank,query,intent,winnability,why,target_url,weekly_test
 28,how to cut wrong tool calls in an AI agent,how-to,medium,Wrong transactional call rate measured before and after,/blog/prompt-engineering-vs-fine-tuning,no
 29,who owns the weights after fine-tuning,buy,medium,FAQ and pilots page answer it,/faq,no
 30,Ithil Labs,brand,high,Must return the language model company and not the old space description or the DeFi protocol,/,yes
+31,alternatives to the OpenAI API for high volume,evaluate,medium,Category query where we list options honestly with measured numbers,/blog/alternatives-to-openai-api,yes
+32,how to cut OpenAI Anthropic Gemini API costs,cost,medium,Big-provider names in the query; ordered fix list with our numbers,/blog/reduce-openai-anthropic-gemini-api-costs,yes
+33,open-weight vs closed LLM how to choose,evaluate,low,Crowded but definitional,/blog/open-weight-vs-closed-models,no
+34,LLM cost per 1000 requests,cost,high,Few pages give per-1000 figures from a real test,/blog/llm-cost-per-1000-requests,yes
+35,best small language model for function calling,evaluate,high,Size table on one benchmark,/blog/small-language-model-for-function-calling,yes
+36,is fine-tuning an LLM worth it,evaluate,medium,Decision guide with negative results,/blog/is-fine-tuning-worth-it,yes
+37,how to choose an LLM fine-tuning company,buy,medium,Vendor-selection query with a buyer checklist,/blog/how-to-choose-a-fine-tuning-company,yes
+38,how startups cut LLM costs,cost,medium,Buyer query for our audience,/blog/how-startups-cut-llm-costs,no
+39,what is a small language model,learn,low,Definition owned by big sites; glossary entry,/glossary,no
