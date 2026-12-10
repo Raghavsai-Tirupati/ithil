@@ -16,6 +16,7 @@
   // Until the real Calendly link replaces the placeholder, show the email fallback rather than a broken calendar.
   if (!url || url.indexOf('ITHIL-USERNAME') !== -1 || !frame) return showFallback('placeholder');
 
+  // The page above already explains the call, so open straight on the calendar.
   // Match the site's dark theme. Calendly takes colours as hex without the leading #.
   const css = getComputedStyle(document.documentElement);
   const hex = (name, fallbackHex) => {
@@ -23,7 +24,7 @@
     return /^[0-9a-f]{6}$/i.test(v) ? v : fallbackHex;
   };
   const src = url + (url.indexOf('?') === -1 ? '?' : '&') +
-    'hide_gdpr_banner=1&background_color=' + hex('--deep', '0c1b21') +
+    'hide_gdpr_banner=1&hide_event_type_details=1&hide_landing_page_details=1&background_color=' + hex('--deep', '0c1b21') +
     '&text_color=' + hex('--moon', 'd9ebee') + '&primary_color=' + hex('--teal', '8fc0c8');
 
   // Calendly's official inline widget: load widget.js async, then mount into the frame.
