@@ -158,6 +158,9 @@ h1 em, h2 em { font-style: normal; color: #9cc4cb; }
 .nav__links { flex-direction: column; gap: 4px; }
 .nav__links a { display: block; padding: 6px 0; font-family: var(--serif); font-size: 26px; line-height: 1.2; color: var(--text); }
 .nav__links a:hover, .nav__links a[aria-current="page"] { color: #9cc4cb; }
+.nav__sub { list-style: none; margin: 2px 0 8px 2px; padding-left: 14px; border-left: 1px solid var(--line-strong); }
+.nav__links .nav__sub a { padding: 5px 0; font-family: var(--sans); font-size: 16px; color: var(--muted); }
+.nav__links .nav__sub a:hover, .nav__links .nav__sub a[aria-current="page"] { color: #9cc4cb; }
 .nav .btn { justify-content: center; padding: 14px 20px; font-size: 15px; }
 
 /* ---------- Hero (home) ---------- */

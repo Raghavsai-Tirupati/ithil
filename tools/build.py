@@ -31,16 +31,18 @@ CHECK = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5
 CROSS = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 PLUS = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 
-NAV = [("audit.html", "Free AI spend audit"), ("ai-spend-calculator.html", "Cost calculator"), ("pilots.html", "Pilots"),
-       ("/research", "Research"), ("/blog", "Blog"), ("team.html", "Team"), ("faq.html", "FAQ")]
+NAV = [("pilots.html", "Pilots", [("audit.html", "Free AI spend audit"), ("ai-spend-calculator.html", "Cost calculator")]),
+       ("/research", "Research", [("/blog", "Blog")]), ("team.html", "Team", []), ("faq.html", "FAQ", [])]
 
 def audit_btn(where, label="Book your free audit", arrow=True, cls="btn"):
     """The one primary call to action. data-cta feeds the audit_cta_click analytics event (assets/js/site.js)."""
     return f'<a class="{cls}" href="audit.html" data-cta="{where}">{label}{" " + ARROW if arrow else ""}</a>'
 
 def header(current, overlay=False):
+    a = lambda h, t: f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>'
     links = "\n".join(
-        f'          <li><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a></li>' for h, t in NAV)
+        f'          <li>{a(h, t)}' + (f'<ul class="nav__sub">{"".join(f"<li>{a(sh, st)}</li>" for sh, st in sub)}</ul>' if sub else '') + '</li>'
+        for h, t, sub in NAV)
     cls = "site-header site-header--overlay" if overlay else "site-header"
     return f'''  <a class="skip" href="#main">Skip to content</a>
   <header class="{cls}">
