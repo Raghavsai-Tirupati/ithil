@@ -7,7 +7,7 @@
 //   LEAD_FROM       verified sender, e.g. "Ithil Labs <pilots@ithillabs.com>"
 //                   (ithillabs.com must be verified in Resend first)
 
-const LIMITS = { name: 120, email: 200, company: 160, workload: 4000 };
+const LIMITS = { name: 120, email: 200, company: 160, workload: 4000, task: 80, model: 80, spend: 80 };
 
 const esc = (s) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -20,7 +20,8 @@ module.exports = async (req, res) => {
 
   const body = typeof req.body === "string" ? safeParse(req.body) : req.body || {};
   const field = (k) => (typeof body[k] === "string" ? body[k].trim().slice(0, LIMITS[k]) : "");
-  const data = { name: field("name"), email: field("email"), company: field("company"), workload: field("workload") };
+  const data = { name: field("name"), email: field("email"), company: field("company"), workload: field("workload"),
+                 task: field("task"), model: field("model"), spend: field("spend") };
 
   // Honeypot: bots fill the hidden "website" field. Pretend success.
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
@@ -40,12 +41,17 @@ module.exports = async (req, res) => {
     `Email: ${data.email}`,
     `Company: ${data.company}`,
     "",
-    "What their model does today:",
+    `Task: ${data.task || "(not given)"}`,
+    `Current model: ${data.model || "(not given)"}`,
+    `Monthly spend: ${data.spend || "(not given)"}`,
+    "",
+    "Anything else:",
     data.workload || "(not provided)",
   ].join("\n");
 
   const html = `<p><strong>Name:</strong> ${esc(data.name)}<br><strong>Email:</strong> ${esc(data.email)}<br><strong>Company:</strong> ${esc(data.company)}</p>
-<p><strong>What their model does today:</strong></p><p style="white-space:pre-wrap">${esc(data.workload || "(not provided)")}</p>`;
+<p><strong>Task:</strong> ${esc(data.task || "(not given)")}<br><strong>Current model:</strong> ${esc(data.model || "(not given)")}<br><strong>Monthly spend:</strong> ${esc(data.spend || "(not given)")}</p>
+<p><strong>Anything else:</strong></p><p style="white-space:pre-wrap">${esc(data.workload || "(not provided)")}</p>`;
 
   try {
     const r = await fetch("https://api.resend.com/emails", {
@@ -55,7 +61,7 @@ module.exports = async (req, res) => {
         from: LEAD_FROM,
         to: LEAD_TO.split(",").map((s) => s.trim()).filter(Boolean),
         reply_to: data.email,
-        subject: `Pilot request: ${data.company}`.replace(/[\r\n]/g, " "),
+        subject: `Pilot request: ${data.company}${data.task ? ` · ${data.task}` : ""}${data.spend ? ` · ${data.spend}/mo` : ""}`.replace(/[\r\n]/g, " "),
         text,
         html,
       }),

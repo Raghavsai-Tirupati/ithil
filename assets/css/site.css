@@ -681,3 +681,31 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
     animation-range: normal, 0 100vh;
   }
 }
+
+/* ---------- Pilot request: one question at a time ---------- */
+.form--steps { gap: 0; align-content: start; }
+.step { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 22px; }
+.step[hidden] { display: none; }
+.anim .step:not([hidden]) { animation: rise .6s var(--ease) both; }
+.step legend { padding: 0; margin-bottom: 22px; font-family: var(--serif); font-size: clamp(28px, 3vw, 38px); line-height: 1.12; color: var(--text); outline: none; }
+.step-q { margin: 6px 0 -8px; font-size: 15px; color: var(--muted); }
+.steps-progress { height: 2px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.steps-progress span { display: block; height: 100%; width: 33%; background: var(--teal); transition: width .5s var(--ease); }
+.steps-count { margin: 12px 0 26px; font-size: 14px; color: var(--faint); }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { position: relative; }
+.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.choice span {
+  display: inline-block; padding: 12px 18px; border: 1px solid var(--line-strong); border-radius: 999px;
+  font-size: 16px; line-height: 1.2; color: var(--text); transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.choice:hover span { border-color: rgba(214, 230, 234, .45); background: rgba(217, 235, 238, .05); }
+.choice input:checked + span { background: var(--moon); border-color: var(--moon); color: var(--night); }
+.choice input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 3px; }
+.step > .error { margin: -8px 0 0; font-size: 14px; color: #f6b8ab; }
+.step > .error:empty { display: none; }
+.step-nav { display: flex; gap: 12px; margin-top: 6px; }
+.form--steps .btn { margin-top: 0; }
+/* Without JavaScript every question shows at once and the form submits normally */
+.form--steps:not(.is-steps) :is([data-next], [data-back], .steps-progress, .steps-count) { display: none; }
+.form--steps:not(.is-steps) .step + .step { margin-top: 40px; }

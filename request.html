@@ -86,35 +86,76 @@
     <section class="page-head page-head--glow">
       <div class="wrap">
         <h1>Start a pilot</h1>
-        <p class="lede">Tell us about a workload where you’d like to replace a frontier model. We’ll follow up to set up a short call.</p>
+        <p class="lede">Three quick questions about the workload you’d like to move off a frontier model. It takes about a minute.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap form-grid">
-        <form class="form" id="pilot-form" action="/api/pilot" method="post" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
-            <p class="error" id="name-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="email">Work email</label>
-            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
-            <p class="error" id="email-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="company">Company</label>
-            <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error">
-            <p class="error" id="company-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="workload">What does your model do today? <span class="opt">(optional)</span></label>
-            <textarea id="workload" name="workload" placeholder="The task, the model you use, and how you judge a good output."></textarea>
-          </div>
-          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <button class="btn" type="submit">Send <span class="arrow" aria-hidden="true">→</span></button>
-          <p class="note" id="form-status" role="status" aria-live="polite"></p>
+        <form class="form form--steps" id="pilot-form" action="/api/pilot" method="post" novalidate>
+          <div class="steps-progress" aria-hidden="true"><span></span></div>
+          <p class="steps-count" id="steps-count" aria-live="polite"></p>
+
+          <fieldset class="step" data-step="1">
+            <legend tabindex="-1">What does your model do today?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="task" value="Classification or tagging"><span>Classification or tagging</span></label>
+              <label class="choice"><input type="radio" name="task" value="Extracting data from documents"><span>Extracting data from documents</span></label>
+              <label class="choice"><input type="radio" name="task" value="Routing or triage"><span>Routing or triage</span></label>
+              <label class="choice"><input type="radio" name="task" value="Summaries"><span>Summaries</span></label>
+              <label class="choice"><input type="radio" name="task" value="Something else"><span>Something else</span></label>
+            </div>
+            <p class="error" id="task-error" aria-live="polite"></p>
+            <div class="step-nav"><button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2">
+            <legend tabindex="-1">What runs it, and what does it cost?</legend>
+            <p class="step-q" id="model-q">Which model?</p>
+            <div class="choices" role="radiogroup" aria-labelledby="model-q">
+              <label class="choice"><input type="radio" name="model" value="OpenAI (GPT)"><span>OpenAI (GPT)</span></label>
+              <label class="choice"><input type="radio" name="model" value="Anthropic (Claude)"><span>Anthropic (Claude)</span></label>
+              <label class="choice"><input type="radio" name="model" value="Google (Gemini)"><span>Google (Gemini)</span></label>
+              <label class="choice"><input type="radio" name="model" value="An open-weight model"><span>An open-weight model</span></label>
+              <label class="choice"><input type="radio" name="model" value="Not sure"><span>Not sure</span></label>
+            </div>
+            <p class="step-q" id="spend-q">Roughly how much a month?</p>
+            <div class="choices" role="radiogroup" aria-labelledby="spend-q">
+              <label class="choice"><input type="radio" name="spend" value="Under $1k"><span>Under $1k</span></label>
+              <label class="choice"><input type="radio" name="spend" value="$1k–$10k"><span>$1k–$10k</span></label>
+              <label class="choice"><input type="radio" name="spend" value="$10k–$50k"><span>$10k–$50k</span></label>
+              <label class="choice"><input type="radio" name="spend" value="$50k+"><span>$50k+</span></label>
+              <label class="choice"><input type="radio" name="spend" value="Not sure"><span>Not sure</span></label>
+            </div>
+            <p class="error" id="step2-error" aria-live="polite"></p>
+            <div class="step-nav"><button class="btn btn--ghost" type="button" data-back>Back</button><button class="btn" type="button" data-next>Next <span class="arrow" aria-hidden="true">→</span></button></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3">
+            <legend tabindex="-1">Where should we send the pilot plan?</legend>
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+              <p class="error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+              <p class="error" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="company">Company</label>
+              <input id="company" name="company" type="text" autocomplete="organization" required aria-describedby="company-error">
+              <p class="error" id="company-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="workload">Anything else we should know? <span class="opt">(optional)</span></label>
+              <textarea id="workload" name="workload" placeholder="How you judge a good output, volumes, deadlines."></textarea>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="step-nav"><button class="btn btn--ghost" type="button" data-back>Back</button><button class="btn" type="submit">Send <span class="arrow" aria-hidden="true">→</span></button></div>
+            <p class="note" id="form-status" role="status" aria-live="polite"></p>
+          </fieldset>
         </form>
 
         <aside class="contact-aside">
@@ -132,6 +173,46 @@
   <script>
     (() => {
       const form = document.getElementById('pilot-form');
+      const steps = [...form.querySelectorAll('.step')];
+      const count = document.getElementById('steps-count');
+      const bar = form.querySelector('.steps-progress span');
+      let at = 0;
+      const picked = (name) => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+      // Steps 1 and 2: a choice must be made before moving on
+      const stepRules = [
+        () => picked('task') ? '' : 'Pick the closest one.',
+        () => (picked('model') && picked('spend')) ? '' : 'Pick one of each. “Not sure” is fine.',
+      ];
+      const stepErr = [document.getElementById('task-error'), document.getElementById('step2-error')];
+
+      const show = (i, focus = true) => {
+        at = i;
+        steps.forEach((s, n) => { s.hidden = n !== i; });
+        count.textContent = `Step ${i + 1} of ${steps.length}`;
+        bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+        if (focus) steps[i].querySelector(i === 2 ? 'input' : 'legend').focus();
+      };
+      const next = () => {
+        const msg = stepRules[at] ? stepRules[at]() : '';
+        stepErr[at].textContent = msg;
+        if (!msg) show(at + 1);
+      };
+      form.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', next));
+      form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => show(at - 1)));
+
+      // A tap or click on a choice moves on by itself once the step is complete.
+      // Keyboard users (arrow keys, space) keep control and press Next.
+      form.querySelectorAll('.choice').forEach((c) => c.addEventListener('click', (e) => {
+        if (e.detail === 0) return;
+        stepErr[at].textContent = '';
+        setTimeout(() => { if (!stepRules[at]()) next(); }, 220);
+      }));
+
+      form.classList.add('is-steps');
+      show(0, false);
+
+      // Step 3: contact details
       const rules = {
         name: (el) => el.value.trim() ? '' : 'Enter your name.',
         email: (el) => !el.value.trim() ? 'Enter your work email.' : (!/^\S+@\S+\.\S+$/.test(el.value.trim()) ? 'Enter an email like name@company.com.' : ''),
@@ -153,15 +234,16 @@
       });
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        if (at < 2) return next();
         const ok = Object.keys(rules).map(check);
         if (ok.includes(false)) { form.querySelector('[aria-invalid="true"]').focus(); return; }
         const f = form.elements;
         const btn = form.querySelector('button[type="submit"]');
         const status = document.getElementById('form-status');
-        const data = { name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), workload: f.workload.value.trim(), website: f.website.value };
+        const data = { task: picked('task'), model: picked('model'), spend: picked('spend'), name: f.name.value.trim(), email: f.email.value.trim(), company: f.company.value.trim(), workload: f.workload.value.trim(), website: f.website.value };
         btn.disabled = true; status.textContent = 'Sending…';
         fetch('/api/pilot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
-          .then((r) => { if (!r.ok) throw new Error(); form.innerHTML = '<h2 class="h3" style="font-size:30px">Thanks, ' + data.name.replace(/[<>&"]/g, '') + '.</h2><p class="lede" style="font-size:18px;margin-top:14px">We have your note and will reply by email.</p>'; })
+          .then((r) => { if (!r.ok) throw new Error(); form.innerHTML = '<h2 class="h3" style="font-size:30px">Thanks, ' + data.name.replace(/[<>&"]/g, '') + '.</h2><p class="lede" style="font-size:18px;margin-top:14px">We have your answers and will reply by email with next steps.</p>'; })
           .catch(() => { btn.disabled = false; status.innerHTML = 'That didn’t send. Please email us at <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.'; });
       });
     })();
