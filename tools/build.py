@@ -1293,8 +1293,9 @@ blog_entries = [dict(post("blog", slug, b["title"], b["desc"], b["lede"], b["dat
                           related=related_for(slug)), summary=b["desc"])
                 for slug, b in BLOG.items()]
 listing("blog", "Blog",
-    "Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.",
-    blog_entries)
+    "Frequent thoughts and updates from the engineering team.",
+    blog_entries,
+    desc="Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.")
 
 glossary_page()  # defined above; called here because it needs faq_block()
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>" for p in PAGES)
