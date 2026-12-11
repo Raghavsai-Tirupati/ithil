@@ -134,7 +134,7 @@
           "name": "How many examples do you need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that."
+            "text": "Usually 200 to 500 past inputs and outputs from one workload. Some workloads need more, and the audit will show that."
           }
         },
         {
@@ -158,7 +158,7 @@
           "name": "What if the small model is worse than what we use now?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training."
+            "text": "Then the report says so and you keep what you have."
           }
         },
         {
@@ -208,7 +208,7 @@
       <div class="wrap">
         <p class="eyebrow">Free. Starts with a 20-minute call.</p>
         <h1>Free AI <em>spend audit</em></h1>
-        <p class="lede">Send us 200 to 500 past examples from one AI workload. We train a small model on them, test it against the model you run today, and report what switching would save each month. The savings figure is modeled, and we show every assumption.</p>
+        <p class="lede">Send us past examples from one AI workload. We train a small model on them, test it against the model you run today, and tell you what switching would save.</p>
         <div class="btn-row">
           <a class="btn" href="#book" data-cta="audit-top">Pick a time <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="link" href="/ai-spend-calculator">Estimate it yourself first</a>
@@ -268,18 +268,6 @@
       </div>
     </section>
 
-    <section class="section" id="evidence">
-      <div class="wrap row">
-        <h2>Why we think it’s worth 20 minutes</h2>
-        <div>
-          <div class="big">
-            <div class="ours"><b>96.5%</b><span>strict accuracy for a fine-tuned 4B model on 3,000 held-out tool-calling turns from a public benchmark.</span></div>
-            <div><b>78 to 91%</b><span>lower modeled serving cost than the two frontier APIs we tested, at 1 million requests a month. Modeled, not measured at a customer.</span></div>
-          </div>
-          <p class="more">That is one benchmark, not your workload, which is the point of the audit. <a class="link" href="/research">Read the research</a>, including what failed.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="section section--rule" id="book">
       <div class="wrap">
@@ -313,7 +301,7 @@
         </details>
         <details>
           <summary>How many examples do you need?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-          <div><p>200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that.</p></div>
+          <div><p>Usually 200 to 500 past inputs and outputs from one workload. Some workloads need more, and the audit will show that.</p></div>
         </details>
         <details>
           <summary>How is the savings figure calculated?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
@@ -325,7 +313,7 @@
         </details>
         <details>
           <summary>What if the small model is worse than what we use now?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
-          <div><p>Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training.</p></div>
+          <div><p>Then the report says so and you keep what you have.</p></div>
         </details>
         <details>
           <summary>Which workloads are worth auditing?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>

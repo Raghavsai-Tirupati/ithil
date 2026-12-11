@@ -164,7 +164,7 @@ def page(path, title, desc, body, current=None, schema=None, og_type="website", 
         PAGES.append(path)
 
 def closer(heading="<span class=\"line\">Running a frontier model?</span> <em class=\"line\">Test a smaller replacement.</em>",
-           lede="Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save."):
+           lede="Start with a free AI spend audit. We train a small model on your past examples and test it against the model you run today."):
     return f'''    <section class="section section--rule">
       <div class="wrap closer">
         <h2>{heading}</h2>
@@ -177,11 +177,13 @@ def closer(heading="<span class=\"line\">Running a frontier model?</span> <em cl
       </div>
     </section>'''
 
+RESEARCH_CLOSER_LEDE = "Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save."
+
 # ---------------------------------------------------------------- team data
 TEAM = [
     dict(name="Shivam Kanodia", initials="SK", photo="/assets/img/team/shivam.webp",
          school="Industrial Eng. + M.S. Finance, Texas A&amp;M",
-         roles=['CMO'],
+         roles=['COO'],
          links=[("LinkedIn", "https://www.linkedin.com/in/shivamkanodia19/")]),
     dict(name="Amritaraj Nair", initials="AN", photo="/assets/img/team/amrit.webp",
          school="Computer Science + Math, Texas A&amp;M",
@@ -259,17 +261,6 @@ home = f'''  <main id="main" class="home">
       <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Ithil Labs is now taking pilot partners</div>
     </section>
 
-    <section class="section proof" id="proof" aria-labelledby="proof-h">
-      <div class="wrap">
-        <h2 class="proof__title" id="proof-h">What we’ve measured so far</h2>
-        <div class="big big--3">
-          <div class="ours"><b>95.7%</b><span>strict accuracy on tools the model never saw in training, for a fine-tuned 4B model on a public tool-calling benchmark.</span></div>
-          <div><b>+28 points</b><span>over the best prompt we could write for the same 4B model, on the same held-out test.</span></div>
-          <div><b>$3.09</b><span>GPU cost of that one training run: 42 minutes on one H100. Not the cost of the whole project.</span></div>
-        </div>
-        <p class="proof__note">One task and one dataset, so we test every new workload before recommending a switch. <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Read the study</a>, or see <a class="link" href="/research/what-narrow-fine-tuning-cannot-teach">where the approach fails</a>.</p>
-      </div>
-    </section>
 
     <section class="section section--rule" id="what-we-do">
       <div class="wrap row">
@@ -294,7 +285,7 @@ home = f'''  <main id="main" class="home">
       <div class="wrap row">
         <h2>Start with a <em>free audit</em></h2>
         <div>
-        <p class="lede">Send 200 to 500 past examples from one workload. We train a small model on them, compare it with your current model, and report modeled monthly savings.</p>
+        <p class="lede">Send past examples from one workload. We train a small model on them and show you how it compares with your current model.</p>
         <p class="more"><a class="link" href="audit.html" data-cta="home-audit">What the audit covers</a> &nbsp; <a class="link" href="ai-spend-calculator.html">Estimate your savings</a></p>
         </div>
       </div>
@@ -410,13 +401,13 @@ AUDIT_FAQ = [
     ("What does the audit cost?",
      "Nothing. If the result is good, the usual next step is a paid one-month pilot. You are under no obligation to continue."),
     ("How many examples do you need?",
-     "200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that."),
+     "Usually 200 to 500 past inputs and outputs from one workload. Some workloads need more, and the audit will show that."),
     ("How is the savings figure calculated?",
      "From your monthly request volume, what you pay per request today, and a modeled serving cost for the small model. It is a modeled figure, not a measurement, and the report lists every assumption behind it."),
     ("How do you handle our examples?",
      "We will agree with you how the examples are shared before any data moves."),
     ("What if the small model is worse than what we use now?",
-     "Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training."),
+     "Then the report says so and you keep what you have."),
     ("Which workloads are worth auditing?",
      "One narrow task that repeats at volume and has a clear right answer: extraction, classification, routing, tool calling, coding against a fixed code set. If your AI bill is small, the audit will probably tell you to stay where you are."),
     ("How long does the audit take?",
@@ -434,7 +425,7 @@ audit = f"""  <main id="main">
       <div class="wrap">
         <p class="eyebrow">Free. Starts with a 20-minute call.</p>
         <h1>Free AI <em>spend audit</em></h1>
-        <p class="lede">Send us 200 to 500 past examples from one AI workload. We train a small model on them, test it against the model you run today, and report what switching would save each month. The savings figure is modeled, and we show every assumption.</p>
+        <p class="lede">Send us past examples from one AI workload. We train a small model on them, test it against the model you run today, and tell you what switching would save.</p>
         <div class="btn-row">
           <a class="btn" href="#book" data-cta="audit-top">Pick a time <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="link" href="ai-spend-calculator.html">Estimate it yourself first</a>
@@ -494,18 +485,6 @@ audit = f"""  <main id="main">
       </div>
     </section>
 
-    <section class="section" id="evidence">
-      <div class="wrap row">
-        <h2>Why we think it’s worth 20 minutes</h2>
-        <div>
-          <div class="big">
-            <div class="ours"><b>96.5%</b><span>strict accuracy for a fine-tuned 4B model on 3,000 held-out tool-calling turns from a public benchmark.</span></div>
-            <div><b>78 to 91%</b><span>lower modeled serving cost than the two frontier APIs we tested, at 1 million requests a month. Modeled, not measured at a customer.</span></div>
-          </div>
-          <p class="more">That is one benchmark, not your workload, which is the point of the audit. <a class="link" href="/research">Read the research</a>, including what failed.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="section section--rule" id="book">
       <div class="wrap">
@@ -1184,7 +1163,7 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
       </div>
     </section>
 
-{closer()}
+{closer(lede=RESEARCH_CLOSER_LEDE) if section == "research" else closer()}
   </main>'''
     article = {"@type": kind, "headline": title, "description": desc, "url": url, "mainEntityOfPage": url,
                "datePublished": date, "dateModified": date, "inLanguage": "en", "image": og_image(f"{section}/{slug}"),
@@ -1223,7 +1202,7 @@ def listing(section, title, lede, entries, after="", desc=None):
       </div>
     </section>
 
-{closer()}
+{closer(lede=RESEARCH_CLOSER_LEDE) if section == "research" else closer()}
   </main>'''
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{section}/{e['slug']}", "name": e["title"]}
              for i, e in enumerate(x for x in entries if x.get("slug"))]
