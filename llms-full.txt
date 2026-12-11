@@ -50,7 +50,7 @@ A free test of one AI workload. We train a small open-weight model on 200 to 500
 Nothing. If the result is good, the usual next step is a paid one-month pilot. You are under no obligation to continue.
 
 ### How many examples do you need?
-200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that.
+Usually 200 to 500 past inputs and outputs from one workload. Some workloads need more, and the audit will show that.
 
 ### How is the savings figure calculated?
 From your monthly request volume, what you pay per request today, and a modeled serving cost for the small model. It is a modeled figure, not a measurement, and the report lists every assumption behind it.
@@ -59,7 +59,7 @@ From your monthly request volume, what you pay per request today, and a modeled 
 We will agree with you how the examples are shared before any data moves.
 
 ### What if the small model is worse than what we use now?
-Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training.
+Then the report says so and you keep what you have.
 
 ### Which workloads are worth auditing?
 One narrow task that repeats at volume and has a clear right answer: extraction, classification, routing, tool calling, coding against a fixed code set. If your AI bill is small, the audit will probably tell you to stay where you are.
