@@ -58,3 +58,28 @@ document.addEventListener('click', (e) => {
   if (/^\/audit\/?$/.test(location.pathname)) return;
   window.va('event', { name: 'audit_cta_click', data: { location: a.dataset.cta, page: location.pathname } });
 });
+
+// Count the result figures up when they scroll into view (only with .anim; the HTML already holds the final text)
+(() => {
+  const els = document.querySelectorAll('.big b');
+  if (!els.length || !document.documentElement.classList.contains('anim') || !('IntersectionObserver' in window)) return;
+  const run = (el) => {
+    const final = el.textContent;
+    const nums = final.match(/\d+(?:\.\d+)?/g) || [];
+    const t0 = performance.now(), dur = 1200;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      let i = 0;
+      el.textContent = final.replace(/\d+(?:\.\d+)?/g, (m) => {
+        const dp = (m.split('.')[1] || '').length;
+        return (parseFloat(nums[i++]) * e).toFixed(dp);
+      });
+      if (k < 1) requestAnimationFrame(tick); else el.textContent = final;
+    };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { io.unobserve(en.target); run(en.target); }
+  }), { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
+})();
