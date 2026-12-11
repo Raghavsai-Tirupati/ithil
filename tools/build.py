@@ -314,10 +314,29 @@ pilots = f'''  <main id="main">
 
     <section class="section">
       <div class="wrap split">
+        <h2>Where it runs</h2>
+        <div class="prose">
+          <p>We serve the model behind an OpenAI-compatible API, on our GPUs or in your own cloud. Switching over means changing a URL, not rewriting your code.</p>
+          <p>Every answer is checked. If one fails, that request goes to the frontier model you use today, and we keep watching quality after launch.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ink">
+      <div class="wrap split">
         <h2>What we need from you</h2>
         <div class="prose">
           <p>Examples of the work, a way to tell a good output from a bad one, and one person who knows the workload.</p>
         </div>
+      </div>
+      <div class="wrap split">
+        <h2>How to start</h2>
+        <ol class="steps">
+          <li><h3>Answer three questions</h3><p>What your model does, what runs it, and roughly what it costs. <a class="link" href="request.html">It takes about a minute.</a></p></li>
+          <li><h3>A short call</h3><p>We look at real examples with you and tell you plainly whether a smaller model is likely to work.</p></li>
+          <li><h3>Agree the terms</h3><p>The month’s compute, how we’ll judge quality, and the per-workflow price if you keep it. All settled before work starts.</p></li>
+          <li><h3>Run the pilot</h3><p>One month on your real work, side by side with what you use today. Then buy it, lease it, or keep what you have.</p></li>
+        </ol>
       </div>
     </section>
 
