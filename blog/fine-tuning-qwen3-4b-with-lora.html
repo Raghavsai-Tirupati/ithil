@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fine-tuning Qwen3-4B with LoRA: settings, results and cost · Ithil Labs</title>
+  <meta name="description" content="The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.">
+  <link rel="canonical" href="https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Fine-tuning Qwen3-4B with LoRA: settings, results and cost · Ithil Labs">
+  <meta property="og:description" content="The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Fine-tuning Qwen3-4B with LoRA: settings, results and cost · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fine-tuning Qwen3-4B with LoRA: settings, results and cost · Ithil Labs">
+  <meta name="twitter:description" content="The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Fine-tuning Qwen3-4B with LoRA: settings, results and cost",
+      "description": "The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.",
+      "url": "https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora",
+      "mainEntityOfPage": "https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "inLanguage": "en",
+      "image": "https://www.ithillabs.com/assets/img/og.jpg",
+      "author": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "isPartOf": {
+        "@id": "https://www.ithillabs.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ithillabs.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fine-tuning Qwen3-4B with LoRA: settings, results and cost",
+          "item": "https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What LoRA rank should I use for Qwen3-4B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We used rank 16 with alpha 32 and dropout 0.05 on all attention and MLP projections. It is a reasonable starting point for narrow structured tasks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What learning rate works for LoRA fine-tuning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2e-4 with a cosine schedule was stable in our runs. At 1e-3, training diverged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to fine-tune Qwen3-4B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "42 minutes on one H100 for 6,390 examples and two epochs in our study, at a GPU cost of $3.09 for that run."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="small"><a class="link" href="/blog">Blog</a></p>
+        <h1 style="max-width:20ch;margin-top:18px">Fine-tuning Qwen3-4B with LoRA: settings, results and cost</h1>
+        <p class="lede">We fine-tuned Qwen3-4B with LoRA at rank 16, alpha 32 and learning rate 2e-4 for two epochs on 6,390 examples. The run took 42 minutes on one H100 and cost $3.09 in GPU time. On 3,000 held-out tool-calling turns it scored 97.2% on seen tools and 95.7% on unseen tools.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta"><time datetime="2026-12-09">December 9, 2026</time></p>
+<h2>The setup</h2>
+<p>This is the recipe behind the headline model in <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>: Qwen3-4B, fine-tuned with LoRA on a public tool-calling dataset (Schema-Guided Dialogue).</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Setting</th><th>Value</th></tr></thead>
+  <tbody>
+    <tr><td>Base model</td><td>Qwen3-4B</td></tr>
+    <tr><td>Method</td><td>LoRA on all attention and MLP projections</td></tr>
+    <tr><td>Rank, alpha, dropout</td><td>16, 32, 0.05</td></tr>
+    <tr><td>Optimizer</td><td>AdamW, learning rate 2e-4, cosine schedule</td></tr>
+    <tr><td>Epochs</td><td>2</td></tr>
+    <tr><td>Loss</td><td>On the answer only, not the prompt</td></tr>
+    <tr><td>Training examples</td><td>6,400 selected, 6,390 used after a length filter</td></tr>
+    <tr><td>Hardware and time</td><td>One H100, 42 minutes</td></tr>
+    <tr><td>GPU cost of this run</td><td>$3.09</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The $3.09 is one training run. It is not the cost of the study, which included many other runs and API calls.</p>
+
+<h2>What it scored</h2>
+<p>On 3,000 held-out turns: 97.2% strict accuracy on tools seen in training and 95.7% on tools never seen. The best prompt on the same untrained model scored 73.6% and 67.7%. Three training seeds landed within half a point of each other: 95.7%, 95.3% and 95.7% on unseen tools.</p>
+
+<h2>What we would tell someone repeating it</h2>
+<ul>
+  <li><strong>Keep the learning rate modest.</strong> At 1e-3 training diverged. 2e-4 was stable.</li>
+  <li><strong>Compute loss on the answer only.</strong> The model does not need to learn to reproduce your prompt.</li>
+  <li><strong>Pick the checkpoint on development data.</strong> Keep the test set untouched until the end.</li>
+  <li><strong>Run more than one seed</strong> before trusting a small difference.</li>
+  <li><strong>Test on unseen cases.</strong> Our seen and unseen scores differed by 1.5 points here. On a knowledge-heavy task <a href="/research/what-narrow-fine-tuning-cannot-teach">they differed by almost 100</a>.</li>
+</ul>
+
+<h2>Tools</h2>
+<p>PyTorch, Hugging Face Transformers and PEFT for training. vLLM for serving. Rented GPUs by the hour.</p>
+
+<h2>Does the recipe transfer?</h2>
+<p>The settings are a reasonable starting point for narrow tasks with a fixed output format. The scores will not transfer. They belong to one dataset. Smaller and larger models from the same family are compared in <a href="/blog/how-small-can-a-fine-tuned-model-be">how small can a fine-tuned model be</a>, and the effect of training set size is in <a href="/blog/how-many-examples-to-fine-tune-an-llm">how many examples you need</a>.</p>
+
+          <aside class="callout">
+            <p><strong>Want this tested on your own workload?</strong> The free AI spend audit trains a small model on 200 to 500 of your past examples and compares it with the model you run today.</p>
+            <p><a class="link" href="/audit" data-cta="article">See how the audit works</a> &nbsp; <a class="link" href="/ai-spend-calculator">Estimate your savings</a></p>
+          </aside>
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>What LoRA rank should I use for Qwen3-4B?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>We used rank 16 with alpha 32 and dropout 0.05 on all attention and MLP projections. It is a reasonable starting point for narrow structured tasks.</p></div>
+            </details>
+            <details>
+              <summary>What learning rate works for LoRA fine-tuning?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>2e-4 with a cosine schedule was stable in our runs. At 1e-3, training diverged.</p></div>
+            </details>
+            <details>
+              <summary>How long does it take to fine-tune Qwen3-4B?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>42 minutes on one H100 for 6,390 examples and two epochs in our study, at a GPU cost of $3.09 for that run.</p></div>
+            </details>
+          </div>
+          <h2>Keep reading</h2>
+          <ul class="related">
+            <li><a class="link" href="/blog/fine-tuning-vs-rag">Fine-tuning vs RAG: which does your task need?</a></li>
+            <li><a class="link" href="/blog/cost-to-fine-tune-a-small-language-model">How much does it cost to fine-tune a small language model?</a></li>
+            <li><a class="link" href="/blog/lora-vs-full-fine-tuning">LoRA vs full fine-tuning: which should you use?</a></li>
+            <li><a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Study: a fine-tuned 4B model vs frontier models on tool calling</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

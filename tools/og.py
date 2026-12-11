@@ -15,6 +15,10 @@ PAGES = {
     "faq": ("Questions about", "smaller models."),
     "guide-replace-frontier-model": ("When to replace", "GPT or Claude."),
     "request": ("Start a pilot", "with Ithil Labs."),
+    "audit": ("Free AI spend audit", "on your own examples."),
+    "ai-spend-calculator": ("AI spend calculator", "API vs a small model."),
+    "research-fine-tuned-4b-model-vs-frontier-models-tool-calling": ("A fine-tuned 4B model", "on tool calling."),
+    "research-what-narrow-fine-tuning-cannot-teach": ("What narrow fine-tuning", "cannot teach a model."),
 }
 
 

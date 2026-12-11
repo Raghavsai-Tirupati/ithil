@@ -9,20 +9,34 @@ ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__
 HERE = pathlib.Path(__file__).parent
 SITE = "https://www.ithillabs.com"
 PAGES = []  # filled by page(); used for sitemap.xml
-UPDATED = "2026-12-08"
+LASTMOD = {}  # path -> date for pages that carry their own date (articles)
+UPDATED = "2026-12-09"
+
+# Calendly booking link for the free AI spend audit (https://calendly.com/<username>/<event-slug>).
+# Until the placeholder is replaced, /audit shows an email fallback instead of a calendar.
+BOOKING_URL = "https://calendly.com/shivamkanodia77/ai-spend-audit-call"
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "alternateName": ["Ithil", "ithillabs"], "url": f"{SITE}/",
        "logo": f"{SITE}/logo.png", "email": "hello@ithillabs.com",
        "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+       "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+       "address": {"@type": "PostalAddress", "addressLocality": "College Station", "addressRegion": "TX", "addressCountry": "US"},
+       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "hello@ithillabs.com", "url": f"{SITE}/audit"},
        "knowsAbout": ["language model post-training", "LLM fine-tuning", "model distillation",
-                      "open-weight language models", "LLM evaluation", "AI automation", "inference cost reduction"]}
+                      "open-weight language models", "LLM evaluation", "AI automation", "inference cost reduction",
+                      "small language models", "LoRA", "function calling", "structured output", "LLM API cost reduction"]}
 
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 CHECK = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 CROSS = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
 PLUS = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 
-NAV = [("pilots.html", "Pilots"), ("/research", "Research"), ("faq.html", "FAQ")]
+NAV = [("audit.html", "Free AI spend audit"), ("ai-spend-calculator.html", "Cost calculator"), ("pilots.html", "Pilots"),
+       ("/research", "Research"), ("/blog", "Blog"), ("team.html", "Team"), ("faq.html", "FAQ")]
+
+def audit_btn(where, label="Book your free audit", arrow=True, cls="btn"):
+    """The one primary call to action. data-cta feeds the audit_cta_click analytics event (assets/js/site.js)."""
+    return f'<a class="{cls}" href="audit.html" data-cta="{where}">{label}{" " + ARROW if arrow else ""}</a>'
 
 def header(current, overlay=False):
     links = "\n".join(
@@ -32,12 +46,15 @@ def header(current, overlay=False):
   <header class="{cls}">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <div class="header__actions">
+        {audit_btn("header", arrow=False, cls="btn header__cta")}
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__links">
 {links}
         </ul>
-        <a class="btn" href="request.html">Start a pilot</a>
+        {audit_btn("nav", arrow=False)}
       </nav>
     </div>
   </header>'''
@@ -52,6 +69,7 @@ FOOTER = '''  <footer class="site-footer">
         <div>
           <h2>Company</h2>
           <ul>
+            <li><a href="audit.html" data-cta="footer">Free AI spend audit</a></li>
             <li><a href="pilots.html">Pilots</a></li>
             <li><a href="team.html">Team</a></li>
           </ul>
@@ -59,6 +77,8 @@ FOOTER = '''  <footer class="site-footer">
         <div>
           <h2>Resources</h2>
           <ul>
+            <li><a href="ai-spend-calculator.html">AI spend calculator</a></li>
+            <li><a href="glossary.html">Glossary</a></li>
             <li><a href="/research">Research</a></li>
             <li><a href="/blog">Blog</a></li>
             <li><a href="faq.html">FAQ</a></li>
@@ -68,6 +88,7 @@ FOOTER = '''  <footer class="site-footer">
         <div>
           <h2>Contact</h2>
           <ul>
+            <li><a href="audit.html" data-cta="footer">Book your free audit</a></li>
             <li><a href="request.html">Start a pilot</a></li>
             <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
           </ul>
@@ -84,7 +105,8 @@ FOOTER = '''  <footer class="site-footer">
 def og_image(slug):
     return f"{SITE}/assets/img/og/{slug.replace('/', '-')}.jpg" if (ROOT / "assets/img/og" / f"{slug.replace('/', '-')}.jpg").exists() else f"{SITE}/assets/img/og.jpg"
 
-def head(path, title, desc, schema=None, og_type="website"):
+def head(path, title, desc, schema=None, og_type="website", noindex=False):
+    robots = '\n  <meta name="robots" content="noindex, follow">' if noindex else ''
     url = f"{SITE}/" if path == "index.html" else f"{SITE}/{path[:-5]}"
     og = og_image(path[:-5])
     og_h = 750 if og.endswith("/og.jpg") else 630
@@ -98,7 +120,7 @@ def head(path, title, desc, schema=None, og_type="website"):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t}</title>
   <meta name="description" content="{d}">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{robots}
   <meta name="theme-color" content="#050d11">
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="{og_type}">
@@ -121,28 +143,31 @@ def head(path, title, desc, schema=None, og_type="website"):
   <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
 {ld}
   </script>
 </head>'''
 
-def page(path, title, desc, body, current=None, schema=None, og_type="website", overlay=False):
-    out = f"{head(path, title, desc, schema, og_type)}\n<body>\n{header(current, overlay)}\n{body}\n{FOOTER}\n</body>\n</html>\n"
+def page(path, title, desc, body, current=None, schema=None, og_type="website", overlay=False, noindex=False):
+    out = f"{head(path, title, desc, schema, og_type, noindex)}\n<body>\n{header(current, overlay)}\n{body}\n{FOOTER}\n</body>\n</html>\n"
     out = re.sub(r'href="/?([a-z0-9-]+)\.html(#[a-z0-9-]+)?"', r'href="/\1\2"', out)
     out = out.replace('href="/index"', 'href="/"')
+    (ROOT / path).parent.mkdir(parents=True, exist_ok=True)
     (ROOT / path).write_text(out)
-    if path != "404.html":
+    if not noindex:
         PAGES.append(path)
 
 def closer(heading="<span class=\"line\">Running a frontier model?</span> <em class=\"line\">Test a smaller replacement.</em>",
-           lede="Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like."):
+           lede="Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save."):
     return f'''    <section class="section section--rule">
       <div class="wrap closer">
         <h2>{heading}</h2>
         <p class="lede">{lede}</p>
         <div class="btn-row">
-          <a class="btn" href="request.html">Start a pilot {ARROW}</a>
+          {audit_btn("closer")}
+          <a class="link" href="request.html">Start a pilot</a>
           <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
         </div>
       </div>
@@ -189,7 +214,7 @@ FAQ = [
     ("What does Ithil Labs do?",
      "We post-train (fine-tune) smaller open-weight language models on a company’s existing workload and build the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live."),
     ("Why replace a frontier model with a smaller one?",
-     "Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because it’s open-weight you can run it where you choose instead of depending on one provider."),
+     "Frontier models are built to handle almost anything, and they’re priced that way. A model trained on one task can be much cheaper to run, and because the weights are open you aren’t tied to one provider’s pricing or model updates."),
     ("Is a fine-tuned small model as good as GPT or Claude?",
      "On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That’s why we test on held-out work and only recommend going live when it meets your bar."),
     ("How does a pilot work?",
@@ -204,8 +229,14 @@ FAQ = [
      "Narrow, repeated tasks that run at steady volume and have a clear measure of quality, such as classification, extraction, routing, tagging or structured summaries. Open-ended chat and tasks whose requirements change every week are usually a poor fit."),
     ("What is the difference between post-training, fine-tuning and distillation?",
      "Post-training is any training after a model’s initial pre-training. Fine-tuning on examples of a specific task is one form of it. Distillation trains a smaller model on a larger model’s outputs. We use these methods on examples from your own workload."),
+    ("What is the free AI spend audit?",
+     "A free first step before a pilot. You share 200 to 500 past examples from one workload, we train a small model on them, compare its accuracy with your current model on held-out examples, and report modeled monthly savings. Book a call at ithillabs.com/audit."),
+    ("What happens to our data?",
+     "We agree with you how examples are shared before any data moves, and the terms for a pilot are set out in writing before it starts."),
+    ("Is Ithil Labs a space or blockchain company?",
+     "No. Ithil Labs (ithillabs.com) works only on post-training small language models. An earlier idea about radiation-tolerant computing for space was dropped, and the company has no connection to the Ithil DeFi protocol."),
     ("What do we need to get started?",
-     "Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Start at ithillabs.com/request or email hello@ithillabs.com."),
+     "Examples of the work your current model does, a way to judge whether an output is good, and someone on your team who knows the workload. Book a free audit call at ithillabs.com/audit or email hello@ithillabs.com."),
 ]
 
 # ================================================================= HOME
@@ -215,20 +246,32 @@ home = f'''  <main id="main" class="home">
       <div class="hero__sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b></div>
       <div class="wrap hero__body">
         <h1><span class="line">Smaller models.</span> <em class="line">Tuned for your task.</em></h1>
-        <p class="lede">Open-weight models trained on your workload, proven before they ship.</p>
+        <p class="lede">We train a small open-weight model on one repeated AI task, then test it against the model you run today before you switch.</p>
         <div class="btn-row">
-          <a class="btn" href="request.html">Start a pilot {ARROW}</a>
+          {audit_btn("hero")}
           <a class="btn btn--ghost" href="#what-we-do">How it works</a>
         </div>
       </div>
       <div class="wrap hero__foot"><span class="dot" aria-hidden="true"></span> Ithil Labs is now taking pilot partners</div>
     </section>
 
-    <section class="section" id="what-we-do">
+    <section class="section proof" id="proof" aria-labelledby="proof-h">
+      <div class="wrap">
+        <h2 class="proof__title" id="proof-h">What we’ve measured so far</h2>
+        <div class="big big--3">
+          <div class="ours"><b>95.7%</b><span>strict accuracy on tools the model never saw in training, for a fine-tuned 4B model on a public tool-calling benchmark.</span></div>
+          <div><b>+28 points</b><span>over the best prompt we could write for the same 4B model, on the same held-out test.</span></div>
+          <div><b>$3.09</b><span>GPU cost of that one training run: 42 minutes on one H100. Not the cost of the whole project.</span></div>
+        </div>
+        <p class="proof__note">One task and one dataset, so we test every new workload before recommending a switch. <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Read the study</a>, or see <a class="link" href="/research/what-narrow-fine-tuning-cannot-teach">where the approach fails</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="what-we-do">
       <div class="wrap row">
         <h2>Most AI in production does one job, <em>over and over.</em></h2>
         <div>
-        <p class="lede">We train a smaller model to do that job just as well, for less.</p>
+        <p class="lede">We train a smaller model on that job, test it against your current model on held-out work, and recommend switching only if it meets your quality bar for less.</p>
         <p class="more"><a class="link" href="/research">Our research</a></p>
         </div>
       </div>
@@ -243,7 +286,17 @@ home = f'''  <main id="main" class="home">
       </div>
     </section>
 
-    <section class="section section--ink" id="pilots">
+    <section class="section section--ink" id="audit">
+      <div class="wrap row">
+        <h2>Start with a <em>free audit</em></h2>
+        <div>
+        <p class="lede">Send 200 to 500 past examples from one workload. We train a small model on them, compare it with your current model, and report modeled monthly savings.</p>
+        <p class="more"><a class="link" href="audit.html" data-cta="home-audit">What the audit covers</a> &nbsp; <a class="link" href="ai-spend-calculator.html">Estimate your savings</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pilots">
       <div class="wrap row">
         <h2>One-month pilots</h2>
         <div>
@@ -253,7 +306,7 @@ home = f'''  <main id="main" class="home">
       </div>
     </section>
 
-    <section class="section" id="fit">
+    <section class="section section--rule" id="fit">
       <div class="wrap row">
         <h2>Where it fits</h2>
         <div>
@@ -275,8 +328,8 @@ home = f'''  <main id="main" class="home">
 
 {closer()}
   </main>'''
-page("index.html", "Ithil Labs — Own Your Intelligence",
-     "Ithil Labs post-trains specialized open-weight language models for enterprises, reducing inference costs and enabling companies to own their AI.",
+page("index.html", "Ithil Labs: small fine-tuned language models that replace frontier APIs",
+     "Ithil Labs post-trains small open-weight language models to replace GPT or Claude on one repeated task, and tests them against your current model before you switch.",
      home, schema=[
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Ithil Labs", "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "Service", "@id": f"{SITE}/#service", "name": "Task-specific language model post-training",
@@ -305,7 +358,7 @@ pilots = f'''  <main id="main">
       <div class="wrap">
         <h2 class="options__title">Then keep it your way.</h2>
         <div class="options">
-          <div><h3>Buy it</h3><p>One flat fee per workflow. The system is yours to run wherever you like.</p></div>
+          <div><h3>Buy it</h3><p>One flat fee per workflow for the trained model and the system around it, subject to the base model’s license.</p></div>
           <div><h3>Lease it</h3><p>A recurring fee per workflow, and we keep it running for you.</p></div>
         </div>
         <p class="options__note">Pricing is per workflow, so you add workflows one at a time as each proves itself. We agree on the price with you before the pilot starts, and if the system isn’t right, you keep what you have.</p>
@@ -345,6 +398,381 @@ pilots = f'''  <main id="main">
 page("pilots.html", "Pilots · Ithil Labs",
      "Ithil Labs pilots run for one month: you cover compute, we train a smaller model and system on your workload, you test it, then buy or lease it, priced per workflow.",
      pilots, current="pilots.html")
+
+# ================================================================= AUDIT (free AI spend audit + booking)
+AUDIT_FAQ = [
+    ("What is an AI spend audit?",
+     "A free test of one AI workload. We train a small open-weight model on 200 to 500 of your past examples, compare its accuracy with the model you run today on examples it never saw, and report a modeled estimate of what switching would save each month."),
+    ("What does the audit cost?",
+     "Nothing. If the result is good, the usual next step is a paid one-month pilot. You are under no obligation to continue."),
+    ("How many examples do you need?",
+     "200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that."),
+    ("How is the savings figure calculated?",
+     "From your monthly request volume, what you pay per request today, and a modeled serving cost for the small model. It is a modeled figure, not a measurement, and the report lists every assumption behind it."),
+    ("How do you handle our examples?",
+     "We will agree with you how the examples are shared before any data moves."),
+    ("What if the small model is worse than what we use now?",
+     "Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training."),
+    ("Which workloads are worth auditing?",
+     "One narrow task that repeats at volume and has a clear right answer: extraction, classification, routing, tool calling, coding against a fixed code set. If your AI bill is small, the audit will probably tell you to stay where you are."),
+    ("How long does the audit take?",
+     "It depends on how quickly the examples can be shared and how you measure quality. We will give you a date on the call."),
+]
+audit_faq_items = "\n".join(
+    f"""        <details>
+          <summary>{html.escape(q)}{PLUS}</summary>
+          <div><p>{html.escape(a)}</p></div>
+        </details>""" for q, a in AUDIT_FAQ)
+if "ITHIL-USERNAME" in BOOKING_URL:
+    print("note: BOOKING_URL is still the placeholder; /audit will show the email fallback until it is replaced")
+audit = f"""  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="eyebrow">Free. Starts with a 20-minute call.</p>
+        <h1>Free AI <em>spend audit</em></h1>
+        <p class="lede">Send us 200 to 500 past examples from one AI workload. We train a small model on them, test it against the model you run today, and report what switching would save each month. The savings figure is modeled, and we show every assumption.</p>
+        <div class="btn-row">
+          <a class="btn" href="#book" data-cta="audit-top">Pick a time <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="link" href="ai-spend-calculator.html">Estimate it yourself first</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what-it-is">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>What the audit is</h2>
+          <p class="lede">One workload, your own examples, and a side-by-side result you can check.</p>
+        </div>
+        <ol class="phases">
+          <li class="phase">
+            <p class="phase__when">Step 1</p>
+            <h3>You share examples</h3>
+            <p>200 to 500 past inputs and outputs from one workload, plus how you tell a good output from a bad one.</p>
+          </li>
+          <li class="phase">
+            <p class="phase__when">Step 2</p>
+            <h3>We train and test</h3>
+            <p>We train a small open-weight model on most of them, then score it next to your current model on examples it never saw.</p>
+          </li>
+          <li class="phase">
+            <p class="phase__when">Step 3</p>
+            <h3>You get the report</h3>
+            <p>Accuracy for both models, the errors we found, and modeled monthly savings at your volume.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="what-you-get">
+      <div class="wrap">
+        <div class="fit fit--audit">
+          <div class="yes">
+            <h2 class="h3">What you get</h2>
+            <ul>
+              <li>{CHECK}Accuracy of the small model next to your current model, on held-out examples from your own workload.</li>
+              <li>{CHECK}The failures, with examples, so you can see where it breaks and how badly.</li>
+              <li>{CHECK}Modeled monthly savings at your request volume, with the assumptions written down.</li>
+              <li>{CHECK}A straight recommendation: move to a pilot, or keep what you have.</li>
+            </ul>
+          </div>
+          <div class="yes">
+            <h2 class="h3">What we need from you</h2>
+            <ul>
+              <li>{CHECK}200 to 500 past examples from one workload: the input, and the output you accepted.</li>
+              <li>{CHECK}Your definition of a correct output: a label, a validator, or a short rubric.</li>
+              <li>{CHECK}Rough monthly request volume, and the model or provider you use today.</li>
+              <li>{CHECK}One person who knows the workload, for a 20-minute call.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="options__note">We’ll agree with you how the examples are shared before any data moves.</p>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="wrap row">
+        <h2>Why we think it’s worth 20 minutes</h2>
+        <div>
+          <div class="big">
+            <div class="ours"><b>96.5%</b><span>strict accuracy for a fine-tuned 4B model on 3,000 held-out tool-calling turns from a public benchmark.</span></div>
+            <div><b>78 to 91%</b><span>lower modeled serving cost than the two frontier APIs we tested, at 1 million requests a month. Modeled, not measured at a customer.</span></div>
+          </div>
+          <p class="more">That is one benchmark, not your workload, which is the point of the audit. <a class="link" href="/research">Read the research</a>, including what failed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="book">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Book your audit call</h2>
+          <p class="lede">20 minutes. We’ll ask what the workload does, your monthly volume, the model you use now, and how you judge a good output.</p>
+        </div>
+        <div class="booker" id="booker" data-booking-url="{BOOKING_URL}">
+          <div class="booker__frame" id="booking-audit" role="region" aria-label="Booking calendar"></div>
+          <div class="booker__fallback" id="booker-fallback" hidden>
+            <h3>Book by email</h3>
+            <p>The calendar isn’t available right now. Email <a class="link" href="mailto:hello@ithillabs.com?subject=AI%20spend%20audit" data-cta="audit-fallback-email">hello@ithillabs.com</a> with two times that work this week and we’ll confirm one.</p>
+          </div>
+          <noscript><div class="booker__fallback"><h3>Book by email</h3><p>The calendar needs JavaScript. Email <a class="link" href="mailto:hello@ithillabs.com?subject=AI%20spend%20audit">hello@ithillabs.com</a> with two times that work and we’ll confirm one.</p></div></noscript>
+        </div>
+        <p class="options__note">Booking runs on Calendly. See our <a class="link" href="privacy.html">privacy page</a> for what that means.</p>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="questions">
+      <div class="wrap split">
+        <h2>Audit questions</h2>
+        <div class="faq">
+{audit_faq_items}
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/js/audit.js" defer></script>"""
+audit_title = "Free AI spend audit · Ithil Labs"
+audit_desc = "Free AI spend audit: we train a small model on 200 to 500 of your past examples, compare accuracy with your current model, and report modeled monthly savings."
+page("audit.html", audit_title, audit_desc, audit, current="audit.html", schema=[
+    {"@type": "Service", "@id": f"{SITE}/audit#service", "name": "Free AI spend audit", "serviceType": "LLM cost and accuracy audit",
+     "provider": {"@id": f"{SITE}/#org"}, "url": f"{SITE}/audit", "areaServed": "Worldwide",
+     "description": "Ithil Labs trains a small open-weight model on 200 to 500 of a company's past examples from one AI workload, compares its accuracy with the company's current model on held-out examples, and reports modeled monthly savings.",
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "url": f"{SITE}/audit"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Free AI spend audit", "item": f"{SITE}/audit"}]},
+    {"@type": "FAQPage", "url": f"{SITE}/audit", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in AUDIT_FAQ]}])
+
+booked = f"""  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>You’re <em>booked.</em></h1>
+        <p class="lede">A calendar invite with the call link is on its way to your inbox. If it doesn’t arrive, email <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split">
+        <h2>Before the call</h2>
+        <div class="prose">
+          <p>You don’t need to send anything yet. It helps to have these in mind:</p>
+          <ul class="ticks">
+            <li>{CHECK}The one workload you’d test first, and what it does.</li>
+            <li>{CHECK}Roughly how many requests it handles a month.</li>
+            <li>{CHECK}The model or provider behind it today.</li>
+            <li>{CHECK}How you tell a good output from a bad one.</li>
+            <li>{CHECK}Whether you can export 200 to 500 past inputs and outputs.</li>
+          </ul>
+          <p>We’ll agree with you how the examples are shared before any data moves.</p>
+          <p class="more"><a class="link" href="/research">Read our research</a> &nbsp; <a class="link" href="ai-spend-calculator.html">Try the cost calculator</a></p>
+        </div>
+      </div>
+    </section>
+  </main>"""
+page("audit/booked.html", "You’re booked · Ithil Labs", "Your AI spend audit call is booked.", booked, noindex=True)
+
+# ================================================================= AI SPEND CALCULATOR
+CALC_FAQ = [
+    ("How do I calculate what an LLM workload costs per month?",
+     "Multiply monthly requests by the cost of one request. One request costs input tokens times the input price plus output tokens times the output price, with prices quoted per million tokens. For example, 1,000,000 requests at 1,500 input and 300 output tokens, priced at $3 and $15 per million, come to $9,000 a month."),
+    ("When is a self-hosted fine-tuned model cheaper than an API?",
+     "When volume is high enough to cover fixed serving costs. In our tool-calling study, the modeled cost at 1 million requests a month was about $1,200 to $1,700 including $1,000 of monthly overhead, against about $7,600 to $12,900 on the two frontier APIs we tested. Against the cheapest API tiers, self-hosting did not pay off below several million requests a month."),
+    ("Are the savings from this calculator guaranteed?",
+     "No. They are modeled from your inputs and from throughput we measured on one benchmark with short requests. Long prompts cost more to serve, and a saving only counts if the smaller model holds your accuracy. The free AI spend audit measures both on your own examples."),
+    ("Does the calculator send my numbers anywhere?",
+     "No. The arithmetic runs in your browser and the values you type are not sent to us."),
+]
+calc_faq_items = "\n".join(
+    f"""            <details>
+              <summary>{html.escape(q)}{PLUS}</summary>
+              <div><p>{html.escape(a)}</p></div>
+            </details>""" for q, a in CALC_FAQ)
+calc_page = f"""  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="eyebrow">Free. Runs in your browser.</p>
+        <h1>AI spend <em>calculator</em></h1>
+        <p class="lede">Enter what one AI workload costs you today. See a modeled monthly cost for a fine-tuned small model doing the same job, and whether switching is worth testing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap calc-grid">
+        <form class="calc-form form" id="calc" novalidate>
+          <fieldset>
+            <legend>Your workload today</legend>
+            <div class="field field--wide">
+              <label for="req">Requests per month</label>
+              <input id="req" type="number" inputmode="numeric" min="0" step="1000" value="1000000">
+            </div>
+            <div class="field">
+              <label for="tin">Input tokens per request</label>
+              <input id="tin" type="number" inputmode="numeric" min="0" step="50" value="1500">
+            </div>
+            <div class="field">
+              <label for="tout">Output tokens per request</label>
+              <input id="tout" type="number" inputmode="numeric" min="0" step="10" value="300">
+            </div>
+            <div class="field">
+              <label for="pin">Input price, $ per 1M tokens</label>
+              <input id="pin" type="number" inputmode="decimal" min="0" step="0.01" value="3">
+            </div>
+            <div class="field">
+              <label for="pout">Output price, $ per 1M tokens</label>
+              <input id="pout" type="number" inputmode="decimal" min="0" step="0.01" value="15">
+            </div>
+            <div class="field field--wide">
+              <label for="bill">Or your monthly bill for this workload, $ <span class="opt">(optional)</span></label>
+              <input id="bill" type="number" inputmode="decimal" min="0" step="100" placeholder="Overrides the token math" aria-describedby="bill-hint">
+              <p class="hint" id="bill-hint">The prices above are examples. Use your provider’s list prices, or enter the bill.</p>
+            </div>
+          </fieldset>
+          <details>
+            <summary>Small-model assumptions</summary>
+            <div class="calc-form__inner">
+              <div class="field">
+                <label for="overhead">Overhead, $ a month</label>
+                <input id="overhead" type="number" inputmode="decimal" min="0" step="100" value="1000">
+              </div>
+              <div class="field">
+                <label for="slo">Serving, low, $ per 1M requests</label>
+                <input id="slo" type="number" inputmode="decimal" min="0" step="10" value="200">
+              </div>
+              <div class="field">
+                <label for="shi">Serving, high, $ per 1M requests</label>
+                <input id="shi" type="number" inputmode="decimal" min="0" step="10" value="700">
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <div class="panel" aria-live="polite">
+          <h2>Modeled estimate</h2>
+          <dl>
+            <div class="result"><dt>You pay today, per month</dt><dd id="out-cur">$9,000<small id="out-cur-note">$9.00 per 1,000 requests, from tokens and prices</small></dd></div>
+            <div class="result"><dt>Fine-tuned small model, modeled, per month</dt><dd id="out-small">$1,200 to $1,700<small>Overhead plus serving. Modeled, not measured on your workload.</small></dd></div>
+            <div class="result result--key"><dt>Modeled monthly saving</dt><dd id="out-save">$7,300 to $7,800<small id="out-save-note">81% to 87% lower, modeled</small></dd></div>
+          </dl>
+          <p class="verdict" id="out-verdict">Worth testing. The saving only counts if a small model holds your accuracy, and that is what the free audit measures on your own examples.</p>
+          <p class="fine" id="out-be">Break-even at your cost per request: about 160,000 requests a month.</p>
+          {audit_btn("calculator", label="Test it on your data, free")}
+          <p class="fine">Every figure here is modeled from the numbers you enter and the assumptions below. None of it is a quote or a measured result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap">
+        <article class="article">
+          <h2 style="margin-top:0">How the estimate works</h2>
+          <p><strong>What you pay today</strong> is requests times the cost of one request: input tokens times the input price, plus output tokens times the output price. If you enter a monthly bill, we use that instead.</p>
+          <p><strong>The small-model cost</strong> is a fixed monthly overhead plus a serving cost. Serving is a low-to-high range per million requests, and it never drops below one million requests’ worth, because a GPU costs money whether or not it is busy.</p>
+          <p><strong>The modeled saving</strong> is the difference. It is shown as a range because the serving cost is a range.</p>
+
+          <h2>Where the defaults come from</h2>
+          <p>They come from the cost section of <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>. There, a fine-tuned 4B model served 72.5 requests a second on one H100 at full load, a floor of about $0.017 per 1,000 requests in GPU time alone. That floor is not an all-in price. With $1,000 a month of overhead, the modeled cost at 1 million requests a month was about $1,200 to $1,700. The two frontier APIs we tested cost $7.61 and $12.87 per 1,000 requests on the same task, so the modeled cost was 78 to 91% lower. No customer has measured these savings.</p>
+
+          <h2>What it leaves out</h2>
+          <ul>
+            <li><strong>Accuracy.</strong> A cheaper model that gets more answers wrong is not a saving. The calculator cannot tell you whether a small model can do your task.</li>
+            <li><strong>Request size.</strong> The study used short tool-calling requests. Long documents take more GPU time per request, so raise the serving range if your prompts are long.</li>
+            <li><strong>Cheaper API tiers.</strong> In the same study, cheaper API models cost $0.14 to $0.47 per 1,000 requests with lower accuracy on the task. If one of those is good enough for you, it will usually beat self-hosting below several million requests a month.</li>
+            <li><strong>One-off work.</strong> Collecting examples, building the test set and integrating the model are not in the monthly figure.</li>
+          </ul>
+
+          <h2>From an estimate to a measurement</h2>
+          <p>The <a class="link" href="audit.html" data-cta="calculator-body">free AI spend audit</a> replaces the assumptions with numbers from your workload. We train a small model on 200 to 500 of your past examples, compare its accuracy with your current model on examples it never saw, and report modeled monthly savings at your volume.</p>
+
+          <h2>Common questions</h2>
+          <div class="faq">
+{calc_faq_items}
+          </div>
+        </article>
+      </div>
+    </section>
+
+{closer()}
+  </main>
+  <script src="/assets/js/calculator.js" defer></script>"""
+calc_title = "AI spend calculator: API cost vs a fine-tuned small model"
+calc_desc = "Free calculator: enter your monthly requests, tokens and API prices to see a modeled monthly cost for a fine-tuned small model and whether switching is worth testing."
+page("ai-spend-calculator.html", f"{calc_title} · Ithil Labs", calc_desc, calc_page, current="ai-spend-calculator.html", schema=[
+    {"@type": "WebApplication", "@id": f"{SITE}/ai-spend-calculator#app", "name": "AI spend calculator", "url": f"{SITE}/ai-spend-calculator",
+     "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+     "description": calc_desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": f"{SITE}/#org"}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "AI spend calculator", "item": f"{SITE}/ai-spend-calculator"}]},
+    {"@type": "FAQPage", "url": f"{SITE}/ai-spend-calculator", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in CALC_FAQ]}])
+
+# ================================================================= GLOSSARY
+# Plain definitions answer engines can quote. Each term links to the page that goes deeper.
+GLOSSARY = [
+    ("AI spend audit", "A check of what one AI workload costs and whether a cheaper model can do it at the same quality. It ends with an accuracy comparison on held-out examples and a modeled monthly saving.", "/blog/what-is-an-ai-spend-audit"),
+    ("Small language model", "A language model with a few billion parameters or fewer, small enough to train and serve on a single GPU. On one narrow task a fine-tuned small model can come close to much larger models; test it on your own held-out examples. On broad tasks it usually cannot.", "/blog/how-small-can-a-fine-tuned-model-be"),
+    ("Frontier model", "The largest general-purpose models from providers such as OpenAI, Anthropic and Google, usually reached through a paid API and billed per token.", "/blog/small-models-vs-frontier-models"),
+    ("Open-weight model", "A model whose trained weights are published, so anyone can download, fine-tune and run it under the terms of its license. Qwen, Llama, Mistral and Gemma are open-weight families.", "/blog/open-weight-vs-closed-models"),
+    ("Fine-tuning", "Further training of an existing model on examples of one task so it does that task better or more cheaply. It changes the model's weights, unlike prompting.", "/blog/is-fine-tuning-worth-it"),
+    ("Post-training", "Training done to a model after pretraining, such as supervised fine-tuning, preference training and reinforcement learning. Task-specific post-training aims one model at one job.", "/blog/what-is-task-specific-post-training"),
+    ("LoRA", "Low-rank adaptation. A fine-tuning method that trains a small set of added weights while the base model stays frozen, which cuts memory and training cost.", "/blog/lora-vs-full-fine-tuning"),
+    ("Distillation", "Training a smaller model to copy the outputs of a larger one on a task, so the small model can stand in for the large one.", "/blog/what-is-llm-distillation"),
+    ("Function calling", "Also called tool calling. The model decides whether to call a tool and returns the function name and arguments as structured data for software to run.", "/blog/small-language-model-for-function-calling"),
+    ("Structured output", "Model output that must follow a fixed format, usually JSON matching a schema, so other software can read it.", "/blog/constrained-decoding-structured-output"),
+    ("Constrained decoding", "Restricting which tokens a model may produce so its output always fits a grammar or schema. It guarantees the format. The content can still be wrong.", "/blog/constrained-decoding-structured-output"),
+    ("Held-out test set", "Examples kept out of training and used only to score the model. A result on held-out data is the honest estimate of how a model handles new inputs.", "/blog/how-to-evaluate-a-model-replacement"),
+    ("Strict accuracy", "A scoring rule where an answer counts only if every part is right. For a tool call that means the decision to call, the function and every argument.", "/research/fine-tuned-4b-model-vs-frontier-models-tool-calling"),
+    ("Prompt engineering", "Improving results by changing the instructions and examples sent to a model, without training it. Cheaper to try than fine-tuning, and often the right first step.", "/blog/prompt-engineering-vs-fine-tuning"),
+    ("Retrieval-augmented generation (RAG)", "Looking up relevant documents at request time and adding them to the prompt. It suits changing knowledge; fine-tuning suits a repeated behaviour.", "/blog/fine-tuning-vs-rag"),
+    ("Cost per 1,000 requests", "What a model costs to answer a thousand requests of a given size. It makes API pricing and self-served GPU cost comparable.", "/blog/llm-cost-per-1000-requests"),
+    ("Inference cost", "The running cost of using a trained model: API fees, or GPU time and the people and systems that keep it serving.", "/blog/how-to-reduce-llm-inference-costs"),
+]
+
+GLOSSARY_FAQ = [
+    ("What is the difference between a small language model and a frontier model?", "Size and scope. A frontier model is a very large general model reached through an API. A small language model has a few billion parameters and, once fine-tuned, is aimed at one task, where it can be much cheaper to run."),
+    ("Is fine-tuning the same as training a model from scratch?", "No. Fine-tuning starts from a model that is already trained and adjusts it with examples of one task. Training from scratch costs far more and is rarely needed."),
+]
+
+def glossary_page():
+    rows = "\n".join(f'''          <div id="{re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")}">
+            <dt>{t}</dt>
+            <dd>{d} <a class="link" href="{u}">Read more</a></dd>
+          </div>''' for t, d, u in GLOSSARY)
+    main = f'''  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <h1>LLM cost and fine-tuning glossary</h1>
+        <p class="lede">Plain definitions of the terms that come up when you compare AI models, cut API spend or fine-tune a small model.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <dl class="termlist">
+{rows}
+        </dl>
+        <div class="faq" style="margin-top:56px">
+{faq_block(GLOSSARY_FAQ)}
+        </div>
+      </div>
+    </section>
+
+{closer()}
+  </main>'''
+    url = f"{SITE}/glossary"
+    terms = {"@type": "DefinedTermSet", "@id": f"{url}#terms", "name": "LLM cost and fine-tuning glossary", "url": url,
+             "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t, "description": d, "url": f"{SITE}{u}",
+                                 "inDefinedTermSet": f"{url}#terms"} for t, d, u in GLOSSARY]}
+    crumbs = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+        {"@type": "ListItem", "position": 2, "name": "Glossary", "item": url}]}
+    faqpage = {"@type": "FAQPage", "url": url, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in GLOSSARY_FAQ]}
+    page("glossary.html", "LLM cost and fine-tuning glossary · Ithil Labs",
+         "Plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding, held-out tests and LLM cost per 1,000 requests.",
+         main, schema=[terms, crumbs, faqpage])
+
 
 # ================================================================= TEAM
 founders = [{"@type": "Person", "name": p["name"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Texas A&M University"},
@@ -423,7 +851,7 @@ guide = f'''  <main id="main">
             <li><strong>You have examples.</strong> Logged inputs and outputs from the current model, or examples you can label, to train on and to hold out for testing.</li>
             <li><strong>The task is stable.</strong> Requirements don’t change every week. A trained model learns the task as it was when the examples were collected.</li>
           </ol>
-          <p>Latency, privacy and vendor independence are extra reasons to switch. An open-weight model can run on infrastructure you choose.</p>
+          <p>Latency and vendor independence are extra reasons to switch. An open-weight model doesn’t change under you when a provider updates or retires a model.</p>
 
           <h2>When not to replace your frontier model</h2>
           <ul>
@@ -445,7 +873,7 @@ guide = f'''  <main id="main">
           <p><strong>Post-training</strong> is any training after a model’s initial pre-training. <strong>Fine-tuning</strong> on examples of your task is one form of it. <strong>Distillation</strong> trains a smaller model on a larger model’s outputs, which is a natural fit when a frontier model is already doing the job.</p>
 
           <h2>How Ithil Labs does this</h2>
-          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. Engagements start with a <a class="link" href="pilots.html">one-month pilot</a>. See the <a class="link" href="faq.html">FAQ</a> for more.</p>
+          <p>Ithil Labs post-trains smaller open-weight models on examples from your workload, builds the system around them, and compares each candidate with your frontier model on held-out work for quality and cost. In <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>, a fine-tuned 4B model reached 95.7% strict accuracy on tools it never saw, for $3.09 of GPU time on the training run. That is one benchmark. To see what happens on your workload, start with the <a class="link" href="audit.html" data-cta="guide">free AI spend audit</a>, then a <a class="link" href="pilots.html">one-month pilot</a>.</p>
         </article>
       </div>
     </section>
@@ -463,7 +891,7 @@ contact = f'''  <main id="main">
     <section class="page-head page-head--glow">
       <div class="wrap">
         <h1>Start a pilot</h1>
-        <p class="lede">Three quick questions about the workload you’d like to move off a frontier model. It takes about a minute.</p>
+        <p class="lede">Three quick questions about the workload you’d like to move off a frontier model. It takes about a minute, and a founder will reply by email to set up a short call. Want numbers first? The <a class="link" href="audit.html" data-cta="request">free AI spend audit</a> tests it on your own examples.</p>
       </div>
     </section>
 
@@ -670,10 +1098,12 @@ privacy = f'''  <main id="main">
     <section class="section">
       <div class="wrap">
         <article class="article">
-          <p class="meta">Last updated December 8, 2026</p>
+          <p class="meta">Last updated December 9, 2026</p>
           <h2>What we collect</h2>
           <p>When you contact us by email or through the pilot form, we receive what you choose to send: usually your name, work email, company and a description of your workload. When you submit the pilot form, our server passes what you entered to our email provider (Resend), which delivers it to our team’s inbox. The website itself doesn’t keep a copy.</p>
-          <p>We use Vercel Web Analytics to count visits and see which pages are read. It doesn’t use cookies and doesn’t identify you personally. This site uses no advertising cookies. Like most websites, our hosting provider (Vercel) also keeps standard server logs, such as IP addresses and the pages requested, to run and secure the site.</p>
+          <p>We use Vercel Web Analytics to count visits, see which pages are read, and count clicks on booking buttons and completed bookings. It doesn’t use cookies and doesn’t identify you personally. This site uses no advertising cookies. Like most websites, our hosting provider (Vercel) also keeps standard server logs, such as IP addresses and the pages requested, to run and secure the site.</p>
+          <h2>Booking a call</h2>
+          <p>The calendar on our audit page is provided by Calendly and loads from their servers. If you book a call, the details you enter (such as your name, email, company and answers to the booking questions) go to Calendly, which sends them to us and adds the meeting to our calendar. Calendly handles that information under its own privacy policy.</p>
           <h2>How we use it</h2>
           <p>We use what you send to reply to you, understand your workload and scope a pilot. We don’t sell your information or share it with anyone for marketing.</p>
           <h2>Data from pilots</h2>
@@ -699,7 +1129,7 @@ notfound = f'''  <main id="main">
       </div>
     </section>
   </main>'''
-page("404.html", "Page not found · Ithil Labs", "This page doesn’t exist.", notfound)
+page("404.html", "Page not found · Ithil Labs", "This page doesn’t exist.", notfound, noindex=True)
 # ================================================================= SITEMAP
 # ================================================================= RESEARCH AND BLOG
 # Article bodies live in tools/content/<name>.html; everything around them comes from here.
@@ -715,8 +1145,11 @@ def faq_block(items):
               <div><p>{html.escape(a)}</p></div>
             </details>''' for q, a in items)
 
-def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPosting", extra=None, cite=None):
+def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPosting", extra=None, cite=None, related=None):
     path, url = f"{section}/{slug}.html", f"{SITE}/{section}/{slug}"
+    LASTMOD[path] = date
+    related_html = "" if not related else "\n          <h2>Keep reading</h2>\n          <ul class=\"related\">\n" + "\n".join(
+        f'            <li><a class="link" href="{u}">{t}</a></li>' for u, t in related) + "\n          </ul>"
     content = (CONTENT / body).read_text()
     cite_html = f'''
           <h2>Cite this work</h2>
@@ -735,10 +1168,14 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
         <article class="article">
           <p class="meta">{label}<time datetime="{date}">{human_date(date)}</time></p>
 {content}
+          <aside class="callout">
+            <p><strong>Want this tested on your own workload?</strong> The free AI spend audit trains a small model on 200 to 500 of your past examples and compares it with the model you run today.</p>
+            <p><a class="link" href="/audit" data-cta="article">See how the audit works</a> &nbsp; <a class="link" href="/ai-spend-calculator">Estimate your savings</a></p>
+          </aside>
           <h2>Common questions</h2>
           <div class="faq">
 {faq_block(faq)}
-          </div>{cite_html}
+          </div>{related_html}{cite_html}
         </article>
       </div>
     </section>
@@ -747,7 +1184,7 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
   </main>'''
     article = {"@type": kind, "headline": title, "description": desc, "url": url, "mainEntityOfPage": url,
                "datePublished": date, "dateModified": date, "inLanguage": "en", "image": og_image(f"{section}/{slug}"),
-               "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}, **(extra or {})}
+               "author": {"@id": f"{SITE}/#org"}, "publisher": {"@id": f"{SITE}/#org"}, "isPartOf": {"@id": f"{SITE}/#website"}, **(extra or {})}
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
         {"@type": "ListItem", "position": 2, "name": section.capitalize(), "item": f"{SITE}/{section}"},
@@ -840,13 +1277,22 @@ listing("research", "Research",
           summary="A code-book training stage plus a task adapter, tested on notes written outside our own data generator. We’ll publish when the study finishes.")])
 
 BLOG = json.loads((CONTENT / "blog.json").read_text())
-blog_entries = [dict(post("blog", slug, b["title"], b["desc"], b["lede"], b["date"], "", f"blog-{slug}.html", b["faq"]), summary=b["desc"])
+SLUGS = list(BLOG)
+def related_for(slug):
+    """Links at the end of each post: the post's own "related" list if set, else the next three posts,
+    always followed by the main study, so every article links into the evidence."""
+    picks = BLOG[slug].get("related") or [SLUGS[(SLUGS.index(slug) + k) % len(SLUGS)] for k in (1, 2, 3)]
+    out = [(f"/blog/{r}", BLOG[r]["title"]) for r in picks if r in BLOG and r != slug][:3]
+    return out + [("/research/fine-tuned-4b-model-vs-frontier-models-tool-calling", "Study: a fine-tuned 4B model vs frontier models on tool calling")]
+blog_entries = [dict(post("blog", slug, b["title"], b["desc"], b["lede"], b["date"], "", f"blog-{slug}.html", b["faq"],
+                          related=related_for(slug)), summary=b["desc"])
                 for slug, b in BLOG.items()]
 listing("blog", "Blog",
     "Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.",
     blog_entries)
 
-urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{UPDATED}</lastmod></url>" for p in PAGES)
+glossary_page()  # defined above; called here because it needs faq_block()
+urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>" for p in PAGES)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 def text(h):
     h = re.sub(r"<(script|style|svg|figure)\b.*?</\1>", "", h, flags=re.S)
@@ -858,6 +1304,6 @@ docs = [(f"{SITE}/research/{r['slug']}", r["title"], r["desc"], f"research-{n}.h
         for r, n in ((r1, "tool-calling"), (r2, "held-out"))]
 docs += [(f"{SITE}/blog/{k}", b["title"], b["lede"], f"blog-{k}.html") for k, b in BLOG.items()]
 full = "\n\n".join(f"## {t}\n\nURL: {u}\n\n{d}\n\n{text((CONTENT / f).read_text())}" for u, t, d, f in docs)
-faq_txt = "\n\n".join(f"### {q}\n{a}" for q, a in FAQ)
+faq_txt = "\n\n".join(f"### {q}\n{a}" for q, a in FAQ + AUDIT_FAQ + CALC_FAQ)
 (ROOT / "llms-full.txt").write_text(f"# Ithil Labs: full text\n\n> {ORG['description']} Contact: hello@ithillabs.com. Index: {SITE}/llms.txt\n\n## FAQ\n\n{faq_txt}\n\n{full}\n")
 print("built", len(PAGES), "pages")

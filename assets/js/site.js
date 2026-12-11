@@ -48,3 +48,13 @@
   };
   stars.forEach((el) => { place(el); el.addEventListener('animationiteration', () => place(el)); });
 })();
+
+// Analytics: every "Book your free audit" link carries data-cta="<where>". One event per click, so the
+// Vercel Analytics funnel reads: audit_cta_click -> /audit page view -> audit_booking_success (-> /audit/booked).
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('[data-cta]');
+  if (!a || !window.va) return;
+  // Clicks made on /audit itself (jump to the calendar, email fallback) are not funnel entries.
+  if (/^\/audit\/?$/.test(location.pathname)) return;
+  window.va('event', { name: 'audit_cta_click', data: { location: a.dataset.cta, page: location.pathname } });
+});

@@ -1,0 +1,32 @@
+<h2>Definition</h2>
+<p>An AI spend audit takes one AI workload you already run and answers two questions. What does it cost you each month? And could a cheaper model do the same job at the same quality? The output is a short report with a measured accuracy comparison and a modeled savings figure.</p>
+
+<h2>What an audit covers</h2>
+<ol>
+  <li><strong>Cost by call site.</strong> Which prompts account for the bill. In most products one or two calls carry most of the spend.</li>
+  <li><strong>The task itself.</strong> What goes in, what comes out, and how you tell a good output from a bad one.</li>
+  <li><strong>A candidate replacement.</strong> A smaller model, trained on past examples of the task.</li>
+  <li><strong>A held-out comparison.</strong> Both models scored the same way on examples the candidate never saw.</li>
+  <li><strong>Modeled savings.</strong> What the switch would save at your volume, with every assumption listed.</li>
+</ol>
+
+<h2>How to run one yourself</h2>
+<ol>
+  <li>Export a month of usage and group it by prompt or endpoint.</li>
+  <li>Pick the largest call that does one narrow, repeated job.</li>
+  <li>Pull 200 to 500 logged inputs with the outputs you accepted.</li>
+  <li>Set aside a fifth of them for testing. Train or prompt a cheaper model on the rest.</li>
+  <li>Score the current model and the candidate on the held-out set with the same rule.</li>
+  <li>Estimate serving cost for the candidate. The <a href="/ai-spend-calculator">AI spend calculator</a> does the arithmetic.</li>
+</ol>
+
+<h2>How to read the result</h2>
+<ul>
+  <li><strong>Accuracy matches and modeled cost is much lower:</strong> worth a pilot on live traffic.</li>
+  <li><strong>Accuracy is close but short:</strong> more examples or retrieval may close it. See <a href="/blog/how-many-examples-to-fine-tune-an-llm">how many examples you need</a>.</li>
+  <li><strong>Accuracy is far off, or the saving is small:</strong> keep what you have. That is a useful answer too.</li>
+</ul>
+<p>Treat any savings figure as a model until it has been measured on production traffic.</p>
+
+<h2>How Ithil Labs runs it</h2>
+<p>Our <a href="/audit">free AI spend audit</a> follows the steps above. You share 200 to 500 past examples from one workload. We train a small open-weight model on them, compare its accuracy with your current model on held-out examples, and report modeled monthly savings. We agree with you how examples are shared before any data moves.</p>

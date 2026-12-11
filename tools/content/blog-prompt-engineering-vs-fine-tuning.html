@@ -1,0 +1,35 @@
+<h2>The short version</h2>
+<p>Improve the prompt first. It is free and fast. Fine-tune when the prompt has stopped improving, the task repeats at volume, and errors cost you something. On one benchmark we measured the gap directly, and it was large.</p>
+
+<h2>What we measured</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a> we wrote four prompts for Qwen3-4B, picked the best one on development data, and compared it with the same model fine-tuned with LoRA. The test was 3,000 held-out turns from a public benchmark.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Qwen3-4B</th><th class="n">Seen tools</th><th class="n">Unseen tools</th><th class="n">Wrong transactional calls</th></tr></thead>
+  <tbody>
+    <tr><td>Best of four prompts</td><td class="n">73.6%</td><td class="n">67.7%</td><td class="n">10.3%</td></tr>
+    <tr class="ours"><td>Fine-tuned with LoRA</td><td class="n">97.2%</td><td class="n">95.7%</td><td class="n">0.7%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Fine-tuning added 23.6 points on seen tools and 28.1 on unseen tools. The share of turns with a wrong transactional call, such as booking or paying with the wrong arguments, fell from 10.3% to 0.7%. The training run took 42 minutes on one H100 and cost $3.09 in GPU time.</p>
+
+<h2>A bigger model with a good prompt did not close the gap</h2>
+<p>We also tried the best prompt on Qwen3-14B, a model more than three times the size. It scored 69.9% on unseen tools, about two points above the 4B model with the same treatment. A 4B model trained on 400 examples beat every prompt we tried on every open model up to 14B.</p>
+
+<h2>When the prompt is the right tool</h2>
+<ul>
+  <li><strong>Low volume.</strong> If the call runs a few hundred times a day, the engineering time for training will not pay back.</li>
+  <li><strong>The task is still changing.</strong> A prompt can change this afternoon. A trained model needs new examples and a new test.</li>
+  <li><strong>The model is missing facts.</strong> Training teaches behaviour and format. For facts, put them in the prompt with retrieval. See <a href="/blog/fine-tuning-vs-rag">fine-tuning vs RAG</a>.</li>
+  <li><strong>You cannot score outputs.</strong> Without a test set you cannot tell whether training helped.</li>
+</ul>
+
+<h2>When to fine-tune</h2>
+<ul>
+  <li>One call runs thousands of times a day with the same shape of input and output.</li>
+  <li>Your prompt has grown long, and each new rule breaks an old one.</li>
+  <li>Format errors or wrong actions reach users.</li>
+  <li>You pay frontier-model prices for a narrow job.</li>
+</ul>
+<p>These results come from one task and one dataset. On your task the gap could be smaller, so measure it on held-out examples before you decide.</p>

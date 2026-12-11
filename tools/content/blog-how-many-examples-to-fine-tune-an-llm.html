@@ -1,0 +1,34 @@
+<h2>What we measured</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a> we fine-tuned Qwen3-4B with LoRA on 100, 400, 1,600 and 6,400 examples from a public benchmark, then tested each model on 3,000 held-out turns. Half of those turns used tools the model had never seen.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Training examples</th><th class="n">Seen tools</th><th class="n">Unseen tools</th></tr></thead>
+  <tbody>
+    <tr><td>Best prompt, no training</td><td class="n">73.6%</td><td class="n">67.7%</td></tr>
+    <tr><td>100</td><td class="n">80.3%</td><td class="n">73.9%</td></tr>
+    <tr><td>400</td><td class="n">90.7%</td><td class="n">84.0%</td></tr>
+    <tr><td>1,600</td><td class="n">95.6%</td><td class="n">91.3%</td></tr>
+    <tr class="ours"><td>6,400</td><td class="n">97.2%</td><td class="n">95.7%</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Strict accuracy on one benchmark, Schema-Guided Dialogue. The 1,600 and 6,400 rows are means of three training runs. The 100 and 400 rows are single runs, so read them as rough.</p>
+
+<h2>How to read the curve</h2>
+<ul>
+  <li><strong>100 examples already beat the best prompt</strong> we could write for the same model, on both seen and unseen tools.</li>
+  <li><strong>Each fourfold increase bought less.</strong> Going from 100 to 400 added about 10 points on unseen tools. Going from 1,600 to 6,400 added about 4.</li>
+  <li><strong>The last points are the expensive ones.</strong> If 91% is good enough for your task, 1,600 examples got there. If you need 95%, plan for several thousand.</li>
+</ul>
+
+<h2>When more examples make things worse</h2>
+<p>More data is not always safer. In <a href="/research/what-narrow-fine-tuning-cannot-teach">a second study</a> on diagnosis coding with synthetic notes, adapters trained on 1,600 examples still recalled one held-out code in up to 79 of 87 cases. At 6,400 examples, all three adapters recalled it in 0 of 87. The extra training taught the model to answer only from the codes it had seen. Accuracy on the development set gave no warning.</p>
+
+<h2>A practical starting point</h2>
+<ol>
+  <li>Start with 200 to 500 real examples. That is enough to see whether training helps at all.</li>
+  <li>Hold some back. Never test on examples the model trained on.</li>
+  <li>Include cases the model has not seen: new categories, new tools, odd inputs.</li>
+  <li>Add examples in steps and stop when the held-out score flattens.</li>
+</ol>
+<p>The number depends on the task. A fixed output format with a few dozen labels needs far fewer examples than a task with thousands of possible answers.</p>

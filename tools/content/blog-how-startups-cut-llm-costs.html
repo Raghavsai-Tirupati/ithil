@@ -1,0 +1,32 @@
+<h2>How do startups cut LLM costs without losing quality?</h2>
+<p>Work from cheap changes to larger ones, and test quality on held-out examples before each switch. Start by finding the one or two prompts that drive your bill, then shorten them, cache what repeats and cap output length. If one narrow task still runs at high volume, a fine-tuned small model is the biggest lever, with a modeled saving of 78 to 91% against two tested frontier-tier APIs at 1 million requests a month.</p>
+
+<h2>What should you do first?</h2>
+<ol>
+  <li><strong>Break the bill down by prompt.</strong> Most startups find that one or two calls cause most of the spend. Work on those only.</li>
+  <li><strong>Shorten the prompt.</strong> Remove old instructions and unused examples. Fewer input tokens cost less on every call.</li>
+  <li><strong>Turn on prompt caching.</strong> If your provider supports it, a long fixed prefix can be reused across calls. Check the provider's current pricing for the discount.</li>
+  <li><strong>Cap output length.</strong> Ask for the fields you use and stop there.</li>
+  <li><strong>Batch work that can wait.</strong> Overnight jobs rarely need real-time responses.</li>
+  <li><strong>Try a cheaper tier.</strong> Run it on your held-out examples and see if it clears your quality bar.</li>
+  <li><strong>Route by difficulty, with a test.</strong> Be careful here. In our research, a router that used model confidence did not improve accuracy.</li>
+  <li><strong>Replace one task with a fine-tuned small model.</strong> Do this last, and only for a narrow, repeated job.</li>
+</ol>
+<p>The first seven steps are covered in <a href="/blog/how-to-reduce-llm-inference-costs">how to reduce LLM inference costs</a>.</p>
+
+<h2>When does a fine-tuned small model pay off?</h2>
+<p>It pays off at volume. In our tool-calling cost model, two frontier APIs cost $7.61 and $12.87 per 1,000 short requests. A fine-tuned Qwen3-4B on one H100 handled 72.5 requests a second at full load, a raw GPU floor of about $0.017 per 1,000 requests. That floor excludes idle time, engineering and monitoring. With $1,000 of monthly overhead added, we modeled about $1,200 to $1,700 a month at 1 million requests, against $7,600 to $12,900 on the two APIs.</p>
+<p>Cheaper API tiers in that test cost $0.14 to $0.47 per 1,000 requests, with lower task accuracy. Against those, self-hosting can lose below several million requests a month. Read the full comparison in <a href="/blog/self-hosted-llm-vs-api-cost">self-hosted LLM vs API</a>.</p>
+
+<h2>How do you protect quality?</h2>
+<ul>
+  <li><strong>Build the test set before you change anything.</strong> Use real traffic and score it with an automatic check.</li>
+  <li><strong>Set the margin first.</strong> Decide how much accuracy you can give up, then compare against it.</li>
+  <li><strong>Include inputs the new model has not seen.</strong> On unseen tools, our fine-tuned 4B model scored 95.7% and a tuned prompt on the same model scored 67.7%.</li>
+  <li><strong>Count the costly errors.</strong> Wrong transactional calls fell from 10.3% to 0.7% after fine-tuning in that test.</li>
+  <li><strong>Keep a fallback.</strong> Send inputs that fail validation to the stronger model.</li>
+</ul>
+
+<h2>What does this not cover?</h2>
+<p>These results come from a public tool-calling benchmark, and the savings are modeled. No customer has measured them. A small model fits one repeated, well-defined task at volume. It is a poor fit for broad reasoning, changing tasks or low volume, as we describe in <a href="/blog/when-not-to-fine-tune-an-llm">when not to fine-tune an LLM</a>.</p>
+<p>To estimate your own numbers, use the <a href="/ai-spend-calculator">AI spend calculator</a>, or ask for an <a href="/audit">AI spend audit</a> on one workload.</p>

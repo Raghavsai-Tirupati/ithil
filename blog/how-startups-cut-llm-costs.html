@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How startups cut LLM costs without losing quality · Ithil Labs</title>
+  <meta name="description" content="An eight-step order for cutting LLM spend: trim prompts, cache, batch, try cheaper tiers, then fine-tune a small model for one high-volume task. Test first.">
+  <link rel="canonical" href="https://www.ithillabs.com/blog/how-startups-cut-llm-costs">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/blog/how-startups-cut-llm-costs">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="How startups cut LLM costs without losing quality · Ithil Labs">
+  <meta property="og:description" content="An eight-step order for cutting LLM spend: trim prompts, cache, batch, try cheaper tiers, then fine-tune a small model for one high-volume task. Test first.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="How startups cut LLM costs without losing quality · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How startups cut LLM costs without losing quality · Ithil Labs">
+  <meta name="twitter:description" content="An eight-step order for cutting LLM spend: trim prompts, cache, batch, try cheaper tiers, then fine-tune a small model for one high-volume task. Test first.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How startups cut LLM costs without losing quality",
+      "description": "An eight-step order for cutting LLM spend: trim prompts, cache, batch, try cheaper tiers, then fine-tune a small model for one high-volume task. Test first.",
+      "url": "https://www.ithillabs.com/blog/how-startups-cut-llm-costs",
+      "mainEntityOfPage": "https://www.ithillabs.com/blog/how-startups-cut-llm-costs",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en",
+      "image": "https://www.ithillabs.com/assets/img/og.jpg",
+      "author": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "isPartOf": {
+        "@id": "https://www.ithillabs.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ithillabs.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How startups cut LLM costs without losing quality",
+          "item": "https://www.ithillabs.com/blog/how-startups-cut-llm-costs"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/blog/how-startups-cut-llm-costs",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the first step to reduce LLM costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Break your bill down by prompt. One or two high-volume calls usually drive most of the spend, so shorten those prompts, turn on caching and cap output length first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "At what volume does a fine-tuned small model beat an API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Against two frontier APIs we tested, self-hosting was modeled as cheaper at 1 million requests a month ($1,200 to $1,700 against $7,600 to $12,900). Against the cheapest API tiers it can take several million requests a month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I keep quality when switching models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Build a held-out test set from real traffic before you change anything, set an accuracy margin in advance, include inputs the new model has not seen, and keep a fallback to the stronger model for inputs that fail validation."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="small"><a class="link" href="/blog">Blog</a></p>
+        <h1 style="max-width:20ch;margin-top:18px">How startups cut LLM costs without losing quality</h1>
+        <p class="lede">Work from cheap changes to larger ones and test quality on held-out examples before each switch. If one narrow task still runs at high volume, a fine-tuned small model is the biggest lever, with a modeled saving of 78 to 91% against two tested frontier-tier APIs at 1 million requests a month.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+<h2>How do startups cut LLM costs without losing quality?</h2>
+<p>Work from cheap changes to larger ones, and test quality on held-out examples before each switch. Start by finding the one or two prompts that drive your bill, then shorten them, cache what repeats and cap output length. If one narrow task still runs at high volume, a fine-tuned small model is the biggest lever, with a modeled saving of 78 to 91% against two tested frontier-tier APIs at 1 million requests a month.</p>
+
+<h2>What should you do first?</h2>
+<ol>
+  <li><strong>Break the bill down by prompt.</strong> Most startups find that one or two calls cause most of the spend. Work on those only.</li>
+  <li><strong>Shorten the prompt.</strong> Remove old instructions and unused examples. Fewer input tokens cost less on every call.</li>
+  <li><strong>Turn on prompt caching.</strong> If your provider supports it, a long fixed prefix can be reused across calls. Check the provider's current pricing for the discount.</li>
+  <li><strong>Cap output length.</strong> Ask for the fields you use and stop there.</li>
+  <li><strong>Batch work that can wait.</strong> Overnight jobs rarely need real-time responses.</li>
+  <li><strong>Try a cheaper tier.</strong> Run it on your held-out examples and see if it clears your quality bar.</li>
+  <li><strong>Route by difficulty, with a test.</strong> Be careful here. In our research, a router that used model confidence did not improve accuracy.</li>
+  <li><strong>Replace one task with a fine-tuned small model.</strong> Do this last, and only for a narrow, repeated job.</li>
+</ol>
+<p>The first seven steps are covered in <a href="/blog/how-to-reduce-llm-inference-costs">how to reduce LLM inference costs</a>.</p>
+
+<h2>When does a fine-tuned small model pay off?</h2>
+<p>It pays off at volume. In our tool-calling cost model, two frontier APIs cost $7.61 and $12.87 per 1,000 short requests. A fine-tuned Qwen3-4B on one H100 handled 72.5 requests a second at full load, a raw GPU floor of about $0.017 per 1,000 requests. That floor excludes idle time, engineering and monitoring. With $1,000 of monthly overhead added, we modeled about $1,200 to $1,700 a month at 1 million requests, against $7,600 to $12,900 on the two APIs.</p>
+<p>Cheaper API tiers in that test cost $0.14 to $0.47 per 1,000 requests, with lower task accuracy. Against those, self-hosting can lose below several million requests a month. Read the full comparison in <a href="/blog/self-hosted-llm-vs-api-cost">self-hosted LLM vs API</a>.</p>
+
+<h2>How do you protect quality?</h2>
+<ul>
+  <li><strong>Build the test set before you change anything.</strong> Use real traffic and score it with an automatic check.</li>
+  <li><strong>Set the margin first.</strong> Decide how much accuracy you can give up, then compare against it.</li>
+  <li><strong>Include inputs the new model has not seen.</strong> On unseen tools, our fine-tuned 4B model scored 95.7% and a tuned prompt on the same model scored 67.7%.</li>
+  <li><strong>Count the costly errors.</strong> Wrong transactional calls fell from 10.3% to 0.7% after fine-tuning in that test.</li>
+  <li><strong>Keep a fallback.</strong> Send inputs that fail validation to the stronger model.</li>
+</ul>
+
+<h2>What does this not cover?</h2>
+<p>These results come from a public tool-calling benchmark, and the savings are modeled. No customer has measured them. A small model fits one repeated, well-defined task at volume. It is a poor fit for broad reasoning, changing tasks or low volume, as we describe in <a href="/blog/when-not-to-fine-tune-an-llm">when not to fine-tune an LLM</a>.</p>
+<p>To estimate your own numbers, use the <a href="/ai-spend-calculator">AI spend calculator</a>, or ask for an <a href="/audit">AI spend audit</a> on one workload.</p>
+
+          <aside class="callout">
+            <p><strong>Want this tested on your own workload?</strong> The free AI spend audit trains a small model on 200 to 500 of your past examples and compares it with the model you run today.</p>
+            <p><a class="link" href="/audit" data-cta="article">See how the audit works</a> &nbsp; <a class="link" href="/ai-spend-calculator">Estimate your savings</a></p>
+          </aside>
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>What is the first step to reduce LLM costs?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Break your bill down by prompt. One or two high-volume calls usually drive most of the spend, so shorten those prompts, turn on caching and cap output length first.</p></div>
+            </details>
+            <details>
+              <summary>At what volume does a fine-tuned small model beat an API?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Against two frontier APIs we tested, self-hosting was modeled as cheaper at 1 million requests a month ($1,200 to $1,700 against $7,600 to $12,900). Against the cheapest API tiers it can take several million requests a month.</p></div>
+            </details>
+            <details>
+              <summary>How do I keep quality when switching models?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Build a held-out test set from real traffic before you change anything, set an accuracy margin in advance, include inputs the new model has not seen, and keep a fallback to the stronger model for inputs that fail validation.</p></div>
+            </details>
+          </div>
+          <h2>Keep reading</h2>
+          <ul class="related">
+            <li><a class="link" href="/blog/what-is-an-ai-spend-audit">What is an AI spend audit?</a></li>
+            <li><a class="link" href="/blog/self-hosted-llm-vs-api-cost">Self-hosted LLM vs API: where is the break-even?</a></li>
+            <li><a class="link" href="/blog/prompt-engineering-vs-fine-tuning">Prompt engineering vs fine-tuning: when is a better prompt not enough?</a></li>
+            <li><a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Study: a fine-tuned 4B model vs frontier models on tool calling</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

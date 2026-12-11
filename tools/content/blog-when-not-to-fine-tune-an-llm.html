@@ -1,0 +1,23 @@
+<h2>Five cases where fine-tuning is the wrong tool</h2>
+<p>We train small models for a living, and we still tell some teams not to. Each case below comes from a result in our own research, mostly the ones that went against us.</p>
+
+<h3>1. A classical classifier already does the job</h3>
+<p>On a short intent-classification test (BANKING77), a TF-IDF baseline scored 91.4% and a retrieval prompt scored 89.6%. Our small fine-tuned model scored 83.9%. It was a quick test and not a full study, but the lesson holds: for simple classification, try the cheap method first.</p>
+
+<h3>2. The model needs facts it has never seen</h3>
+<p>In <a href="/research/what-narrow-fine-tuning-cannot-teach">our diagnosis-coding study</a>, run on synthetic notes, a fine-tuned 4B model scored 99.7% on codes it had trained on and 0% on 200 diagnoses held out of training. Training taught it the format and the decisions. It did not teach it codes that were never in the data. Supplying the code list during training and in the prompt recovered much of the gap. If your task depends on a large or changing set of facts, use retrieval. See <a href="/blog/fine-tuning-vs-rag">fine-tuning vs RAG</a>.</p>
+
+<h3>3. Your volume is low or a cheap API is good enough</h3>
+<p>Against the cheapest API tiers, self-hosting a fine-tuned model did not pay off in our cost model below several million requests a month. Fixed serving costs dominate. Check your numbers with the <a href="/ai-spend-calculator">AI spend calculator</a> before you train anything.</p>
+
+<h3>4. The prompt and output format are still changing</h3>
+<p>A trained model learns the exact format it saw. One of our adapters, trained on one output format, produced 0 schema-valid answers out of 30 synthetic cases on a prompt that asked for a different one. If your format changes monthly, every change means new training data and a new test.</p>
+
+<h3>5. You cannot measure quality</h3>
+<p>Without held-out examples and a way to score them, you cannot tell whether the trained model is better, worse or broken. Build the test set first. See <a href="/blog/how-to-evaluate-a-model-replacement">how to test a smaller model</a>.</p>
+
+<h2>One more thing that did not work</h2>
+<p>We also tested a router that sent hard requests to a frontier model and easy ones to the small model, using the small model's confidence to decide. We wrote the plan down before running it. It did not improve accuracy. Routing can work, but confidence scores alone were not enough in our test.</p>
+
+<h2>When fine-tuning does fit</h2>
+<p>One narrow task, repeated at volume, with a stable format and a clear right answer. See <a href="/blog/small-models-vs-frontier-models">when a smaller model can replace a frontier model</a>.</p>

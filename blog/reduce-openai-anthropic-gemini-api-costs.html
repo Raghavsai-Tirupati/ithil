@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to cut OpenAI, Anthropic and Gemini API costs · Ithil Labs</title>
+  <meta name="description" content="Seven ways to cut OpenAI, Anthropic and Gemini API bills, from shorter prompts and caching to a fine-tuned small model, ordered by effort with a modeled saving.">
+  <link rel="canonical" href="https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="How to cut OpenAI, Anthropic and Gemini API costs · Ithil Labs">
+  <meta property="og:description" content="Seven ways to cut OpenAI, Anthropic and Gemini API bills, from shorter prompts and caching to a fine-tuned small model, ordered by effort with a modeled saving.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="How to cut OpenAI, Anthropic and Gemini API costs · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to cut OpenAI, Anthropic and Gemini API costs · Ithil Labs">
+  <meta name="twitter:description" content="Seven ways to cut OpenAI, Anthropic and Gemini API bills, from shorter prompts and caching to a fine-tuned small model, ordered by effort with a modeled saving.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "How to cut OpenAI, Anthropic and Gemini API costs",
+      "description": "Seven ways to cut OpenAI, Anthropic and Gemini API bills, from shorter prompts and caching to a fine-tuned small model, ordered by effort with a modeled saving.",
+      "url": "https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs",
+      "mainEntityOfPage": "https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "en",
+      "image": "https://www.ithillabs.com/assets/img/og.jpg",
+      "author": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "isPartOf": {
+        "@id": "https://www.ithillabs.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ithillabs.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to cut OpenAI, Anthropic and Gemini API costs",
+          "item": "https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the fastest way to reduce LLM API costs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Label your call sites, find the one with the highest spend, then trim its prompt, cap its output length and turn on prompt caching if the prefix repeats. These take hours and need little or no retraining."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these cost fixes work across OpenAI, Anthropic and Gemini?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Shorter prompts and capped outputs help everywhere. Caching, batching and cheaper tiers depend on what each provider offers, so check the current terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much can a fine-tuned small model save?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In our cost model at 1 million requests a month, self-hosting a fine-tuned 4B model came to about $1,200 to $1,700 against about $7,600 to $12,900 on two frontier-tier APIs, a modeled saving of 78 to 91%. It is one task and no customer has measured it."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="small"><a class="link" href="/blog">Blog</a></p>
+        <h1 style="max-width:20ch;margin-top:18px">How to cut OpenAI, Anthropic and Gemini API costs</h1>
+        <p class="lede">Find the one or two prompts that make up most of your bill, then work down the list: shorter prompts, capped outputs, prompt caching, batching, a cheaper tier, routing, and for a narrow high-volume task a fine-tuned small model. In our cost model that last step came to a modeled 78 to 91% below two tested frontier-tier APIs at 1 million requests a month, on one task.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <article class="article">
+          <p class="meta"><time datetime="2026-12-10">December 10, 2026</time></p>
+<h2>How do you cut OpenAI, Anthropic and Gemini API costs?</h2>
+<p>Find the one or two prompts that make up most of your bill, then work down a list of fixes in order of effort: shorter prompts, capped outputs, prompt caching, batching, a cheaper model tier, routing by difficulty, and for a narrow high-volume task a fine-tuned small model. The first four need no training. Check your provider's current docs for how it handles caching and batching. Test quality on held-out examples before each switch.</p>
+
+<h2>Where is the money going?</h2>
+<p>Start by labeling each call site by feature, so you can see spend per feature. Then log four numbers per request: input tokens, output tokens, retries and whether a person accepted the result. Most teams find that a small share of call sites drive most of the spend. Work on those first.</p>
+
+<h2>Which fixes come first?</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Fix</th><th>Effort</th><th>Needs a quality check</th></tr></thead>
+  <tbody>
+    <tr><td>Trim prompts and drop unused context</td><td>Hours</td><td>Yes, a quick one</td></tr>
+    <tr><td>Cap output length and ask for a fixed format</td><td>Hours</td><td>Yes</td></tr>
+    <tr><td>Prompt caching for repeated prefixes</td><td>Hours</td><td>No, output is unchanged</td></tr>
+    <tr><td>Batch APIs for work that can wait</td><td>Days</td><td>No, output is unchanged</td></tr>
+    <tr><td>Cheaper model tier for easy requests</td><td>Days</td><td>Yes</td></tr>
+    <tr><td>Route by difficulty</td><td>Weeks</td><td>Yes</td></tr>
+    <tr><td>Fine-tuned small model for one task</td><td>Weeks</td><td>Yes, in depth</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Each provider sets its own discounts, limits and rules for caching and batching, and they change. Check the current terms on your provider's pricing page before you plan around them. Our longer list is in <a href="/blog/how-to-reduce-llm-inference-costs">how to reduce LLM inference costs</a>.</p>
+
+<h2>What does the last step save?</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>, two frontier-tier APIs cost $7.61 and $12.87 per 1,000 short requests. Cheaper API tiers cost $0.14 to $0.47 per 1,000, with lower accuracy on the task. A fine-tuned 4B model cost about $0.017 per 1,000 in GPU time alone at full load. At 1 million requests a month, with $1,000 a month of overhead, our cost model put self-hosting at about $1,200 to $1,700 against about $7,600 to $12,900 on the two frontier APIs. That is a modeled saving of 78 to 91%. It comes from one task and has not been measured at a customer.</p>
+<p>The same model shows the limit. Against the cheapest tiers, self-hosting can lose until volume reaches several million requests a month. If a cheaper tier meets your quality bar, use it and stop there.</p>
+
+<h2>When is a fine-tuned small model worth it?</h2>
+<ul>
+  <li>One task makes up a large share of your bill.</li>
+  <li>The task repeats with the same input and output shape.</li>
+  <li>You can score outputs automatically.</li>
+  <li>You have a few hundred real examples to start from.</li>
+  <li>Volume is high and steady.</li>
+</ul>
+<p>If the task is open-ended, changes often or runs rarely, keep the large model. On one tool-calling benchmark a fine-tuned 4B model scored 96.5% strict accuracy on 3,000 held-out turns, but that tells you nothing about a different task until you test it.</p>
+
+<h2>What should you do this week?</h2>
+<ol>
+  <li>Label every call site and rank them by monthly spend.</li>
+  <li>For the top one, trim the prompt, cap the output and turn on caching if the prefix repeats.</li>
+  <li>Pull 200 to 500 real examples and the outputs you accepted.</li>
+  <li>Score a cheaper tier on them using <a href="/blog/how-to-evaluate-a-model-replacement">a fixed quality bar</a>.</li>
+  <li>If volume is high and the cheaper tier falls short, run an <a href="/blog/what-is-an-ai-spend-audit">AI spend audit</a> or put your numbers into the <a href="/ai-spend-calculator">AI spend calculator</a>.</li>
+</ol>
+
+          <aside class="callout">
+            <p><strong>Want this tested on your own workload?</strong> The free AI spend audit trains a small model on 200 to 500 of your past examples and compares it with the model you run today.</p>
+            <p><a class="link" href="/audit" data-cta="article">See how the audit works</a> &nbsp; <a class="link" href="/ai-spend-calculator">Estimate your savings</a></p>
+          </aside>
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>What is the fastest way to reduce LLM API costs?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Label your call sites, find the one with the highest spend, then trim its prompt, cap its output length and turn on prompt caching if the prefix repeats. These take hours and need little or no retraining.</p></div>
+            </details>
+            <details>
+              <summary>Do these cost fixes work across OpenAI, Anthropic and Gemini?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Shorter prompts and capped outputs help everywhere. Caching, batching and cheaper tiers depend on what each provider offers, so check the current terms.</p></div>
+            </details>
+            <details>
+              <summary>How much can a fine-tuned small model save?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>In our cost model at 1 million requests a month, self-hosting a fine-tuned 4B model came to about $1,200 to $1,700 against about $7,600 to $12,900 on two frontier-tier APIs, a modeled saving of 78 to 91%. It is one task and no customer has measured it.</p></div>
+            </details>
+          </div>
+          <h2>Keep reading</h2>
+          <ul class="related">
+            <li><a class="link" href="/blog/open-weight-vs-closed-models">Open-weight models vs closed APIs: how to choose</a></li>
+            <li><a class="link" href="/blog/llm-cost-per-1000-requests">What an LLM costs per 1,000 requests</a></li>
+            <li><a class="link" href="/blog/small-language-model-for-function-calling">Which small language model is best for function calling?</a></li>
+            <li><a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">Study: a fine-tuned 4B model vs frontier models on tool calling</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<h2>The answer depends on what you compare against</h2>
+<p>Against a frontier-tier API, a self-hosted small model can break even at tens to hundreds of thousands of requests a month. Against the cheapest API tiers, it often needs several million. Both figures come from our own cost measurements on one task, and they move with your overhead and request size.</p>
+
+<h2>What we measured</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a> we recorded what each API charged for the same test requests, and benchmarked a fine-tuned 4B model on one H100 GPU.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Option</th><th class="n">Cost per 1,000 requests</th></tr></thead>
+  <tbody>
+    <tr><td>Two frontier-tier APIs</td><td class="n">$7.61 and $12.87</td></tr>
+    <tr><td>Cheaper API tiers, with lower accuracy on the task</td><td class="n">$0.14 to $0.47</td></tr>
+    <tr class="ours"><td>Fine-tuned 4B model, GPU time only, at full load</td><td class="n">about $0.017</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The last row is a floor. It assumes the GPU is busy every second, at 72.5 requests a second, and it leaves out engineering, monitoring and idle time.</p>
+
+<h2>The modeled monthly picture</h2>
+<p>Add $1,000 a month of overhead and realistic serving costs, and the modeled bill at 1 million requests a month is about $1,200 to $1,700. The two frontier APIs would charge about $7,600 to $12,900 for the same volume. That is 78 to 91% lower, as a model. No customer has measured it.</p>
+<p>At 100,000 requests a month the same model costs more than $1,000, while a $0.30 per 1,000 API tier costs $30. Fixed costs decide everything at low volume.</p>
+
+<h2>What moves the break-even</h2>
+<ul>
+  <li><strong>Your current price per request.</strong> The more you pay now, the sooner self-hosting pays back.</li>
+  <li><strong>Utilization.</strong> A GPU that sits idle at night still bills. Steady traffic helps, spiky traffic hurts.</li>
+  <li><strong>Request size.</strong> Our requests were short. Long documents take more GPU time each.</li>
+  <li><strong>Overhead.</strong> Someone has to deploy, monitor and update the model.</li>
+  <li><strong>Accuracy.</strong> A cheaper model only counts if it does the job. Test that first.</li>
+</ul>
+
+<h2>Work it out for your workload</h2>
+<p>Put your own volume and prices into the <a href="/ai-spend-calculator">AI spend calculator</a>. It uses the assumptions above and lets you change them. For a broader list of cost levers, most of them cheaper than self-hosting, see <a href="/blog/how-to-reduce-llm-inference-costs">how to reduce LLM inference costs</a>.</p>

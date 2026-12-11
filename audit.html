@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free AI spend audit · Ithil Labs</title>
+  <meta name="description" content="Free AI spend audit: we train a small model on 200 to 500 of your past examples, compare accuracy with your current model, and report modeled monthly savings.">
+  <link rel="canonical" href="https://www.ithillabs.com/audit">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/audit">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="Free AI spend audit · Ithil Labs">
+  <meta property="og:description" content="Free AI spend audit: we train a small model on 200 to 500 of your past examples, compare accuracy with your current model, and report modeled monthly savings.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og/audit.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Free AI spend audit · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free AI spend audit · Ithil Labs">
+  <meta name="twitter:description" content="Free AI spend audit: we train a small model on 200 to 500 of your past examples, compare accuracy with your current model, and report modeled monthly savings.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og/audit.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.ithillabs.com/audit#service",
+      "name": "Free AI spend audit",
+      "serviceType": "LLM cost and accuracy audit",
+      "provider": {
+        "@id": "https://www.ithillabs.com/#org"
+      },
+      "url": "https://www.ithillabs.com/audit",
+      "areaServed": "Worldwide",
+      "description": "Ithil Labs trains a small open-weight model on 200 to 500 of a company's past examples from one AI workload, compares its accuracy with the company's current model on held-out examples, and reports modeled monthly savings.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "url": "https://www.ithillabs.com/audit"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Free AI spend audit",
+          "item": "https://www.ithillabs.com/audit"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/audit",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an AI spend audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A free test of one AI workload. We train a small open-weight model on 200 to 500 of your past examples, compare its accuracy with the model you run today on examples it never saw, and report a modeled estimate of what switching would save each month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the audit cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing. If the result is good, the usual next step is a paid one-month pilot. You are under no obligation to continue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many examples do you need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the savings figure calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From your monthly request volume, what you pay per request today, and a modeled serving cost for the small model. It is a modeled figure, not a measurement, and the report lists every assumption behind it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you handle our examples?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We will agree with you how the examples are shared before any data moves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the small model is worse than what we use now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which workloads are worth auditing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One narrow task that repeats at volume and has a clear right answer: extraction, classification, routing, tool calling, coding against a fixed code set. If your AI bill is small, the audit will probably tell you to stay where you are."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does the audit take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on how quickly the examples can be shared and how you measure quality. We will give you a date on the call."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit" aria-current="page">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="eyebrow">Free. Starts with a 20-minute call.</p>
+        <h1>Free AI <em>spend audit</em></h1>
+        <p class="lede">Send us 200 to 500 past examples from one AI workload. We train a small model on them, test it against the model you run today, and report what switching would save each month. The savings figure is modeled, and we show every assumption.</p>
+        <div class="btn-row">
+          <a class="btn" href="#book" data-cta="audit-top">Pick a time <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="link" href="/ai-spend-calculator">Estimate it yourself first</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="what-it-is">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>What the audit is</h2>
+          <p class="lede">One workload, your own examples, and a side-by-side result you can check.</p>
+        </div>
+        <ol class="phases">
+          <li class="phase">
+            <p class="phase__when">Step 1</p>
+            <h3>You share examples</h3>
+            <p>200 to 500 past inputs and outputs from one workload, plus how you tell a good output from a bad one.</p>
+          </li>
+          <li class="phase">
+            <p class="phase__when">Step 2</p>
+            <h3>We train and test</h3>
+            <p>We train a small open-weight model on most of them, then score it next to your current model on examples it never saw.</p>
+          </li>
+          <li class="phase">
+            <p class="phase__when">Step 3</p>
+            <h3>You get the report</h3>
+            <p>Accuracy for both models, the errors we found, and modeled monthly savings at your volume.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--ink" id="what-you-get">
+      <div class="wrap">
+        <div class="fit fit--audit">
+          <div class="yes">
+            <h2 class="h3">What you get</h2>
+            <ul>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Accuracy of the small model next to your current model, on held-out examples from your own workload.</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>The failures, with examples, so you can see where it breaks and how badly.</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Modeled monthly savings at your request volume, with the assumptions written down.</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A straight recommendation: move to a pilot, or keep what you have.</li>
+            </ul>
+          </div>
+          <div class="yes">
+            <h2 class="h3">What we need from you</h2>
+            <ul>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>200 to 500 past examples from one workload: the input, and the output you accepted.</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your definition of a correct output: a label, a validator, or a short rubric.</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rough monthly request volume, and the model or provider you use today.</li>
+              <li><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>One person who knows the workload, for a 20-minute call.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="options__note">We’ll agree with you how the examples are shared before any data moves.</p>
+      </div>
+    </section>
+
+    <section class="section" id="evidence">
+      <div class="wrap row">
+        <h2>Why we think it’s worth 20 minutes</h2>
+        <div>
+          <div class="big">
+            <div class="ours"><b>96.5%</b><span>strict accuracy for a fine-tuned 4B model on 3,000 held-out tool-calling turns from a public benchmark.</span></div>
+            <div><b>78 to 91%</b><span>lower modeled serving cost than the two frontier APIs we tested, at 1 million requests a month. Modeled, not measured at a customer.</span></div>
+          </div>
+          <p class="more">That is one benchmark, not your workload, which is the point of the audit. <a class="link" href="/research">Read the research</a>, including what failed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="book">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Book your audit call</h2>
+          <p class="lede">20 minutes. We’ll ask what the workload does, your monthly volume, the model you use now, and how you judge a good output.</p>
+        </div>
+        <div class="booker" id="booker" data-booking-url="https://calendly.com/shivamkanodia77/ai-spend-audit-call">
+          <div class="booker__frame" id="booking-audit" role="region" aria-label="Booking calendar"></div>
+          <div class="booker__fallback" id="booker-fallback" hidden>
+            <h3>Book by email</h3>
+            <p>The calendar isn’t available right now. Email <a class="link" href="mailto:hello@ithillabs.com?subject=AI%20spend%20audit" data-cta="audit-fallback-email">hello@ithillabs.com</a> with two times that work this week and we’ll confirm one.</p>
+          </div>
+          <noscript><div class="booker__fallback"><h3>Book by email</h3><p>The calendar needs JavaScript. Email <a class="link" href="mailto:hello@ithillabs.com?subject=AI%20spend%20audit">hello@ithillabs.com</a> with two times that work and we’ll confirm one.</p></div></noscript>
+        </div>
+        <p class="options__note">Booking runs on Calendly. See our <a class="link" href="/privacy">privacy page</a> for what that means.</p>
+      </div>
+    </section>
+
+    <section class="section section--rule" id="questions">
+      <div class="wrap split">
+        <h2>Audit questions</h2>
+        <div class="faq">
+        <details>
+          <summary>What is an AI spend audit?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>A free test of one AI workload. We train a small open-weight model on 200 to 500 of your past examples, compare its accuracy with the model you run today on examples it never saw, and report a modeled estimate of what switching would save each month.</p></div>
+        </details>
+        <details>
+          <summary>What does the audit cost?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>Nothing. If the result is good, the usual next step is a paid one-month pilot. You are under no obligation to continue.</p></div>
+        </details>
+        <details>
+          <summary>How many examples do you need?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>200 to 500 past inputs and outputs from one workload. In our tool-calling study, 400 training examples were enough for a 4B model to beat every prompt we tried on the same model. Your workload may need more, and the audit will show that.</p></div>
+        </details>
+        <details>
+          <summary>How is the savings figure calculated?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>From your monthly request volume, what you pay per request today, and a modeled serving cost for the small model. It is a modeled figure, not a measurement, and the report lists every assumption behind it.</p></div>
+        </details>
+        <details>
+          <summary>How do you handle our examples?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>We will agree with you how the examples are shared before any data moves.</p></div>
+        </details>
+        <details>
+          <summary>What if the small model is worse than what we use now?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>Then the report says so and you keep what you have. We publish our negative results too, including a study where a fine-tuned model scored 0% on categories held out of training.</p></div>
+        </details>
+        <details>
+          <summary>Which workloads are worth auditing?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>One narrow task that repeats at volume and has a clear right answer: extraction, classification, routing, tool calling, coding against a fixed code set. If your AI bill is small, the audit will probably tell you to stay where you are.</p></div>
+        </details>
+        <details>
+          <summary>How long does the audit take?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+          <div><p>It depends on how quickly the examples can be shared and how you measure quality. We will give you a date on the call.</p></div>
+        </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/js/audit.js" defer></script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

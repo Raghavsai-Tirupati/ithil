@@ -1,0 +1,54 @@
+<h2>What are the alternatives to the OpenAI API?</h2>
+<p>There are six: a different frontier provider such as Anthropic or Google (Gemini), a cheaper model tier from the provider you already use, an open-weight model such as Llama, Qwen or Mistral hosted by a provider, the same kind of model self-hosted, a fine-tuned small model, and a classical method such as rules or a classifier. For a high-volume task that repeats, the choice comes down to cost per request, accuracy on your own examples and how much engineering work you can take on.</p>
+
+<h2>How do the options compare?</h2>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Option</th><th>What changes for you</th><th>Fits when</th><th>Watch for</th></tr></thead>
+  <tbody>
+    <tr><td>Another frontier provider</td><td>New API, new prompt tuning</td><td>You want a second source or better quality on a hard task</td><td>Prompts rarely carry over unchanged</td></tr>
+    <tr><td>Cheaper tier, same provider</td><td>A model name in your config</td><td>The task is easy</td><td>Lower accuracy on harder inputs</td></tr>
+    <tr><td>Open-weight model hosted by a provider</td><td>New API, no servers to run</td><td>You want lower prices without operating GPUs</td><td>You still pay per request</td></tr>
+    <tr><td>Open-weight model self-hosted</td><td>You run the GPUs</td><td>Volume is high and steady</td><td>Fixed costs and on-call work</td></tr>
+    <tr><td>Fine-tuned small model</td><td>Training, evaluation, serving</td><td>One task repeats at volume</td><td>It only covers that task</td></tr>
+    <tr><td>Rules or a classifier</td><td>No LLM at all</td><td>Outputs come from a fixed set of labels</td><td>Free text and edge cases</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>How much cheaper can the options be?</h2>
+<p>In <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a> we measured API spend and GPU throughput on the same short test requests.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Option</th><th class="n">Cost per 1,000 requests</th></tr></thead>
+  <tbody>
+    <tr><td>Two frontier-tier APIs</td><td class="n">$7.61 and $12.87</td></tr>
+    <tr><td>Cheaper API tiers, with lower accuracy on the task</td><td class="n">$0.14 to $0.47</td></tr>
+    <tr class="ours"><td>Fine-tuned 4B model, GPU time only, at full load</td><td class="n">about $0.017</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The last row is a floor. It leaves out idle time, engineering and monitoring. At 1 million requests a month, with $1,000 a month of overhead, our cost model put self-hosting at about $1,200 to $1,700 against about $7,600 to $12,900 on the two frontier APIs. That is a modeled saving of 78 to 91%. No customer has measured it.</p>
+
+<h2>Where does a fine-tuned small model fit?</h2>
+<p>It fits one repeated, well-defined task that runs at volume and has outputs you can score. On 3,000 held-out tool-calling turns, a fine-tuned Qwen3-4B scored 96.5% strict accuracy. The best prompt we wrote for the same model scored 70.6%. The training run cost $3.09 in GPU time.</p>
+<p>That result is narrow. On a matched 1,500-turn subset the gap to two frontier APIs was small under lenient scoring, and part of the strict-scoring gap came from the small model learning the benchmark's conventions. We read it as close enough on that task. It says nothing about other tasks.</p>
+
+<h2>Where does it not fit?</h2>
+<ul>
+  <li><strong>Low volume.</strong> Below several million requests a month, the cheapest API tiers can cost less than running your own GPU.</li>
+  <li><strong>Broad reasoning.</strong> Open-ended work needs a larger model.</li>
+  <li><strong>Tasks that keep changing.</strong> A fine-tuned model reproduces what it was trained on.</li>
+  <li><strong>Simple label tasks.</strong> On a quick intent-classification test, TF-IDF scored 91.4% and a retrieval prompt 89.6%, against 83.9% for our fine-tuned model.</li>
+</ul>
+<p>More cases are in <a href="/blog/when-not-to-fine-tune-an-llm">when not to fine-tune an LLM</a>.</p>
+
+<h2>How do you pick an alternative?</h2>
+<ol>
+  <li><strong>Find the call that costs the most.</strong> Usually one or two prompts make up most of the bill.</li>
+  <li><strong>Collect 200 to 500 real inputs and the outputs you accepted.</strong> These become your test set.</li>
+  <li><strong>Try the cheap options first.</strong> A cheaper tier or a hosted open-weight model takes an afternoon.</li>
+  <li><strong>Score each on held-out examples.</strong> Set the quality bar before you look at results. <a href="/blog/how-to-evaluate-a-model-replacement">How to test a model replacement</a> has the steps.</li>
+  <li><strong>Fine-tune only if the cheap options miss the bar and volume is high.</strong> Our <a href="/guide-replace-frontier-model">guide to replacing a frontier model</a> covers that path.</li>
+</ol>
+<p>To see what your own volume would cost, use the <a href="/ai-spend-calculator">AI spend calculator</a>.</p>

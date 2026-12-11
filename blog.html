@@ -28,6 +28,7 @@
   <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script type="application/ld+json">
 {
@@ -45,6 +46,19 @@
       "logo": "https://www.ithillabs.com/logo.png",
       "email": "hello@ithillabs.com",
       "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
       "knowsAbout": [
         "language model post-training",
         "LLM fine-tuning",
@@ -52,7 +66,12 @@
         "open-weight language models",
         "LLM evaluation",
         "AI automation",
-        "inference cost reduction"
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
       ]
     },
     {
@@ -69,48 +88,144 @@
           {
             "@type": "ListItem",
             "position": 1,
+            "url": "https://www.ithillabs.com/blog/alternatives-to-openai-api",
+            "name": "Alternatives to the OpenAI API for high-volume tasks"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://www.ithillabs.com/blog/reduce-openai-anthropic-gemini-api-costs",
+            "name": "How to cut OpenAI, Anthropic and Gemini API costs"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://www.ithillabs.com/blog/open-weight-vs-closed-models",
+            "name": "Open-weight models vs closed APIs: how to choose"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://www.ithillabs.com/blog/llm-cost-per-1000-requests",
+            "name": "What an LLM costs per 1,000 requests"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://www.ithillabs.com/blog/small-language-model-for-function-calling",
+            "name": "Which small language model is best for function calling?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://www.ithillabs.com/blog/is-fine-tuning-worth-it",
+            "name": "Is fine-tuning an LLM worth it?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://www.ithillabs.com/blog/how-to-choose-a-fine-tuning-company",
+            "name": "How to choose an LLM fine-tuning company"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://www.ithillabs.com/blog/how-startups-cut-llm-costs",
+            "name": "How startups cut LLM costs without losing quality"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://www.ithillabs.com/blog/what-is-an-ai-spend-audit",
+            "name": "What is an AI spend audit?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://www.ithillabs.com/blog/self-hosted-llm-vs-api-cost",
+            "name": "Self-hosted LLM vs API: where is the break-even?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://www.ithillabs.com/blog/prompt-engineering-vs-fine-tuning",
+            "name": "Prompt engineering vs fine-tuning: when is a better prompt not enough?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://www.ithillabs.com/blog/how-many-examples-to-fine-tune-an-llm",
+            "name": "How many examples do you need to fine-tune an LLM?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://www.ithillabs.com/blog/how-small-can-a-fine-tuned-model-be",
+            "name": "How small can a fine-tuned model be? 0.6B to 14B compared"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://www.ithillabs.com/blog/when-not-to-fine-tune-an-llm",
+            "name": "When not to fine-tune an LLM"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://www.ithillabs.com/blog/constrained-decoding-structured-output",
+            "name": "Does constrained decoding guarantee correct structured output?"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "url": "https://www.ithillabs.com/blog/fine-tuning-qwen3-4b-with-lora",
+            "name": "Fine-tuning Qwen3-4B with LoRA: settings, results and cost"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
             "url": "https://www.ithillabs.com/blog/fine-tuning-vs-rag",
             "name": "Fine-tuning vs RAG: which does your task need?"
           },
           {
             "@type": "ListItem",
-            "position": 2,
+            "position": 18,
             "url": "https://www.ithillabs.com/blog/cost-to-fine-tune-a-small-language-model",
             "name": "How much does it cost to fine-tune a small language model?"
           },
           {
             "@type": "ListItem",
-            "position": 3,
+            "position": 19,
             "url": "https://www.ithillabs.com/blog/lora-vs-full-fine-tuning",
             "name": "LoRA vs full fine-tuning: which should you use?"
           },
           {
             "@type": "ListItem",
-            "position": 4,
+            "position": 20,
             "url": "https://www.ithillabs.com/blog/what-is-llm-distillation",
             "name": "What is LLM distillation?"
           },
           {
             "@type": "ListItem",
-            "position": 5,
+            "position": 21,
             "url": "https://www.ithillabs.com/blog/how-to-reduce-llm-inference-costs",
             "name": "How to reduce LLM inference costs"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 22,
             "url": "https://www.ithillabs.com/blog/what-is-task-specific-post-training",
             "name": "What is task-specific post-training?"
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 23,
             "url": "https://www.ithillabs.com/blog/small-models-vs-frontier-models",
             "name": "When can a smaller model replace a frontier model?"
           },
           {
             "@type": "ListItem",
-            "position": 8,
+            "position": 24,
             "url": "https://www.ithillabs.com/blog/how-to-evaluate-a-model-replacement",
             "name": "How to test a smaller model before it replaces your frontier model"
           }
@@ -126,14 +241,21 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
       <nav class="nav" id="site-nav" aria-label="Main">
         <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator">Cost calculator</a></li>
           <li><a href="/pilots">Pilots</a></li>
           <li><a href="/research">Research</a></li>
+          <li><a href="/blog" aria-current="page">Blog</a></li>
+          <li><a href="/team">Team</a></li>
           <li><a href="/faq">FAQ</a></li>
         </ul>
-        <a class="btn" href="/request">Start a pilot</a>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
       </nav>
     </div>
   </header>
@@ -148,6 +270,134 @@
     <section class="section">
       <div class="wrap">
         <ol class="entries">
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/alternatives-to-openai-api">Alternatives to the OpenAI API for high-volume tasks</a></h2>
+              <p>Six alternatives to the OpenAI API: other providers, cheaper tiers, hosted or self-hosted open-weight models, fine-tuned small models. Costs, fit and limits.</p>
+              <a class="read" href="/blog/alternatives-to-openai-api" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/reduce-openai-anthropic-gemini-api-costs">How to cut OpenAI, Anthropic and Gemini API costs</a></h2>
+              <p>Seven ways to cut OpenAI, Anthropic and Gemini API bills, from shorter prompts and caching to a fine-tuned small model, ordered by effort with a modeled saving.</p>
+              <a class="read" href="/blog/reduce-openai-anthropic-gemini-api-costs" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/open-weight-vs-closed-models">Open-weight models vs closed APIs: how to choose</a></h2>
+              <p>Open-weight models publish their weights; closed models sit behind an API. How they differ on control, cost shape, accuracy and license, and a way to choose.</p>
+              <a class="read" href="/blog/open-weight-vs-closed-models" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/llm-cost-per-1000-requests">What an LLM costs per 1,000 requests</a></h2>
+              <p>How to work out LLM cost per 1,000 requests from token counts, with $7.61 to $12.87 measured on two frontier APIs and a GPU-only floor near $0.017 for a 4B model.</p>
+              <a class="read" href="/blog/llm-cost-per-1000-requests" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/small-language-model-for-function-calling">Which small language model is best for function calling?</a></h2>
+              <p>We fine-tuned five Qwen3 sizes for tool calling and scored them on 3,000 held-out turns. Qwen3-4B was the smallest strong one. How to test other families.</p>
+              <a class="read" href="/blog/small-language-model-for-function-calling" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/is-fine-tuning-worth-it">Is fine-tuning an LLM worth it?</a></h2>
+              <p>Fine-tuning pays off for one narrow task at high volume with a stable format. Where it paid off in our tests, where it failed, and a seven-step way to decide.</p>
+              <a class="read" href="/blog/is-fine-tuning-worth-it" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/how-to-choose-a-fine-tuning-company">How to choose an LLM fine-tuning company</a></h2>
+              <p>Four kinds of fine-tuning providers and an eight-point buyer checklist: held-out test on your data, weight ownership, license, support after training, pricing.</p>
+              <a class="read" href="/blog/how-to-choose-a-fine-tuning-company" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 10, 2026</span>
+            <div>
+              <h2><a href="/blog/how-startups-cut-llm-costs">How startups cut LLM costs without losing quality</a></h2>
+              <p>An eight-step order for cutting LLM spend: trim prompts, cache, batch, try cheaper tiers, then fine-tune a small model for one high-volume task. Test first.</p>
+              <a class="read" href="/blog/how-startups-cut-llm-costs" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/what-is-an-ai-spend-audit">What is an AI spend audit?</a></h2>
+              <p>An AI spend audit checks what one AI workload costs and whether a cheaper model could do it at the same quality. What it covers, how to run one, and how to read the result.</p>
+              <a class="read" href="/blog/what-is-an-ai-spend-audit" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/self-hosted-llm-vs-api-cost">Self-hosted LLM vs API: where is the break-even?</a></h2>
+              <p>When does running your own fine-tuned small model cost less than an LLM API? Measured per-request costs, a modeled monthly comparison at 1 million requests, and what moves the break-even.</p>
+              <a class="read" href="/blog/self-hosted-llm-vs-api-cost" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/prompt-engineering-vs-fine-tuning">Prompt engineering vs fine-tuning: when is a better prompt not enough?</a></h2>
+              <p>On the same 4B model, fine-tuning beat the best of four prompts by 28 points on unseen tools and cut wrong transactional calls from 10.3% to 0.7%. When to keep prompting and when to train.</p>
+              <a class="read" href="/blog/prompt-engineering-vs-fine-tuning" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/how-many-examples-to-fine-tune-an-llm">How many examples do you need to fine-tune an LLM?</a></h2>
+              <p>Accuracy for a 4B model fine-tuned on 100, 400, 1,600 and 6,400 examples, measured on held-out data. Where the curve flattens, and a case where more data made the model worse.</p>
+              <a class="read" href="/blog/how-many-examples-to-fine-tune-an-llm" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/how-small-can-a-fine-tuned-model-be">How small can a fine-tuned model be? 0.6B to 14B compared</a></h2>
+              <p>Five sizes of Qwen3, from 0.6B to 14B, fine-tuned the same way and tested on the same 3,000 held-out tool-calling turns. Where size stopped mattering and how to choose.</p>
+              <a class="read" href="/blog/how-small-can-a-fine-tuned-model-be" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/when-not-to-fine-tune-an-llm">When not to fine-tune an LLM</a></h2>
+              <p>Five cases where fine-tuning is the wrong tool, each from our own results: a TF-IDF baseline that beat a fine-tune, 0% on held-out categories, low volume, changing formats and no test set.</p>
+              <a class="read" href="/blog/when-not-to-fine-tune-an-llm" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/constrained-decoding-structured-output">Does constrained decoding guarantee correct structured output?</a></h2>
+              <p>Constrained decoding guarantees valid JSON, not correct content. Three findings from our research: a schema the model never saw, a format that did not transfer, and valid output that was still wrong.</p>
+              <a class="read" href="/blog/constrained-decoding-structured-output" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li>
+            <span class="when">December 9, 2026</span>
+            <div>
+              <h2><a href="/blog/fine-tuning-qwen3-4b-with-lora">Fine-tuning Qwen3-4B with LoRA: settings, results and cost</a></h2>
+              <p>The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.</p>
+              <a class="read" href="/blog/fine-tuning-qwen3-4b-with-lora" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
           <li>
             <span class="when">December 8, 2026</span>
             <div>
@@ -219,9 +469,10 @@
     <section class="section section--rule">
       <div class="wrap closer">
         <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
-        <p class="lede">Tell us what your model does today. We’ll tell you whether it’s a good candidate, and what a pilot would look like.</p>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
         <div class="btn-row">
-          <a class="btn" href="/request">Start a pilot <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
           <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
         </div>
       </div>
@@ -237,6 +488,7 @@
         <div>
           <h2>Company</h2>
           <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
             <li><a href="/pilots">Pilots</a></li>
             <li><a href="/team">Team</a></li>
           </ul>
@@ -244,6 +496,8 @@
         <div>
           <h2>Resources</h2>
           <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
             <li><a href="/research">Research</a></li>
             <li><a href="/blog">Blog</a></li>
             <li><a href="/faq">FAQ</a></li>
@@ -253,6 +507,7 @@
         <div>
           <h2>Contact</h2>
           <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
             <li><a href="/request">Start a pilot</a></li>
             <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
           </ul>

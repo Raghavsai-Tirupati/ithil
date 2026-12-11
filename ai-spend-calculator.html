@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI spend calculator: API cost vs a fine-tuned small model · Ithil Labs</title>
+  <meta name="description" content="Free calculator: enter your monthly requests, tokens and API prices to see a modeled monthly cost for a fine-tuned small model and whether switching is worth testing.">
+  <link rel="canonical" href="https://www.ithillabs.com/ai-spend-calculator">
+  <meta name="theme-color" content="#050d11">
+  <meta property="og:url" content="https://www.ithillabs.com/ai-spend-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ithil Labs">
+  <meta property="og:title" content="AI spend calculator: API cost vs a fine-tuned small model · Ithil Labs">
+  <meta property="og:description" content="Free calculator: enter your monthly requests, tokens and API prices to see a modeled monthly cost for a fine-tuned small model and whether switching is worth testing.">
+  <meta property="og:image" content="https://www.ithillabs.com/assets/img/og/ai-spend-calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI spend calculator: API cost vs a fine-tuned small model · Ithil Labs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI spend calculator: API cost vs a fine-tuned small model · Ithil Labs">
+  <meta name="twitter:description" content="Free calculator: enter your monthly requests, tokens and API prices to see a modeled monthly cost for a fine-tuned small model and whether switching is worth testing.">
+  <meta name="twitter:image" content="https://www.ithillabs.com/assets/img/og/ai-spend-calculator.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');</script>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.ithillabs.com/#org",
+      "name": "Ithil Labs",
+      "alternateName": [
+        "Ithil",
+        "ithillabs"
+      ],
+      "url": "https://www.ithillabs.com/",
+      "logo": "https://www.ithillabs.com/logo.png",
+      "email": "hello@ithillabs.com",
+      "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
+      "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "College Station",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "hello@ithillabs.com",
+        "url": "https://www.ithillabs.com/audit"
+      },
+      "knowsAbout": [
+        "language model post-training",
+        "LLM fine-tuning",
+        "model distillation",
+        "open-weight language models",
+        "LLM evaluation",
+        "AI automation",
+        "inference cost reduction",
+        "small language models",
+        "LoRA",
+        "function calling",
+        "structured output",
+        "LLM API cost reduction"
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://www.ithillabs.com/ai-spend-calculator#app",
+      "name": "AI spend calculator",
+      "url": "https://www.ithillabs.com/ai-spend-calculator",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free calculator: enter your monthly requests, tokens and API prices to see a modeled monthly cost for a fine-tuned small model and whether switching is worth testing.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "https://www.ithillabs.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ithillabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI spend calculator",
+          "item": "https://www.ithillabs.com/ai-spend-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://www.ithillabs.com/ai-spend-calculator",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate what an LLM workload costs per month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply monthly requests by the cost of one request. One request costs input tokens times the input price plus output tokens times the output price, with prices quoted per million tokens. For example, 1,000,000 requests at 1,500 input and 300 output tokens, priced at $3 and $15 per million, come to $9,000 a month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When is a self-hosted fine-tuned model cheaper than an API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When volume is high enough to cover fixed serving costs. In our tool-calling study, the modeled cost at 1 million requests a month was about $1,200 to $1,700 including $1,000 of monthly overhead, against about $7,600 to $12,900 on the two frontier APIs we tested. Against the cheapest API tiers, self-hosting did not pay off below several million requests a month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the savings from this calculator guaranteed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They are modeled from your inputs and from throughput we measured on one benchmark with short requests. Long prompts cost more to serve, and a saving only counts if the smaller model holds your accuracy. The free AI spend audit measures both on your own examples."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator send my numbers anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The arithmetic runs in your browser and the values you type are not sent to us."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/logo-white.png" alt="Ithil Labs" width="177" height="30"></a>
+      <div class="header__actions">
+        <a class="btn header__cta" href="/audit" data-cta="header">Book your free audit</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="/audit">Free AI spend audit</a></li>
+          <li><a href="/ai-spend-calculator" aria-current="page">Cost calculator</a></li>
+          <li><a href="/pilots">Pilots</a></li>
+          <li><a href="/research">Research</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/team">Team</a></li>
+          <li><a href="/faq">FAQ</a></li>
+        </ul>
+        <a class="btn" href="/audit" data-cta="nav">Book your free audit</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-head page-head--glow">
+      <div class="wrap">
+        <p class="eyebrow">Free. Runs in your browser.</p>
+        <h1>AI spend <em>calculator</em></h1>
+        <p class="lede">Enter what one AI workload costs you today. See a modeled monthly cost for a fine-tuned small model doing the same job, and whether switching is worth testing.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap calc-grid">
+        <form class="calc-form form" id="calc" novalidate>
+          <fieldset>
+            <legend>Your workload today</legend>
+            <div class="field field--wide">
+              <label for="req">Requests per month</label>
+              <input id="req" type="number" inputmode="numeric" min="0" step="1000" value="1000000">
+            </div>
+            <div class="field">
+              <label for="tin">Input tokens per request</label>
+              <input id="tin" type="number" inputmode="numeric" min="0" step="50" value="1500">
+            </div>
+            <div class="field">
+              <label for="tout">Output tokens per request</label>
+              <input id="tout" type="number" inputmode="numeric" min="0" step="10" value="300">
+            </div>
+            <div class="field">
+              <label for="pin">Input price, $ per 1M tokens</label>
+              <input id="pin" type="number" inputmode="decimal" min="0" step="0.01" value="3">
+            </div>
+            <div class="field">
+              <label for="pout">Output price, $ per 1M tokens</label>
+              <input id="pout" type="number" inputmode="decimal" min="0" step="0.01" value="15">
+            </div>
+            <div class="field field--wide">
+              <label for="bill">Or your monthly bill for this workload, $ <span class="opt">(optional)</span></label>
+              <input id="bill" type="number" inputmode="decimal" min="0" step="100" placeholder="Overrides the token math" aria-describedby="bill-hint">
+              <p class="hint" id="bill-hint">The prices above are examples. Use your provider’s list prices, or enter the bill.</p>
+            </div>
+          </fieldset>
+          <details>
+            <summary>Small-model assumptions</summary>
+            <div class="calc-form__inner">
+              <div class="field">
+                <label for="overhead">Overhead, $ a month</label>
+                <input id="overhead" type="number" inputmode="decimal" min="0" step="100" value="1000">
+              </div>
+              <div class="field">
+                <label for="slo">Serving, low, $ per 1M requests</label>
+                <input id="slo" type="number" inputmode="decimal" min="0" step="10" value="200">
+              </div>
+              <div class="field">
+                <label for="shi">Serving, high, $ per 1M requests</label>
+                <input id="shi" type="number" inputmode="decimal" min="0" step="10" value="700">
+              </div>
+            </div>
+          </details>
+        </form>
+
+        <div class="panel" aria-live="polite">
+          <h2>Modeled estimate</h2>
+          <dl>
+            <div class="result"><dt>You pay today, per month</dt><dd id="out-cur">$9,000<small id="out-cur-note">$9.00 per 1,000 requests, from tokens and prices</small></dd></div>
+            <div class="result"><dt>Fine-tuned small model, modeled, per month</dt><dd id="out-small">$1,200 to $1,700<small>Overhead plus serving. Modeled, not measured on your workload.</small></dd></div>
+            <div class="result result--key"><dt>Modeled monthly saving</dt><dd id="out-save">$7,300 to $7,800<small id="out-save-note">81% to 87% lower, modeled</small></dd></div>
+          </dl>
+          <p class="verdict" id="out-verdict">Worth testing. The saving only counts if a small model holds your accuracy, and that is what the free audit measures on your own examples.</p>
+          <p class="fine" id="out-be">Break-even at your cost per request: about 160,000 requests a month.</p>
+          <a class="btn" href="/audit" data-cta="calculator">Test it on your data, free <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="fine">Every figure here is modeled from the numbers you enter and the assumptions below. None of it is a quote or a measured result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap">
+        <article class="article">
+          <h2 style="margin-top:0">How the estimate works</h2>
+          <p><strong>What you pay today</strong> is requests times the cost of one request: input tokens times the input price, plus output tokens times the output price. If you enter a monthly bill, we use that instead.</p>
+          <p><strong>The small-model cost</strong> is a fixed monthly overhead plus a serving cost. Serving is a low-to-high range per million requests, and it never drops below one million requests’ worth, because a GPU costs money whether or not it is busy.</p>
+          <p><strong>The modeled saving</strong> is the difference. It is shown as a range because the serving cost is a range.</p>
+
+          <h2>Where the defaults come from</h2>
+          <p>They come from the cost section of <a class="link" href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>. There, a fine-tuned 4B model served 72.5 requests a second on one H100 at full load, a floor of about $0.017 per 1,000 requests in GPU time alone. That floor is not an all-in price. With $1,000 a month of overhead, the modeled cost at 1 million requests a month was about $1,200 to $1,700. The two frontier APIs we tested cost $7.61 and $12.87 per 1,000 requests on the same task, so the modeled cost was 78 to 91% lower. No customer has measured these savings.</p>
+
+          <h2>What it leaves out</h2>
+          <ul>
+            <li><strong>Accuracy.</strong> A cheaper model that gets more answers wrong is not a saving. The calculator cannot tell you whether a small model can do your task.</li>
+            <li><strong>Request size.</strong> The study used short tool-calling requests. Long documents take more GPU time per request, so raise the serving range if your prompts are long.</li>
+            <li><strong>Cheaper API tiers.</strong> In the same study, cheaper API models cost $0.14 to $0.47 per 1,000 requests with lower accuracy on the task. If one of those is good enough for you, it will usually beat self-hosting below several million requests a month.</li>
+            <li><strong>One-off work.</strong> Collecting examples, building the test set and integrating the model are not in the monthly figure.</li>
+          </ul>
+
+          <h2>From an estimate to a measurement</h2>
+          <p>The <a class="link" href="/audit" data-cta="calculator-body">free AI spend audit</a> replaces the assumptions with numbers from your workload. We train a small model on 200 to 500 of your past examples, compare its accuracy with your current model on examples it never saw, and report modeled monthly savings at your volume.</p>
+
+          <h2>Common questions</h2>
+          <div class="faq">
+            <details>
+              <summary>How do I calculate what an LLM workload costs per month?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>Multiply monthly requests by the cost of one request. One request costs input tokens times the input price plus output tokens times the output price, with prices quoted per million tokens. For example, 1,000,000 requests at 1,500 input and 300 output tokens, priced at $3 and $15 per million, come to $9,000 a month.</p></div>
+            </details>
+            <details>
+              <summary>When is a self-hosted fine-tuned model cheaper than an API?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>When volume is high enough to cover fixed serving costs. In our tool-calling study, the modeled cost at 1 million requests a month was about $1,200 to $1,700 including $1,000 of monthly overhead, against about $7,600 to $12,900 on the two frontier APIs we tested. Against the cheapest API tiers, self-hosting did not pay off below several million requests a month.</p></div>
+            </details>
+            <details>
+              <summary>Are the savings from this calculator guaranteed?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>No. They are modeled from your inputs and from throughput we measured on one benchmark with short requests. Long prompts cost more to serve, and a saving only counts if the smaller model holds your accuracy. The free AI spend audit measures both on your own examples.</p></div>
+            </details>
+            <details>
+              <summary>Does the calculator send my numbers anywhere?<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></summary>
+              <div><p>No. The arithmetic runs in your browser and the values you type are not sent to us.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--rule">
+      <div class="wrap closer">
+        <h2><span class="line">Running a frontier model?</span> <em class="line">Test a smaller replacement.</em></h2>
+        <p class="lede">Start with a free AI spend audit. We train a small model on 200 to 500 of your past examples, test it against the model you run today, and report what the switch would save.</p>
+        <div class="btn-row">
+          <a class="btn" href="/audit" data-cta="closer">Book your free audit <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="link" href="/request">Start a pilot</a>
+          <a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/js/calculator.js" defer></script>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="/logo-white.png" alt="Ithil Labs" width="153" height="26">
+          <p>Smaller language models, trained on your work and proven before they ship.</p>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Free AI spend audit</a></li>
+            <li><a href="/pilots">Pilots</a></li>
+            <li><a href="/team">Team</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="/ai-spend-calculator">AI spend calculator</a></li>
+            <li><a href="/glossary">Glossary</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/guide-replace-frontier-model">Replacing a frontier model</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="/audit" data-cta="footer">Book your free audit</a></li>
+            <li><a href="/request">Start a pilot</a></li>
+            <li><a href="mailto:hello@ithillabs.com">hello@ithillabs.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__base">
+        <span>© 2026 Ithil Labs</span>
+        <a href="/privacy">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

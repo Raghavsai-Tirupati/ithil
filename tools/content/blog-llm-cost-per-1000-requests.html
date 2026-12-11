@@ -1,0 +1,43 @@
+<h2>What does an LLM cost per 1,000 requests?</h2>
+<p>It depends on your token counts and the model. In our tool-calling tests, two frontier-tier APIs cost $7.61 and $12.87 per 1,000 short requests, cheaper API tiers cost $0.14 to $0.47, and a fine-tuned 4B model cost about $0.017 in GPU time at full load. Your number will differ, so measure it on your own traffic.</p>
+
+<h2>How do you calculate it?</h2>
+<p>For an API, the cost of one request is its input tokens times the input price, plus its output tokens times the output price. Multiply by 1,000 for the per-1,000 figure. Providers quote prices per million tokens and change them, so read the current rate from your provider's pricing page.</p>
+<ol>
+  <li><strong>Pull 100 or more real requests</strong> and record input and output tokens for each.</li>
+  <li><strong>Take the average of each,</strong> and note the longest cases too.</li>
+  <li><strong>Apply the current per-million-token prices</strong> and scale to 1,000 requests.</li>
+  <li><strong>Add retries,</strong> including calls that failed validation and ran again.</li>
+  <li><strong>Add everything around the call,</strong> such as the long system prompt you send every time.</li>
+</ol>
+<p>For a self-hosted model, divide the monthly GPU bill by requests served. That figure depends heavily on how busy the GPU is.</p>
+
+<h2>What did we measure?</h2>
+<p>These figures come from <a href="/research/fine-tuned-4b-model-vs-frontier-models-tool-calling">our tool-calling study</a>. Requests were short, so long documents will cost more.</p>
+<div class="table-scroll">
+<table class="data">
+  <thead><tr><th>Option</th><th class="n">Cost per 1,000 requests</th><th class="n">At 1M requests a month</th></tr></thead>
+  <tbody>
+    <tr><td>Frontier-tier API, lower of the two</td><td class="n">$7.61</td><td class="n">$7,610</td></tr>
+    <tr><td>Frontier-tier API, higher of the two</td><td class="n">$12.87</td><td class="n">$12,870</td></tr>
+    <tr><td>Cheaper API tiers, with lower accuracy on the task</td><td class="n">$0.14 to $0.47</td><td class="n">$140 to $470</td></tr>
+    <tr class="ours"><td>Fine-tuned 4B model, GPU only, at full load</td><td class="n">about $0.017</td><td class="n">about $1,200 to $1,700 (modeled, includes $1,000 overhead)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The last row is a floor. On one H100 the model served 72.5 requests a second at full load. It leaves out idle time, overhead and engineering. Once we added $1,000 a month of overhead, our cost model put self-hosting at about $1,200 to $1,700 a month at 1 million requests, against about $7,600 to $12,900 on the two frontier APIs. That is a modeled saving of 78 to 91%, and no customer has measured it.</p>
+
+<h2>What makes the number go up or down?</h2>
+<ul>
+  <li><strong>Prompt length.</strong> A long fixed prompt is paid for on every request.</li>
+  <li><strong>Output length.</strong> Every output token is billed, so verbose answers add up. Ask for a fixed format and a length cap.</li>
+  <li><strong>Retries.</strong> Each failed call is paid for twice.</li>
+  <li><strong>Utilization.</strong> A self-hosted GPU bills while idle. Steady traffic helps.</li>
+  <li><strong>Accuracy.</strong> A cheap request that needs a human fix is not cheap. The cheaper tiers above scored lower on our task.</li>
+</ul>
+
+<h2>When does the cheapest option win?</h2>
+<p>At low volume. At 100,000 requests a month, a $0.30 per 1,000 API tier costs $30, while a self-hosted model carries more than $1,000 of fixed cost. Self-hosting can lose to the cheapest tiers until volume reaches several million requests a month. Check the break-even in <a href="/blog/self-hosted-llm-vs-api-cost">self-hosted LLM vs API</a>.</p>
+
+<h2>Where do you go next?</h2>
+<p>Enter your own volume and prices in the <a href="/ai-spend-calculator">AI spend calculator</a>. If the numbers look high, <a href="/blog/how-to-reduce-llm-inference-costs">how to reduce LLM inference costs</a> lists the fixes in order of effort.</p>
