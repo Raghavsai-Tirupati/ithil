@@ -195,11 +195,11 @@ FAQ = [
     ("How does a pilot work?",
      "A pilot runs for one month. You cover the compute. We train a smaller model on your workload and set up the system around it, and your team tests it on real work against what you use today."),
     ("What happens after the pilot?",
-     "If the system works for you, you can buy it outright for a flat fee or lease it from us. If it doesn’t meet your quality bar, you keep what you have today."),
+     "If the system works for you, you can buy it outright or lease it from us, priced per workflow. If it doesn’t meet your quality bar, you keep what you have today."),
     ("How do you host and serve the model in production?",
      "We serve your fine-tuned model with vLLM behind an OpenAI-compatible API, on our GPUs or in your own cloud, so switching over means changing a URL. If an answer fails its checks, the request falls back to your current frontier model, and we monitor quality continuously."),
     ("What does a pilot cost?",
-     "During the pilot you pay for the compute it uses. The flat purchase price or lease depends on the workload, and we agree on it with you before the pilot starts."),
+     "During the pilot you pay for the compute it uses. After that, pricing is per workflow: each workflow we automate is bought or leased on its own, and we agree the price with you before its pilot starts."),
     ("Which workloads are a good fit?",
      "Narrow, repeated tasks that run at steady volume and have a clear measure of quality, such as classification, extraction, routing, tagging or structured summaries. Open-ended chat and tasks whose requirements change every week are usually a poor fit."),
     ("What is the difference between post-training, fine-tuning and distillation?",
@@ -281,7 +281,7 @@ page("index.html", "Ithil Labs — Own Your Intelligence",
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Ithil Labs", "publisher": {"@id": f"{SITE}/#org"}},
         {"@type": "Service", "@id": f"{SITE}/#service", "name": "Task-specific language model post-training",
          "serviceType": "LLM fine-tuning, distillation, evaluation and automation", "provider": {"@id": f"{SITE}/#org"},
-         "description": "A one-month pilot in which Ithil Labs post-trains a smaller open-weight model on a company's workload, builds the system around it and tests it against the current frontier model. Afterwards the client can buy the system for a flat fee or lease it.",
+         "description": "A one-month pilot in which Ithil Labs post-trains a smaller open-weight model on a company's workload, builds the system around it and tests it against the current frontier model. Afterwards the client can buy or lease each workflow's system, priced per workflow.",
          "areaServed": "Worldwide"}], overlay=True)
 
 # ================================================================= APPROACH
@@ -305,10 +305,10 @@ pilots = f'''  <main id="main">
       <div class="wrap">
         <h2 class="options__title">Then keep it your way.</h2>
         <div class="options">
-          <div><h3>Buy it</h3><p>One flat fee. The system is yours to run wherever you like.</p></div>
-          <div><h3>Lease it</h3><p>A recurring fee, and we keep it running for you.</p></div>
+          <div><h3>Buy it</h3><p>One flat fee per workflow. The system is yours to run wherever you like.</p></div>
+          <div><h3>Lease it</h3><p>A recurring fee per workflow, and we keep it running for you.</p></div>
         </div>
-        <p class="options__note">Pricing depends on the workload. We agree on it with you before the pilot starts, and if the system isn’t right, you keep what you have.</p>
+        <p class="options__note">Pricing is per workflow, so you add workflows one at a time as each proves itself. We agree on the price with you before the pilot starts, and if the system isn’t right, you keep what you have.</p>
       </div>
     </section>
 
@@ -324,7 +324,7 @@ pilots = f'''  <main id="main">
 {closer(heading="<span class=\"line\">Have a workload in mind?</span> <em class=\"line\">Let’s scope a pilot.</em>")}
   </main>'''
 page("pilots.html", "Pilots · Ithil Labs",
-     "Ithil Labs pilots run for one month: you cover compute, we train a smaller model and system on your workload, you test it, then buy it for a flat fee or lease it.",
+     "Ithil Labs pilots run for one month: you cover compute, we train a smaller model and system on your workload, you test it, then buy or lease it, priced per workflow.",
      pilots, current="pilots.html")
 
 # ================================================================= TEAM

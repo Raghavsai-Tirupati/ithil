@@ -38,8 +38,8 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 - Service: task-specific language model post-training, fine-tuning, distillation, evaluation and the automation that runs the model
 - Goal: lower running cost at equal task quality, on infrastructure the client chooses
 - Method: train a smaller open-weight model on workload examples, compare it with the current frontier model on held-out work, go live only if it meets the agreed quality bar and costs less
-- Engagement: a one-month pilot in which the client pays for compute and tests the system on real work; afterwards the client can buy the system for a flat fee or lease it from Ithil Labs
-- Pricing: depends on the workload and is agreed before the pilot starts
+- Engagement: a one-month pilot in which the client pays for compute and tests the system on real work; afterwards the client can buy or lease each workflow's system from Ithil Labs, priced per workflow
+- Pricing: per workflow; each automated workflow is bought or leased on its own, at a price agreed before its pilot starts
 - Good fit: narrow, repeated, steady-volume tasks with a measurable definition of quality
 - Contact: hello@ithillabs.com
 
@@ -49,7 +49,7 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 Ithil Labs post-trains (fine-tunes) smaller open-weight language models on a company's existing workload and builds the automation around them, so they can replace expensive frontier models like GPT or Claude on that task. Every candidate is tested against the current model on held-out work before anything goes live.
 
 ### How does a pilot work?
-A pilot runs for one month. The client covers the compute. Ithil Labs trains a smaller model on the workload and sets up the system around it, and the client's team tests it on real work against what they use today. Afterwards the client can buy the system for a flat fee or lease it.
+A pilot runs for one month. The client covers the compute. Ithil Labs trains a smaller model on the workload and sets up the system around it, and the client's team tests it on real work against what they use today. Afterwards the client can buy or lease the system, priced per workflow; more workflows can be added one at a time.
 
 ### Is a fine-tuned small model as good as GPT or Claude?
 On broad, open-ended work, usually not. On a narrow task that repeats, with clear examples of good output, a fine-tuned smaller model can match a general frontier model. That is why Ithil Labs tests on held-out work and only recommends going live when it meets the client's bar.
