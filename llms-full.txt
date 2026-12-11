@@ -83,7 +83,7 @@ No. The arithmetic runs in your browser and the values you type are not sent to 
 
 URL: https://www.ithillabs.com/research/fine-tuned-4b-model-vs-frontier-models-tool-calling
 
-A Qwen3-4B model fine-tuned with LoRA on 6,390 examples reached 95.7% strict accuracy on unseen tool schemas, matched Claude Opus 5.5 and Gemini 4 Carbon within a 2-point margin, and cost $3.09 to train.
+A Qwen3-4B model fine-tuned with LoRA reached 95.7% strict accuracy on unseen tool schemas, level with Claude Opus 5.5 and Gemini 4 Carbon, for $3.09 of training.
 
 ### TL;DR
 
@@ -223,7 +223,7 @@ This is a technical report, not a peer-reviewed paper. A preprint is in preparat
 
 URL: https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach
 
-A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones. Putting the missing codes in the prompt recovered 58.5 points. What over-specialisation looks like, and how we test for it.
+A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones; adding the codes to the prompt recovered 58.5 points. How we test for it.
 
 ### TL;DR
 

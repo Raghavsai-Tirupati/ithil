@@ -298,7 +298,7 @@
             <span class="when">December 10, 2026</span>
             <div>
               <h2><a href="/blog/llm-cost-per-1000-requests">What an LLM costs per 1,000 requests</a></h2>
-              <p>How to work out LLM cost per 1,000 requests from token counts, with $7.61 to $12.87 measured on two frontier APIs and a GPU-only floor near $0.017 for a 4B model.</p>
+              <p>How to work out LLM cost per 1,000 requests from token counts: $7.61 to $12.87 measured on two frontier APIs, and a GPU floor near $0.017 for a 4B model.</p>
               <a class="read" href="/blog/llm-cost-per-1000-requests" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -338,7 +338,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/what-is-an-ai-spend-audit">What is an AI spend audit?</a></h2>
-              <p>An AI spend audit checks what one AI workload costs and whether a cheaper model could do it at the same quality. What it covers, how to run one, and how to read the result.</p>
+              <p>An AI spend audit checks what one AI workload costs and whether a cheaper model could match its quality. What it covers, how it runs and how to read it.</p>
               <a class="read" href="/blog/what-is-an-ai-spend-audit" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -346,7 +346,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/self-hosted-llm-vs-api-cost">Self-hosted LLM vs API: where is the break-even?</a></h2>
-              <p>When does running your own fine-tuned small model cost less than an LLM API? Measured per-request costs, a modeled monthly comparison at 1 million requests, and what moves the break-even.</p>
+              <p>When a self-hosted fine-tuned small model costs less than an LLM API: measured per-request costs, a monthly comparison at 1M requests, and the break-even.</p>
               <a class="read" href="/blog/self-hosted-llm-vs-api-cost" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -354,7 +354,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/prompt-engineering-vs-fine-tuning">Prompt engineering vs fine-tuning: when is a better prompt not enough?</a></h2>
-              <p>On the same 4B model, fine-tuning beat the best of four prompts by 28 points on unseen tools and cut wrong transactional calls from 10.3% to 0.7%. When to keep prompting and when to train.</p>
+              <p>On one 4B model, fine-tuning beat the best of four prompts by 28 points on unseen tools. When to keep improving the prompt, and when to train instead.</p>
               <a class="read" href="/blog/prompt-engineering-vs-fine-tuning" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -362,7 +362,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/how-many-examples-to-fine-tune-an-llm">How many examples do you need to fine-tune an LLM?</a></h2>
-              <p>Accuracy for a 4B model fine-tuned on 100, 400, 1,600 and 6,400 examples, measured on held-out data. Where the curve flattens, and a case where more data made the model worse.</p>
+              <p>A 4B model fine-tuned on 100 to 6,400 examples, tested on held-out data: where accuracy flattens, and a case where more data made it worse.</p>
               <a class="read" href="/blog/how-many-examples-to-fine-tune-an-llm" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -370,7 +370,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/how-small-can-a-fine-tuned-model-be">How small can a fine-tuned model be? 0.6B to 14B compared</a></h2>
-              <p>Five sizes of Qwen3, from 0.6B to 14B, fine-tuned the same way and tested on the same 3,000 held-out tool-calling turns. Where size stopped mattering and how to choose.</p>
+              <p>Five Qwen3 sizes, 0.6B to 14B, fine-tuned the same way and tested on 3,000 held-out tool-calling turns. Where size stopped mattering, and how to choose.</p>
               <a class="read" href="/blog/how-small-can-a-fine-tuned-model-be" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -378,7 +378,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/when-not-to-fine-tune-an-llm">When not to fine-tune an LLM</a></h2>
-              <p>Five cases where fine-tuning is the wrong tool, each from our own results: a TF-IDF baseline that beat a fine-tune, 0% on held-out categories, low volume, changing formats and no test set.</p>
+              <p>Five cases where fine-tuning is the wrong tool, from our own results: a baseline that beat a fine-tune, 0% on held-out categories, low volume and more.</p>
               <a class="read" href="/blog/when-not-to-fine-tune-an-llm" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -386,7 +386,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/constrained-decoding-structured-output">Does constrained decoding guarantee correct structured output?</a></h2>
-              <p>Constrained decoding guarantees valid JSON, not correct content. Three findings from our research: a schema the model never saw, a format that did not transfer, and valid output that was still wrong.</p>
+              <p>Constrained decoding guarantees valid JSON, not correct content. Three findings from our research where the output was well-formed and still wrong.</p>
               <a class="read" href="/blog/constrained-decoding-structured-output" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -394,7 +394,7 @@
             <span class="when">December 9, 2026</span>
             <div>
               <h2><a href="/blog/fine-tuning-qwen3-4b-with-lora">Fine-tuning Qwen3-4B with LoRA: settings, results and cost</a></h2>
-              <p>The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.</p>
+              <p>Our LoRA recipe for Qwen3-4B: rank 16, alpha 32, lr 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 for $3.09. What it scored, what to watch.</p>
               <a class="read" href="/blog/fine-tuning-qwen3-4b-with-lora" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -402,7 +402,7 @@
             <span class="when">December 8, 2026</span>
             <div>
               <h2><a href="/blog/fine-tuning-vs-rag">Fine-tuning vs RAG: which does your task need?</a></h2>
-              <p>Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.</p>
+              <p>Fine-tuning teaches a model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.</p>
               <a class="read" href="/blog/fine-tuning-vs-rag" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -410,7 +410,7 @@
             <span class="when">December 8, 2026</span>
             <div>
               <h2><a href="/blog/cost-to-fine-tune-a-small-language-model">How much does it cost to fine-tune a small language model?</a></h2>
-              <p>Fine-tuning a 4B open-weight model with LoRA cost us $3.09 in GPU time. What drives fine-tuning cost, the costs beyond the GPU, and when it pays back against an API.</p>
+              <p>Fine-tuning a 4B open-weight model with LoRA cost us $3.09 in GPU time. What drives the cost, the costs beyond the GPU, and when it pays back.</p>
               <a class="read" href="/blog/cost-to-fine-tune-a-small-language-model" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -418,7 +418,7 @@
             <span class="when">December 8, 2026</span>
             <div>
               <h2><a href="/blog/lora-vs-full-fine-tuning">LoRA vs full fine-tuning: which should you use?</a></h2>
-              <p>LoRA trains a small adapter instead of every weight. How LoRA compares with full fine-tuning on cost, memory, quality and serving, and when each is the right choice.</p>
+              <p>LoRA trains a small adapter instead of every weight. How it compares with full fine-tuning on cost, memory, quality and serving, and when to use each.</p>
               <a class="read" href="/blog/lora-vs-full-fine-tuning" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -426,7 +426,7 @@
             <span class="when">December 8, 2026</span>
             <div>
               <h2><a href="/blog/what-is-llm-distillation">What is LLM distillation?</a></h2>
-              <p>LLM distillation trains a smaller student model on a larger teacher model's outputs, so it can do one task at similar quality for less. How it works, when it fits, and its limits.</p>
+              <p>LLM distillation trains a small student model on a larger teacher's outputs to do one task at similar quality for less. How it works, when it fits, its limits.</p>
               <a class="read" href="/blog/what-is-llm-distillation" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -434,7 +434,7 @@
             <span class="when">December 8, 2026</span>
             <div>
               <h2><a href="/blog/how-to-reduce-llm-inference-costs">How to reduce LLM inference costs</a></h2>
-              <p>Seven ways to cut LLM API and inference costs, from prompt caching and batching to replacing a frontier model with a fine-tuned smaller one, and which fits which workload.</p>
+              <p>Seven ways to cut LLM API and inference costs, from prompt caching and batching to a fine-tuned smaller model, and which fits which workload.</p>
               <a class="read" href="/blog/how-to-reduce-llm-inference-costs" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -442,7 +442,7 @@
             <span class="when">December 7, 2026</span>
             <div>
               <h2><a href="/blog/what-is-task-specific-post-training">What is task-specific post-training?</a></h2>
-              <p>Task-specific post-training adapts a smaller open-weight language model to one narrow job using examples of that job, so it can match a larger model on that task at lower cost.</p>
+              <p>Task-specific post-training adapts a small open-weight model to one narrow job using examples of it, so it can match a larger model there at lower cost.</p>
               <a class="read" href="/blog/what-is-task-specific-post-training" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -450,7 +450,7 @@
             <span class="when">December 7, 2026</span>
             <div>
               <h2><a href="/blog/small-models-vs-frontier-models">When can a smaller model replace a frontier model?</a></h2>
-              <p>A checklist for deciding whether a smaller, post-trained open-weight model can take over a frontier model's job: volume, scope, output format, measurability and data.</p>
+              <p>A checklist for whether a smaller post-trained open-weight model can take over a frontier model's job: volume, scope, output format, measurability, data.</p>
               <a class="read" href="/blog/small-models-vs-frontier-models" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
@@ -458,7 +458,7 @@
             <span class="when">December 7, 2026</span>
             <div>
               <h2><a href="/blog/how-to-evaluate-a-model-replacement">How to test a smaller model before it replaces your frontier model</a></h2>
-              <p>A step-by-step evaluation plan for replacing a frontier language model with a smaller post-trained one: held-out data, unseen categories, the real output format, paired comparison and cost.</p>
+              <p>How to test a smaller model before it replaces a frontier one: held-out data, unseen categories, the real output format, paired comparison and cost.</p>
               <a class="read" href="/blog/how-to-evaluate-a-model-replacement" tabindex="-1" aria-hidden="true">Read more <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>

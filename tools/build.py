@@ -151,6 +151,8 @@ def head(path, title, desc, schema=None, og_type="website", noindex=False):
 </head>'''
 
 def page(path, title, desc, body, current=None, schema=None, og_type="website", overlay=False, noindex=False):
+    if len(title) > 60:  # search results cut long titles; Google shows the site name anyway
+        title = title.removesuffix(" · Ithil Labs")
     out = f"{head(path, title, desc, schema, og_type, noindex)}\n<body>\n{header(current, overlay)}\n{body}\n{FOOTER}\n</body>\n</html>\n"
     out = re.sub(r'href="/?([a-z0-9-]+)\.html(#[a-z0-9-]+)?"', r'href="/\1\2"', out)
     out = out.replace('href="/index"', 'href="/"')
@@ -328,7 +330,7 @@ home = f'''  <main id="main" class="home">
 
 {closer()}
   </main>'''
-page("index.html", "Ithil Labs: small fine-tuned language models that replace frontier APIs",
+page("index.html", "Ithil Labs: small fine-tuned models that replace frontier APIs",
      "Ithil Labs post-trains small open-weight language models to replace GPT or Claude on one repeated task, and tests them against your current model before you switch.",
      home, schema=[
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": "Ithil Labs", "publisher": {"@id": f"{SITE}/#org"}},
@@ -696,7 +698,7 @@ calc_page = f"""  <main id="main">
   </main>
   <script src="/assets/js/calculator.js" defer></script>"""
 calc_title = "AI spend calculator: API cost vs a fine-tuned small model"
-calc_desc = "Free calculator: enter your monthly requests, tokens and API prices to see a modeled monthly cost for a fine-tuned small model and whether switching is worth testing."
+calc_desc = "Free calculator: enter your monthly requests, tokens and API prices to see a modeled cost for a fine-tuned small model, and whether switching is worth testing."
 page("ai-spend-calculator.html", f"{calc_title} · Ithil Labs", calc_desc, calc_page, current="ai-spend-calculator.html", schema=[
     {"@type": "WebApplication", "@id": f"{SITE}/ai-spend-calculator#app", "name": "AI spend calculator", "url": f"{SITE}/ai-spend-calculator",
      "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
@@ -1114,7 +1116,7 @@ privacy = f'''  <main id="main">
       </div>
     </section>
   </main>'''
-page("privacy.html", "Privacy · Ithil Labs", "How Ithil Labs handles the information you send us.", privacy)
+page("privacy.html", "Privacy · Ithil Labs", "What Ithil Labs collects when you contact us, how we use it, that we never sell it, and how data shared during a pilot is protected by its own agreement.", privacy)
 
 # ================================================================= 404
 notfound = f'''  <main id="main">
@@ -1194,7 +1196,7 @@ def post(section, slug, title, desc, lede, date, label, body, faq, kind="BlogPos
     page(path, f"{title} · Ithil Labs", desc, main, current=f"/{section}", schema=[article, crumbs, faqpage], og_type="article")
     return dict(slug=slug, title=title, date=date, desc=desc, section=section)
 
-def listing(section, title, lede, entries, after=""):
+def listing(section, title, lede, entries, after="", desc=None):
     rows = "\n".join(f'''          <li>
             <span class="when">{e.get("when") or human_date(e["date"])}</span>
             <div>
@@ -1223,14 +1225,14 @@ def listing(section, title, lede, entries, after=""):
   </main>'''
     items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/{section}/{e['slug']}", "name": e["title"]}
              for i, e in enumerate(x for x in entries if x.get("slug"))]
-    page(f"{section}.html", f"{title} · Ithil Labs", lede, main, current=f"/{section}", schema=[
+    page(f"{section}.html", f"{title} · Ithil Labs", desc or lede, main, current=f"/{section}", schema=[
         {"@type": "CollectionPage", "url": f"{SITE}/{section}", "name": f"Ithil Labs {title}", "description": lede,
          "publisher": {"@id": f"{SITE}/#org"}, "mainEntity": {"@type": "ItemList", "itemListElement": items}}])
 
 STUDY = {"@type": "Organization", "@id": f"{SITE}/#org"}
 r1 = post("research", "fine-tuned-4b-model-vs-frontier-models-tool-calling",
     "A fine-tuned 4B model matches frontier models on tool calling",
-    "A Qwen3-4B model fine-tuned with LoRA on 6,390 examples reached 95.7% strict accuracy on unseen tool schemas, matched Claude Opus 5.5 and Gemini 4 Carbon within a 2-point margin, and cost $3.09 to train.",
+    "A Qwen3-4B model fine-tuned with LoRA reached 95.7% strict accuracy on unseen tool schemas, level with Claude Opus 5.5 and Gemini 4 Carbon, for $3.09 of training.",
     "We trained a 4B open-weight model on 6,390 public tool-calling examples. On tools it had never seen it was right 95.7% of the time, 28 points better than the best prompt on the same model, and level with Claude Opus 5.5 and Gemini 4 Carbon within a margin we fixed before the run. Training took 42 minutes and $3.09.",
     "2026-12-07", "Research 002 · ", "research-tool-calling.html",
     [("Can a small fine-tuned model match a frontier model on tool calling?", "On this benchmark, yes: within a 2-point margin of Claude Opus 5.5 and Gemini 4 Carbon under lenient scoring, on seen and unseen tools. It is one task and one dataset, so test on your own workload before switching."),
@@ -1251,7 +1253,7 @@ r1 = post("research", "fine-tuned-4b-model-vs-frontier-models-tool-calling",
 }""")
 r2 = post("research", "what-narrow-fine-tuning-cannot-teach",
     "What narrow fine-tuning cannot teach a model",
-    "A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones. Putting the missing codes in the prompt recovered 58.5 points. What over-specialisation looks like, and how we test for it.",
+    "A fine-tuned 4B model scored 99.7% on familiar diagnosis codes and 0% on held-out ones; adding the codes to the prompt recovered 58.5 points. How we test for it.",
     "The same kind of 4B model, trained on a knowledge-heavy task, was right 99.7% of the time on diagnosis codes it had trained on and 0% on codes we held out. More training data made that worse. Putting the missing codes in the prompt recovered most of the gap. This is how we find where a replacement breaks before a customer does.",
     "2026-12-07", "Research 003 and 004 · ", "research-held-out.html",
     [("Can a fine-tuned model handle categories it never saw in training?", "Not if the knowledge is in neither the training data nor the input. Our fine-tuned model scored 99.7% on familiar codes and 0% on held-out ones. Fine-tuning teaches behaviour and format; it cannot supply missing facts."),
@@ -1274,7 +1276,8 @@ listing("research", "Research",
     [dict(r1, summary="95.7% on tools the model never saw, level with Claude Opus 5.5 and Gemini 4 Carbon, 28 points ahead of the best prompt on the same model. $3.09 to train."),
      dict(r2, summary="99.7% on familiar diagnosis codes and 0% on held-out ones. Retrieval recovers most of the gap; the output format does not transfer."),
      dict(title="Does a staged method generalise to notes we didn’t write?", when="In progress",
-          summary="A code-book training stage plus a task adapter, tested on notes written outside our own data generator. We’ll publish when the study finishes.")])
+          summary="A code-book training stage plus a task adapter, tested on notes written outside our own data generator. We’ll publish when the study finishes.")],
+    desc="When can a small fine-tuned open-weight model replace a frontier model? Studies fixed before they run, every number recomputed, failures published.")
 
 BLOG = json.loads((CONTENT / "blog.json").read_text())
 SLUGS = list(BLOG)

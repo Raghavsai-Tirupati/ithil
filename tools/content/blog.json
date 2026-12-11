@@ -61,7 +61,7 @@
   },
   "llm-cost-per-1000-requests": {
     "title": "What an LLM costs per 1,000 requests",
-    "desc": "How to work out LLM cost per 1,000 requests from token counts, with $7.61 to $12.87 measured on two frontier APIs and a GPU-only floor near $0.017 for a 4B model.",
+    "desc": "How to work out LLM cost per 1,000 requests from token counts: $7.61 to $12.87 measured on two frontier APIs, and a GPU floor near $0.017 for a 4B model.",
     "lede": "It depends on your token counts and model. In our tool-calling tests, two frontier-tier APIs cost $7.61 and $12.87 per 1,000 short requests, cheaper API tiers cost $0.14 to $0.47, and a fine-tuned 4B model cost about $0.017 in GPU time at full load.",
     "faq": [
       [
@@ -161,7 +161,7 @@
   },
   "what-is-an-ai-spend-audit": {
     "title": "What is an AI spend audit?",
-    "desc": "An AI spend audit checks what one AI workload costs and whether a cheaper model could do it at the same quality. What it covers, how to run one, and how to read the result.",
+    "desc": "An AI spend audit checks what one AI workload costs and whether a cheaper model could match its quality. What it covers, how it runs and how to read it.",
     "lede": "An AI spend audit takes one AI workload you already run, measures what it costs, and tests whether a cheaper model can do the same job at the same quality. You end up with an accuracy comparison on held-out examples and a modeled monthly saving.",
     "faq": [
       [
@@ -181,7 +181,7 @@
   },
   "self-hosted-llm-vs-api-cost": {
     "title": "Self-hosted LLM vs API: where is the break-even?",
-    "desc": "When does running your own fine-tuned small model cost less than an LLM API? Measured per-request costs, a modeled monthly comparison at 1 million requests, and what moves the break-even.",
+    "desc": "When a self-hosted fine-tuned small model costs less than an LLM API: measured per-request costs, a monthly comparison at 1M requests, and the break-even.",
     "lede": "Against frontier-tier APIs, a self-hosted fine-tuned small model can break even at tens to hundreds of thousands of requests a month. Against the cheapest API tiers it often needs several million. In our cost model at 1 million requests a month, self-hosting came to about $1,200 to $1,700 against $7,600 to $12,900 on two frontier APIs.",
     "faq": [
       [
@@ -201,7 +201,7 @@
   },
   "prompt-engineering-vs-fine-tuning": {
     "title": "Prompt engineering vs fine-tuning: when is a better prompt not enough?",
-    "desc": "On the same 4B model, fine-tuning beat the best of four prompts by 28 points on unseen tools and cut wrong transactional calls from 10.3% to 0.7%. When to keep prompting and when to train.",
+    "desc": "On one 4B model, fine-tuning beat the best of four prompts by 28 points on unseen tools. When to keep improving the prompt, and when to train instead.",
     "lede": "Improve the prompt first, because it is fast and free. Fine-tune when the prompt has stopped improving and the task repeats at volume. On one tool-calling benchmark, fine-tuning a 4B model beat the best prompt we could write for it by 28.1 points on unseen tools, for $3.09 of GPU time on the training run.",
     "faq": [
       [
@@ -221,7 +221,7 @@
   },
   "how-many-examples-to-fine-tune-an-llm": {
     "title": "How many examples do you need to fine-tune an LLM?",
-    "desc": "Accuracy for a 4B model fine-tuned on 100, 400, 1,600 and 6,400 examples, measured on held-out data. Where the curve flattens, and a case where more data made the model worse.",
+    "desc": "A 4B model fine-tuned on 100 to 6,400 examples, tested on held-out data: where accuracy flattens, and a case where more data made it worse.",
     "lede": "Fewer than most teams expect for a narrow task. In our tool-calling study, a 4B model fine-tuned on 100 examples already beat the best prompt on the same model. It reached 84.0% on unseen tools with 400 examples, 91.3% with 1,600 and 95.7% with 6,400.",
     "faq": [
       [
@@ -241,7 +241,7 @@
   },
   "how-small-can-a-fine-tuned-model-be": {
     "title": "How small can a fine-tuned model be? 0.6B to 14B compared",
-    "desc": "Five sizes of Qwen3, from 0.6B to 14B, fine-tuned the same way and tested on the same 3,000 held-out tool-calling turns. Where size stopped mattering and how to choose.",
+    "desc": "Five Qwen3 sizes, 0.6B to 14B, fine-tuned the same way and tested on 3,000 held-out tool-calling turns. Where size stopped mattering, and how to choose.",
     "lede": "On one tool-calling benchmark, a fine-tuned 4B model was the smallest that handled both familiar and unfamiliar tools well. It scored 95.7% on tools it never saw. The 0.6B and 1.7B models scored 88.9%, and going up to 14B added about one point.",
     "faq": [
       [
@@ -261,7 +261,7 @@
   },
   "when-not-to-fine-tune-an-llm": {
     "title": "When not to fine-tune an LLM",
-    "desc": "Five cases where fine-tuning is the wrong tool, each from our own results: a TF-IDF baseline that beat a fine-tune, 0% on held-out categories, low volume, changing formats and no test set.",
+    "desc": "Five cases where fine-tuning is the wrong tool, from our own results: a baseline that beat a fine-tune, 0% on held-out categories, low volume and more.",
     "lede": "Do not fine-tune when a simple classifier already works, when the model is missing facts, when volume is low, when the format is still changing, or when you cannot score outputs. In our own tests a TF-IDF baseline beat a small fine-tuned model on intent classification, 91.4% to 83.9%.",
     "faq": [
       [
@@ -281,7 +281,7 @@
   },
   "constrained-decoding-structured-output": {
     "title": "Does constrained decoding guarantee correct structured output?",
-    "desc": "Constrained decoding guarantees valid JSON, not correct content. Three findings from our research: a schema the model never saw, a format that did not transfer, and valid output that was still wrong.",
+    "desc": "Constrained decoding guarantees valid JSON, not correct content. Three findings from our research where the output was well-formed and still wrong.",
     "lede": "No. Constrained decoding makes the output parse, and nothing more. In our tests a model held to a schema it was never shown got 0 of 30 cases fully right, and 10 of 30 once the schema was written into the prompt. A fine-tuned model produced valid JSON in 30 of 30 cases and still got many answers wrong.",
     "faq": [
       [
@@ -301,7 +301,7 @@
   },
   "fine-tuning-qwen3-4b-with-lora": {
     "title": "Fine-tuning Qwen3-4B with LoRA: settings, results and cost",
-    "desc": "The LoRA recipe behind our tool-calling result: rank 16, alpha 32, learning rate 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 and $3.09 for the run. What it scored and what to watch.",
+    "desc": "Our LoRA recipe for Qwen3-4B: rank 16, alpha 32, lr 2e-4, two epochs, 6,390 examples, 42 minutes on one H100 for $3.09. What it scored, what to watch.",
     "lede": "We fine-tuned Qwen3-4B with LoRA at rank 16, alpha 32 and learning rate 2e-4 for two epochs on 6,390 examples. The run took 42 minutes on one H100 and cost $3.09 in GPU time. On 3,000 held-out tool-calling turns it scored 97.2% on seen tools and 95.7% on unseen tools.",
     "faq": [
       [
@@ -321,7 +321,7 @@
   },
   "fine-tuning-vs-rag": {
     "title": "Fine-tuning vs RAG: which does your task need?",
-    "desc": "Fine-tuning teaches a language model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.",
+    "desc": "Fine-tuning teaches a model behaviour; retrieval (RAG) gives it facts. How to tell which your task needs, when to combine them, and what our research shows.",
     "lede": "Fine-tune when the model gets the format, style or decision wrong. Use retrieval (RAG) when it is missing facts. In our research, fine-tuning lifted a 4B model from 67.7% to 95.7% on tool calling, but could not teach it diagnosis codes it never saw; retrieval recovered most of that gap.",
     "date": "2026-12-08",
     "faq": [
@@ -341,7 +341,7 @@
   },
   "cost-to-fine-tune-a-small-language-model": {
     "title": "How much does it cost to fine-tune a small language model?",
-    "desc": "Fine-tuning a 4B open-weight model with LoRA cost us $3.09 in GPU time. What drives fine-tuning cost, the costs beyond the GPU, and when it pays back against an API.",
+    "desc": "Fine-tuning a 4B open-weight model with LoRA cost us $3.09 in GPU time. What drives the cost, the costs beyond the GPU, and when it pays back.",
     "lede": "Less than most people expect for the training itself. We fine-tuned Qwen3-4B with LoRA on 6,390 examples in 42 minutes on one H100 for $3.09. The larger costs are data, evaluation and serving, and whether it pays back depends on your request volume.",
     "date": "2026-12-08",
     "faq": [
@@ -361,7 +361,7 @@
   },
   "lora-vs-full-fine-tuning": {
     "title": "LoRA vs full fine-tuning: which should you use?",
-    "desc": "LoRA trains a small adapter instead of every weight. How LoRA compares with full fine-tuning on cost, memory, quality and serving, and when each is the right choice.",
+    "desc": "LoRA trains a small adapter instead of every weight. How it compares with full fine-tuning on cost, memory, quality and serving, and when to use each.",
     "lede": "Start with LoRA. It trains a small adapter instead of every weight, fits on one GPU for small models, and on narrow tasks usually comes close to full fine-tuning. Use full fine-tuning only when LoRA plateaus below your quality bar and the volume justifies the extra cost.",
     "date": "2026-12-08",
     "faq": [
@@ -381,7 +381,7 @@
   },
   "what-is-llm-distillation": {
     "title": "What is LLM distillation?",
-    "desc": "LLM distillation trains a smaller student model on a larger teacher model's outputs, so it can do one task at similar quality for less. How it works, when it fits, and its limits.",
+    "desc": "LLM distillation trains a small student model on a larger teacher's outputs to do one task at similar quality for less. How it works, when it fits, its limits.",
     "lede": "LLM distillation trains a smaller \"student\" model on the outputs of a larger \"teacher\" model, so the student learns to do the teacher's job on one task at a fraction of the cost. If a frontier model already runs your workload, its logged outputs are a ready-made training set.",
     "date": "2026-12-08",
     "faq": [
@@ -401,7 +401,7 @@
   },
   "how-to-reduce-llm-inference-costs": {
     "title": "How to reduce LLM inference costs",
-    "desc": "Seven ways to cut LLM API and inference costs, from prompt caching and batching to replacing a frontier model with a fine-tuned smaller one, and which fits which workload.",
+    "desc": "Seven ways to cut LLM API and inference costs, from prompt caching and batching to a fine-tuned smaller model, and which fits which workload.",
     "lede": "Find the one or two prompts that make up most of your bill, then work down the list: shorter prompts, prompt caching, capped outputs, batching, routing by difficulty and, for narrow high-volume tasks, a fine-tuned smaller model. Test quality on held-out traffic before each switch.",
     "date": "2026-12-08",
     "faq": [
@@ -421,7 +421,7 @@
   },
   "what-is-task-specific-post-training": {
     "title": "What is task-specific post-training?",
-    "desc": "Task-specific post-training adapts a smaller open-weight language model to one narrow job using examples of that job, so it can match a larger model on that task at lower cost.",
+    "desc": "Task-specific post-training adapts a small open-weight model to one narrow job using examples of it, so it can match a larger model there at lower cost.",
     "lede": "Task-specific post-training takes a smaller, open-weight language model and trains it further on examples of one narrow job, such as picking the right tool call or turning a document into a fixed JSON format. The goal is a model that does that one job as well as a large general-purpose model, at a fraction of the cost to run.",
     "date": "2026-12-07",
     "faq": [
@@ -441,7 +441,7 @@
   },
   "small-models-vs-frontier-models": {
     "title": "When can a smaller model replace a frontier model?",
-    "desc": "A checklist for deciding whether a smaller, post-trained open-weight model can take over a frontier model's job: volume, scope, output format, measurability and data.",
+    "desc": "A checklist for whether a smaller post-trained open-weight model can take over a frontier model's job: volume, scope, output format, measurability, data.",
     "lede": "A smaller model can replace a frontier model when the job is narrow, high-volume and has outputs you can score automatically, and when you have enough real examples to train and test on. If the task is open-ended, changes often or runs rarely, keep the frontier model.",
     "date": "2026-12-07",
     "faq": [
@@ -461,7 +461,7 @@
   },
   "how-to-evaluate-a-model-replacement": {
     "title": "How to test a smaller model before it replaces your frontier model",
-    "desc": "A step-by-step evaluation plan for replacing a frontier language model with a smaller post-trained one: held-out data, unseen categories, the real output format, paired comparison and cost.",
+    "desc": "How to test a smaller model before it replaces a frontier one: held-out data, unseen categories, the real output format, paired comparison and cost.",
     "lede": "Run both models on the same held-out examples from your real traffic, score them against the exact output format your application uses, include categories the smaller model never trained on, and compare cost per request at realistic load. Switch only if the smaller model meets a quality margin you set in advance and costs less.",
     "date": "2026-12-07",
     "faq": [
