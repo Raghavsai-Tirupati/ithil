@@ -461,7 +461,11 @@ contact = f'''  <main id="main">
               <label class="choice"><input type="radio" name="task" value="Extracting data from documents"><span>Extracting data from documents</span></label>
               <label class="choice"><input type="radio" name="task" value="Routing or triage"><span>Routing or triage</span></label>
               <label class="choice"><input type="radio" name="task" value="Summaries"><span>Summaries</span></label>
-              <label class="choice"><input type="radio" name="task" value="Something else"><span>Something else</span></label>
+              <label class="choice"><input type="radio" name="task" value="Other"><span>Other</span></label>
+            </div>
+            <div class="field other" data-other="task">
+              <label for="task-other">What does it do?</label>
+              <input id="task-other" name="task_other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. matching invoices to purchase orders">
             </div>
             <p class="error" id="task-error" aria-live="polite"></p>
             <div class="step-nav"><button class="btn" type="button" data-next>Next {ARROW}</button></div>
@@ -475,7 +479,12 @@ contact = f'''  <main id="main">
               <label class="choice"><input type="radio" name="model" value="Anthropic (Claude)"><span>Anthropic (Claude)</span></label>
               <label class="choice"><input type="radio" name="model" value="Google (Gemini)"><span>Google (Gemini)</span></label>
               <label class="choice"><input type="radio" name="model" value="An open-weight model"><span>An open-weight model</span></label>
+              <label class="choice"><input type="radio" name="model" value="Other"><span>Other</span></label>
               <label class="choice"><input type="radio" name="model" value="Not sure"><span>Not sure</span></label>
+            </div>
+            <div class="field other" data-other="model">
+              <label for="model-other">Which one?</label>
+              <input id="model-other" name="model_other" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Mistral Large, Llama 3.1 70B">
             </div>
             <p class="step-q" id="spend-q">Roughly how much a month?</p>
             <div class="choices" role="radiogroup" aria-labelledby="spend-q">
@@ -535,12 +544,16 @@ contact = f'''  <main id="main">
       const count = document.getElementById('steps-count');
       const bar = form.querySelector('.steps-progress span');
       let at = 0;
-      const picked = (name) => (form.querySelector(`input[name="${{name}}"]:checked`) || {{}}).value || '';
+      const choice = (name) => (form.querySelector(`input[name="${{name}}"]:checked`) || {{}}).value || '';
+      const otherText = (name) => {{ const el = form.elements[name + '_other']; return el ? el.value.trim() : ''; }};
+      // The answer sent: the chip's label, or "Other: what they typed"
+      const picked = (name) => choice(name) === 'Other' ? (otherText(name) ? 'Other: ' + otherText(name) : '') : choice(name);
+      const missingOther = (name) => choice(name) === 'Other' && !otherText(name);
 
       // Steps 1 and 2: a choice must be made before moving on
       const stepRules = [
-        () => picked('task') ? '' : 'Pick the closest one.',
-        () => (picked('model') && picked('spend')) ? '' : 'Pick one of each. “Not sure” is fine.',
+        () => missingOther('task') ? 'Tell us in a few words what it does.' : (picked('task') ? '' : 'Pick the closest one.'),
+        () => missingOther('model') ? 'Tell us which model.' : ((picked('model') && picked('spend')) ? '' : 'Pick one of each. “Not sure” is fine.'),
       ];
       const stepErr = [document.getElementById('task-error'), document.getElementById('step2-error')];
 
@@ -566,6 +579,21 @@ contact = f'''  <main id="main">
         stepErr[at].textContent = '';
         setTimeout(() => {{ if (!stepRules[at]()) next(); }}, 220);
       }}));
+
+      // "Other" opens a short text box under its question
+      form.querySelectorAll('.other').forEach((box) => {{
+        const name = box.dataset.other;
+        const input = box.querySelector('input');
+        const sync = (focus) => {{
+          const open = choice(name) === 'Other';
+          box.classList.toggle('is-open', open);
+          if (open && focus) input.focus();
+        }};
+        form.querySelectorAll(`input[name="${{name}}"]`).forEach((r) => r.addEventListener('change', () => sync(true)));
+        input.addEventListener('input', () => {{ stepErr[at].textContent = ''; }});
+        input.addEventListener('keydown', (e) => {{ if (e.key === 'Enter') {{ e.preventDefault(); next(); }} }});
+        sync(false);
+      }});
 
       form.classList.add('is-steps');
       show(0, false);

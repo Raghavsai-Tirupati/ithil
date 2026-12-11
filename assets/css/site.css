@@ -709,3 +709,6 @@ mark.diff { background: rgba(255,200,120,.18); color: inherit; padding: 0 2px; b
 /* Without JavaScript every question shows at once and the form submits normally */
 .form--steps:not(.is-steps) :is([data-next], [data-back], .steps-progress, .steps-count) { display: none; }
 .form--steps:not(.is-steps) .step + .step { margin-top: 40px; }
+/* "Other": a short text box under the question, shown once Other is picked */
+.step .other { margin-top: -4px; max-width: 28em; }
+.is-steps .other:not(.is-open) { display: none; }

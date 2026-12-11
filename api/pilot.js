@@ -22,6 +22,11 @@ module.exports = async (req, res) => {
   const field = (k) => (typeof body[k] === "string" ? body[k].trim().slice(0, LIMITS[k]) : "");
   const data = { name: field("name"), email: field("email"), company: field("company"), workload: field("workload"),
                  task: field("task"), model: field("model"), spend: field("spend") };
+  // Without JavaScript the "Other" text arrives in its own field
+  for (const k of ["task", "model"]) {
+    const other = typeof body[k + "_other"] === "string" ? body[k + "_other"].trim().slice(0, 60) : "";
+    if (data[k] === "Other" && other) data[k] = `Other: ${other}`;
+  }
 
   // Honeypot: bots fill the hidden "website" field. Pretend success.
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ ok: true });
