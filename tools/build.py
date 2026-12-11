@@ -1274,7 +1274,7 @@ r2 = post("research", "what-narrow-fine-tuning-cannot-teach",
   url         = {https://www.ithillabs.com/research/what-narrow-fine-tuning-cannot-teach}
 }""")
 listing("research", "Research",
-    "We test when a small, trained open-weight model can replace a frontier model on a real workload, and when it can’t. We fix every study’s design before it runs, recompute every number from raw outputs, and publish what failed alongside what worked.",
+    "How we run our experiments, and what they found, including what didn’t work.",
     [dict(r1, summary="95.7% on tools the model never saw, level with Claude Opus 5.5 and Gemini 4 Carbon, 28 points ahead of the best prompt on the same model. $3.09 to train."),
      dict(r2, summary="99.7% on familiar diagnosis codes and 0% on held-out ones. Retrieval recovers most of the gap; the output format does not transfer."),
      dict(title="Does a staged method generalise to notes we didn’t write?", when="In progress",
