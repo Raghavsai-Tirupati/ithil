@@ -111,6 +111,9 @@ MODE = '''<button class="mode" id="ithil-mode" type="button" aria-label="Switch 
 </svg>
 </button>'''  # the day and night switch; only the home page has a day version so far
 
+# On every other page an empty slot of the same size keeps About, Research and Contact exactly where they sit on Home.
+MODE_SPACE = '<span class="mode-space" aria-hidden="true"></span>'
+
 def page(root, site, org, path, title, desc, main, home=False, sky="", section=None, noindex=False, script=""):
     """section: the nav entry to mark as current for a page that lives under it (an article under /research)."""
     current = "/" if path == "index.html" else "/" + path[:-5]
@@ -125,7 +128,7 @@ def page(root, site, org, path, title, desc, main, home=False, sky="", section=N
 <div class="site-head__row">
 <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/assets/img/ithil-mark.png" alt="" width="271" height="118"><span>Ithil Labs</span></a>
 <nav class="nav" aria-label="Primary">
-{links(NAV, section or current)}{chr(10) + MODE if home else ""}
+{links(NAV, section or current)}{chr(10) + (MODE if home else MODE_SPACE)}
 </nav>
 </div>
 </header>

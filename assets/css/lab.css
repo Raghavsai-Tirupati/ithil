@@ -76,6 +76,7 @@ a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-
 .mode { display: inline-flex; align-items: center; margin: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 .mode[hidden] { display: none; }
 .mode svg { display: block; }
+.mode-space { display: inline-block; box-sizing: content-box; width: 17px; height: 17px; padding: 12px 0; visibility: hidden; }
 .site-head .nav { align-items: center; gap: 0 clamp(18px, 2.2vw, 40px); font-style: italic; }
 .site-foot { justify-content: center; gap: 0 36px; padding: clamp(4px, 1.2vh, 14px) 24px clamp(8px, 2vh, 22px); }
 
