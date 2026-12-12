@@ -7,7 +7,8 @@ Where things live:
 - words and layout of each page: tools/content/lab-<page>.html (the <main> of the page)
 - Terms and Privacy wording:     TERMS and PRIVACY below
 - header, footer, <head>:        this file
-- the home page's moving water:  tools/content/lab-sea.js (inlined into the home page)
+- the home page's sky and sun:    tools/content/lab-home-sky.html (sits behind the page)
+- the home page's water, sunrise and day/night switch: tools/content/lab-sea.js (inlined into the home page)
 """
 import json, html, pathlib
 
@@ -101,7 +102,14 @@ def head(site, org, url, title, desc):
   </script>
 </head>'''
 
-def page(root, site, org, path, title, desc, main, home=False):
+MODE = '''<button class="mode" id="ithil-mode" type="button" aria-label="Switch to day" aria-pressed="false" hidden>
+<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+<g id="ithil-icon-sun"><circle cx="10" cy="10" r="3.4"></circle><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4"></path></g>
+<g id="ithil-icon-moon" opacity="0"><path d="M15.6 12.2A6.4 6.4 0 0 1 7.8 4.4a6.4 6.4 0 1 0 7.8 7.8Z"></path></g>
+</svg>
+</button>'''  # the day and night switch; only the home page has a day version so far
+
+def page(root, site, org, path, title, desc, main, home=False, sky=""):
     current = "/" if path == "index.html" else "/" + path[:-5]
     url = f"{site}/" if home else f"{site}{current}"
     assert main.lstrip().startswith("<main "), path
@@ -110,11 +118,11 @@ def page(root, site, org, path, title, desc, main, home=False):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page{" page--home" if home else ""}">
-<header class="site-head">
+{sky}<header class="site-head">
 <div class="site-head__row">
 <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/assets/img/ithil-mark.png" alt="" width="271" height="118"><span>Ithil Labs</span></a>
 <nav class="nav" aria-label="Primary">
-{links(NAV, current)}
+{links(NAV, current)}{chr(10) + MODE if home else ""}
 </nav>
 </div>
 </header>
@@ -138,7 +146,7 @@ def build(root, site, org, sitemap):
     sea = "<script>\n" + (CONTENT / "lab-sea.js").read_text().strip() + "\n</script>"
     about = "Ithil is an independent research lab exploring how smaller models can learn specialized capabilities. We turn our research into intelligence built for the real world."
     args = (root, site, org)
-    page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home").replace("<!-- sea script -->", sea), home=True)
+    page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home").replace("<!-- sea script -->", sea), home=True, sky=part("home-sky"))
     page(*args, "about.html", "About · Ithil Labs", about, part("about"))
     page(*args, "research.html", "Research · Ithil Labs", "How we run our experiments, and what they found, including what didn’t work.", part("research"))
     page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Write to hello@ithillabs.com.", part("contact"))

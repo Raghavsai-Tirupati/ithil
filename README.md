@@ -16,7 +16,9 @@ These six pages have their own look and are written by `tools/lab.py`, which `to
 - Each page's words and layout: `tools/content/lab-<page>.html`. Terms and Privacy wording: `TERMS` and
   `PRIVACY` in `tools/lab.py`.
 - Header, footer and `<head>`: `tools/lab.py`. Styles and page-to-page transitions: `assets/css/lab.css`.
-- The home page's moving water: `tools/content/lab-sea.js`, inlined into the page at build time.
+- The home page's water, sunrise and day/night switch: `tools/content/lab-sea.js`, inlined into the page at build
+  time. Its sky and sun sit behind the page in `tools/content/lab-home-sky.html`. Only the home page has a day
+  version so far; the choice is remembered in the browser (`localStorage`, key `ithil-mode`).
 - To add a study to `/research`, copy the `<article>` block in `tools/content/lab-research.html`.
 
 The older pages (blog, studies, audit, pilots, calculator, team, FAQ, glossary) are unchanged and still
