@@ -8,6 +8,19 @@ python3 tools/serve.py     # preview at http://localhost:4321 (clean URLs, like 
 ```
 
 - Styles: `assets/css/site.css`. Fonts and images: `assets/`.
+
+## Lab pages (home, about, research, contact, terms, privacy)
+
+These six pages have their own look and are written by `tools/lab.py`, which `tools/build.py` calls.
+
+- Each page's words and layout: `tools/content/lab-<page>.html`. Terms and Privacy wording: `TERMS` and
+  `PRIVACY` in `tools/lab.py`.
+- Header, footer and `<head>`: `tools/lab.py`. Styles and page-to-page transitions: `assets/css/lab.css`.
+- The home page's moving water: `tools/content/lab-sea.js`, inlined into the page at build time.
+- To add a study to `/research`, copy the `<article>` block in `tools/content/lab-research.html`.
+
+The older pages (blog, studies, audit, pilots, calculator, team, FAQ, glossary) are unchanged and still
+use `site.css`. The new header does not link to them.
 - `llms.txt` and `robots.txt` are edited by hand.
 - Social preview images: edit the titles in `tools/og.py`, then run
   `uv run --with pillow --with fonttools --with brotli python tools/og.py`.

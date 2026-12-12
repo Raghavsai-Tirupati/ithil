@@ -4,6 +4,7 @@ Edit content here, then run from the repo root:  python3 tools/build.py
 Preview locally:                                 python3 tools/serve.py   (http://localhost:4321)
 Writes every *.html page and sitemap.xml. llms.txt and assets are edited by hand."""
 import json, sys, pathlib, html, re
+import lab  # the lab pages: home, about, research, contact, terms, privacy
 
 ROOT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent.parent
 HERE = pathlib.Path(__file__).parent
@@ -153,6 +154,8 @@ def head(path, title, desc, schema=None, og_type="website", noindex=False):
 </head>'''
 
 def page(path, title, desc, body, current=None, schema=None, og_type="website", overlay=False, noindex=False):
+    if path in lab.PAGES:  # home, research and privacy now come from tools/lab.py (see the end of this file)
+        return
     if len(title) > 60:  # search results cut long titles; Google shows the site name anyway
         title = title.removesuffix(" · Ithil Labs")
     out = f"{head(path, title, desc, schema, og_type, noindex)}\n<body>\n{header(current, overlay)}\n{body}\n{FOOTER}\n</body>\n</html>\n"
@@ -1298,6 +1301,8 @@ listing("blog", "Blog",
     desc="Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.")
 
 glossary_page()  # defined above; called here because it needs faq_block()
+lab.build(ROOT, SITE, ORG, PAGES)  # writes the six lab pages and lists them first in the sitemap
+LASTMOD.update(dict.fromkeys(lab.PAGES, lab.LASTMOD))
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>" for p in PAGES)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')
 def text(h):
