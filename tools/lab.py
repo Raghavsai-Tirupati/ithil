@@ -158,7 +158,7 @@ def build(root, site, org, sitemap):
     """Write the six lab pages into root and put them at the front of the sitemap list."""
     part = lambda name: (CONTENT / f"lab-{name}.html").read_text()
     sea = "<script>\n" + (CONTENT / "lab-sea.js").read_text().strip() + "\n</script>"
-    about = "Ithil is an independent research lab exploring how smaller models can learn specialized capabilities. We turn our research into intelligence built for the real world."
+    about = "Ithil is an independent research lab studying how language models specialize. We turn our research into efficient, specialized models that organizations can own."
     args = (root, site, org)
     page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home").replace("<!-- sea script -->", sea), home=True, sky=part("home-sky"))
     page(*args, "about.html", "About · Ithil Labs", about, part("about"))
