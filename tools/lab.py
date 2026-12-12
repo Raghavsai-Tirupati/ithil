@@ -7,6 +7,7 @@ Where things live:
 - words and layout of each page: tools/content/lab-<page>.html (the <main> of the page)
 - Terms and Privacy wording:     TERMS and PRIVACY below
 - header, footer, <head>:        this file
+- a study's article:             tools/content/lab-study-<name>.html, added in build() below
 - the home page's sky and sun:    tools/content/lab-home-sky.html (sits behind the page)
 - the home page's water, sunrise and day/night switch: tools/content/lab-sea.js (inlined into the home page)
 """
@@ -61,8 +62,9 @@ def legal(doc):
 def links(items, current):
     return "\n".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in items)
 
-def head(site, org, url, title, desc):
+def head(site, org, url, title, desc, noindex=False):
     t, d = html.escape(title), html.escape(desc)
+    robots = '\n  <meta name="robots" content="noindex, nofollow">' if noindex else ''
     og = f"{site}/assets/img/og.jpg"
     ld = json.dumps({"@context": "https://schema.org", "@graph": [org, {"@type": "WebPage", "url": url, "name": title, "description": desc, "isPartOf": {"@type": "WebSite", "@id": f"{site}/#website", "url": f"{site}/", "name": "Ithil Labs", "publisher": {"@id": f"{site}/#org"}}}]}, indent=2, ensure_ascii=False)
     return f'''<!doctype html>
@@ -72,7 +74,7 @@ def head(site, org, url, title, desc):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t}</title>
   <meta name="description" content="{d}">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{robots}
   <meta name="theme-color" content="#1c1c1c">
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="website">
@@ -109,12 +111,13 @@ MODE = '''<button class="mode" id="ithil-mode" type="button" aria-label="Switch 
 </svg>
 </button>'''  # the day and night switch; only the home page has a day version so far
 
-def page(root, site, org, path, title, desc, main, home=False, sky=""):
+def page(root, site, org, path, title, desc, main, home=False, sky="", section=None, noindex=False, script=""):
+    """section: the nav entry to mark as current for a page that lives under it (an article under /research)."""
     current = "/" if path == "index.html" else "/" + path[:-5]
     url = f"{site}/" if home else f"{site}{current}"
     assert main.lstrip().startswith("<main "), path
     main = main.strip().replace("<main ", '<main id="main" ', 1)
-    out = f'''{head(site, org, url, title, desc)}
+    out = f'''{head(site, org, url, title, desc, noindex)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page{" page--home" if home else ""}">
@@ -122,7 +125,7 @@ def page(root, site, org, path, title, desc, main, home=False, sky=""):
 <div class="site-head__row">
 <a class="brand" href="/" aria-label="Ithil Labs home"><img src="/assets/img/ithil-mark.png" alt="" width="271" height="118"><span>Ithil Labs</span></a>
 <nav class="nav" aria-label="Primary">
-{links(NAV, current)}{chr(10) + MODE if home else ""}
+{links(NAV, section or current)}{chr(10) + MODE if home else ""}
 </nav>
 </div>
 </header>
@@ -133,10 +136,21 @@ def page(root, site, org, path, title, desc, main, home=False, sky=""):
 {links(FOOT, current)}
 </footer>
 </div>
-</body>
+{script}</body>
 </html>
 '''
     (root / path).write_text(out)
+
+COPY = '''<script>
+(function () {
+  var b = document.getElementById('ithil-copy'), src = document.getElementById('ithil-bibtex');
+  if (!b || !src || !navigator.clipboard) return;
+  b.addEventListener('click', function () {
+    navigator.clipboard.writeText(src.textContent).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); });
+  });
+})();
+</script>
+'''  # the Copy button on an article's Cite block
 
 PAGES = ["index.html", "about.html", "research.html", "contact.html", "terms.html", "privacy.html"]
 
@@ -152,4 +166,8 @@ def build(root, site, org, sitemap):
     page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Write to hello@ithillabs.com.", part("contact"))
     page(*args, "terms.html", "Terms · Ithil Labs", "The terms for using the Ithil Labs website.", legal(TERMS))
     page(*args, "privacy.html", "Privacy · Ithil Labs", "What Ithil Labs collects when you contact us, how we use it, and that we never sell it.", legal(PRIVACY))
+    # Studies. This one is a publication draft: it is marked noindex and left out of the sitemap until it is final.
+    page(*args, "research/how-small-can-a-tool-calling-model-be.html", "How small can a tool-calling model be? · Ithil Labs",
+         "A 4-billion-parameter language model learns a tool interface with 96.5% strict test accuracy after task-specific post-training. We examine how model size, training data, scoring and serving costs change the result.",
+         part("study-tool-calling"), section="/research", noindex=True, script=COPY)
     sitemap[:0] = PAGES

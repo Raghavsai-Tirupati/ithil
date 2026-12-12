@@ -20,6 +20,9 @@ These six pages have their own look and are written by `tools/lab.py`, which `to
   time. Its sky and sun sit behind the page in `tools/content/lab-home-sky.html`. Only the home page has a day
   version so far; the choice is remembered in the browser (`localStorage`, key `ithil-mode`).
 - To add a study to `/research`, copy the `<article>` block in `tools/content/lab-research.html`.
+- A study's own page: `tools/content/lab-study-<name>.html`, registered at the end of `build()` in `tools/lab.py`.
+  The tool-calling study is a publication draft, so it is built with `noindex=True` and is not in the sitemap;
+  drop that flag and add its path to the sitemap when it is final.
 
 The older pages (blog, studies, audit, pilots, calculator, team, FAQ, glossary) are unchanged and still
 use `site.css`. The new header does not link to them.
