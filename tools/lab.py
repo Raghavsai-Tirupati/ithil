@@ -37,19 +37,18 @@ PRIVACY = ("Privacy", "The short version: we only collect what you send us, and 
 ])
 
 SERIF = "'Instrument Serif', 'Iowan Old Style', Georgia, serif"
-DISPLAY = "'Uncial Antiqua', 'Instrument Serif', 'Iowan Old Style', Georgia, serif"  # logo and titles
 
 def legal(doc):
     """Terms and Privacy share one plain layout: title, one-line summary, then short sections."""
     title, lede, parts = doc
     rows = "\n".join(f'''<div style="display: flex; flex-direction: column; gap: 8px">
-<h2 style="margin: 0; font-family: {DISPLAY}; font-size: clamp(16px, min(1.08vw, 2.16vh), 20px); font-weight: 400; line-height: 1.2; color: #edeae3">{h}</h2>
+<h2 style="margin: 0; font-family: {SERIF}; font-size: clamp(22px, min(1.5vw, 3vh), 28px); font-weight: 400; line-height: 1.15; color: #edeae3">{h}</h2>
 <p style="margin: 0; font-family: {SERIF}; font-size: clamp(17px, min(1.05vw, 2.2vh), 20px); line-height: 1.5; color: #a9a7a0; text-wrap: pretty">{p}</p>
 </div>''' for h, p in parts)
     return f'''<main style="box-sizing: border-box; flex: 1 1 auto; width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(20px, 5vh, 64px) clamp(20px, 4vw, 40px) clamp(24px, 5vh, 56px); display: flex; flex-direction: column; gap: clamp(20px, 3.4vh, 34px)">
 
 <section style="display: flex; flex-direction: column; gap: clamp(10px, 1.8vh, 18px)">
-<h1 style="margin: 0; font-family: {DISPLAY}; font-size: clamp(27px, min(2.72vw, 5.03vh), 54px); font-weight: 400; line-height: 1.12; color: #edeae3">{title}</h1>
+<h1 style="margin: 0; font-family: {SERIF}; font-size: clamp(40px, min(4vw, 7.4vh), 80px); font-weight: 400; font-style: italic; line-height: 1.02; letter-spacing: -0.015em; color: #edeae3">{title}</h1>
 <p style="margin: 0; font-family: {SERIF}; font-size: clamp(18px, min(1.3vw, 2.7vh), 26px); line-height: 1.35; color: #a9a7a0; text-wrap: pretty">{lede}</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.4; color: #8b8983">Last updated {UPDATED}</p>
 </section>
