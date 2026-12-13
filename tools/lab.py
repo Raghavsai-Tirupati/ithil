@@ -169,8 +169,11 @@ def build(root, site, org, sitemap):
     page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Write to hello@ithillabs.com.", part("contact"))
     page(*args, "terms.html", "Terms · Ithil Labs", "The terms for using the Ithil Labs website.", legal(TERMS))
     page(*args, "privacy.html", "Privacy · Ithil Labs", "What Ithil Labs collects when you contact us, how we use it, and that we never sell it.", legal(PRIVACY))
-    # Studies. This one is a publication draft: it is marked noindex and left out of the sitemap until it is final.
+    # Studies. Both are publication drafts: they are marked noindex and left out of the sitemap until they are final.
     page(*args, "research/how-small-can-a-tool-calling-model-be.html", "How small can a tool-calling model be? · Ithil Labs",
          "A 4-billion-parameter language model learns a tool interface with 96.5% strict test accuracy after task-specific post-training. We examine how model size, training data, scoring and serving costs change the result.",
          part("study-tool-calling"), section="/research", noindex=True, script=COPY)
+    page(*args, "research/teaching-models-skills-not-answers.html", "Teaching models skills, not answers? · Ithil Labs",
+         "A 9-billion-parameter language model practises on one part of a codebook and is tested on the parts withheld from training. We separate learning the reply format, learning to select, and learning when to leave an answer out.",
+         part("study-codebook-transfer"), section="/research", noindex=True, script=COPY)
     sitemap[:0] = PAGES

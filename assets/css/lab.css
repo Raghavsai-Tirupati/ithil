@@ -127,6 +127,19 @@ a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-
 .art .cite{position:relative}
 .art .copy{float:right;margin:0 0 8px 12px;padding:6px 12px;border:1px solid rgba(237,234,227,.22);border-radius:4px;background:none;color:#a9a7a0;font-family:var(--sans);font-size:12.5px;cursor:pointer}
 .art .copy:hover{color:#edeae3;border-color:rgba(237,234,227,.5)}
+.art .what{font-family:var(--sans);font-size:13px;line-height:1.5;color:#8b8983;margin-top:-8px}
+.art .plot svg + svg{margin-top:26px}
+.art .glance{margin:4px 0}
+.art .glance .scroll{padding-bottom:0}
+.art .glance td{white-space:normal}
+.art .glance th,.art .glance td{text-align:left}
+.art .refs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-family:var(--sans);font-size:13px;line-height:1.55;color:#a9a7a0}
+.art .refs .link{color:#a9a7a0;overflow-wrap:anywhere}
+.art .refs .link:hover{color:#edeae3}
+.art .tables details:first-child{border-top:0}
+.art .tables summary{padding-left:14px}
+.art .tables summary span{color:#8b8983;margin-left:6px}
+.art .tables .scroll{max-height:420px;overflow:auto}
 button:focus-visible, summary:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 4px; }
 
 /* ---------- Moving between pages ----------
