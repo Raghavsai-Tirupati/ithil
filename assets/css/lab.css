@@ -84,7 +84,7 @@ a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-
 .site-head { padding: clamp(16px, 3.4vh, 40px) clamp(16px, 4vw, 56px) 0; }
 .site-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--text); font-family: var(--serif); font-size: clamp(26px, 1.75vw, 34px); letter-spacing: -.01em; line-height: 1; }
-.brand span { font-family: var(--display); font-size: .74em; letter-spacing: 0; }
+.brand span { display: inline-block; font-family: var(--display); font-size: .6em; letter-spacing: 0; transform: scaleY(1.45); transform-origin: 50% 55%; } /* the face has one weight; drawn taller so it reads lighter */
 .brand img { display: block; height: .56em; width: auto; filter: invert(var(--inv, 0)); }
 .nav { display: flex; flex-wrap: wrap; font-family: var(--serif); font-size: 15px; line-height: 1.6; }
 .nav a, .mode { padding: 12px 0; color: var(--muted); }
