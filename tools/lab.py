@@ -155,6 +155,24 @@ COPY = '''<script>
 </script>
 '''  # the Copy button on an article's Cite block
 
+SORT = '''<script>
+(function () {
+  var list = document.getElementById('ithil-list'), buttons = document.querySelectorAll('[data-sort]');
+  if (!list || !buttons.length) return;
+  function sort(order) {
+    var items = Array.prototype.slice.call(list.children);
+    items.sort(function (a, b) {
+      var x = a.getAttribute('data-date') || '', y = b.getAttribute('data-date') || '';
+      return x === y ? 0 : (x < y) === (order === 'oldest') ? -1 : 1;
+    });
+    items.forEach(function (item) { list.appendChild(item); });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sort') === order)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { sort(b.getAttribute('data-sort')); }); });
+})();
+</script>
+'''  # Newest / Oldest on the Research page: reorders the entries by their data-date
+
 PAGES = ["index.html", "about.html", "research.html", "contact.html", "terms.html", "privacy.html"]
 
 def build(root, site, org, sitemap):
@@ -165,7 +183,7 @@ def build(root, site, org, sitemap):
     args = (root, site, org)
     page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home").replace("<!-- sea script -->", sea), home=True, sky=part("home-sky"))
     page(*args, "about.html", "About · Ithil Labs", about, part("about"))
-    page(*args, "research.html", "Research · Ithil Labs", "How we run our experiments, and what they found, including what didn’t work.", part("research"))
+    page(*args, "research.html", "Research · Ithil Labs", "How we run our experiments, and what they found, including what didn’t work.", part("research"), script=SORT)
     page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Write to hello@ithillabs.com.", part("contact"))
     page(*args, "terms.html", "Terms · Ithil Labs", "The terms for using the Ithil Labs website.", legal(TERMS))
     page(*args, "privacy.html", "Privacy · Ithil Labs", "What Ithil Labs collects when you contact us, how we use it, and that we never sell it.", legal(PRIVACY))

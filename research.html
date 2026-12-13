@@ -112,10 +112,18 @@
 
 <section style="display: flex; flex-direction: column; gap: clamp(8px, 1.6vh, 16px)">
 <h1 style="margin: 0; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(40px, min(4vw, 7.4vh), 80px); font-weight: 400; font-style: italic; line-height: 1.02; letter-spacing: -0.015em; color: #edeae3">Research</h1>
-<p style="margin: 0; max-width: 34em; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(17px, min(1.25vw, 2.6vh), 26px); line-height: 1.35; color: #a9a7a0; text-wrap: pretty">How we run our experiments, and what they found, including what didn’t work.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 32px">
+<p style="margin: 0; flex: 1 1 320px; max-width: 34em; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(17px, min(1.25vw, 2.6vh), 26px); line-height: 1.35; color: #a9a7a0; text-wrap: pretty">How we run our experiments, and what they found, including what didn’t work.</p>
+<div class="sort" role="group" aria-label="Sort articles by date">
+<span>Sort</span>
+<button type="button" aria-pressed="true" data-sort="newest">Newest</button>
+<button type="button" aria-pressed="false" data-sort="oldest">Oldest</button>
+</div>
+</div>
 </section>
 
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 72px); padding-top: clamp(12px, 2.2vh, 26px); border-top: 1px solid rgba(237, 234, 227, 0.12)">
+<div id="ithil-list" style="display: flex; flex-direction: column; gap: clamp(14px, 2.6vh, 30px)">
+<article data-date="2026-12-13" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 72px); padding-top: clamp(12px, 2.2vh, 26px); border-top: 1px solid rgba(237, 234, 227, 0.12)">
 <svg viewBox="44 96 322 276" role="img" aria-label="A painting of a shaft of light breaking through a storm over open ground" style="display: block; flex: 0 0 auto; width: clamp(150px, min(24vh, 17vw), 240px); height: auto">
 <defs>
 <filter id="ithil-s2-wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="1.6" result="b"></feGaussianBlur><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="3" result="g"></feTurbulence><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0.66" result="ga"></feColorMatrix><feComposite in="b" in2="ga" operator="in"></feComposite></filter>
@@ -141,13 +149,13 @@
 </g>
 </svg>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(8px, 1.5vh, 14px)">
-<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #8b8983">Codebook transfer</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #8b8983">Codebook transfer · <time datetime="2026-12-13">December 13, 2026</time></p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(26px, min(2.5vw, 4.8vh), 46px); font-weight: 400; line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance"><a class="title" href="/research/teaching-models-skills-not-answers">Teaching models skills, not answers?</a></h2>
 <p style="margin: 0; max-width: 32em; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(17px, min(1.15vw, 2.4vh), 23px); line-height: 1.38; color: #a9a7a0; text-wrap: pretty">A language model practises on one part of a structured codebook and is tested on the parts it never saw. We separate learning the reply format, learning to select, and learning when to leave an answer out.</p>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 72px); padding-top: clamp(12px, 2.2vh, 26px); border-top: 1px solid rgba(237, 234, 227, 0.12)">
+<article data-date="2026-12-12" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 72px); padding-top: clamp(12px, 2.2vh, 26px); border-top: 1px solid rgba(237, 234, 227, 0.12)">
 <svg viewBox="48 80 320 312" role="img" aria-label="Painted snow peaks catching the last light over blue ridges" style="display: block; flex: 0 0 auto; width: clamp(150px, min(24vh, 17vw), 240px); height: auto">
 <defs>
 <filter id="ithil-r-wash" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="7" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="18" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="1.6" result="b"></feGaussianBlur><feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" seed="3" result="g"></feTurbulence><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0.55 0 0 0 0.66" result="ga"></feColorMatrix><feComposite in="b" in2="ga" operator="in"></feComposite></filter>
@@ -173,11 +181,12 @@
 </g>
 </svg>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(8px, 1.5vh, 14px)">
-<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #8b8983">Tool calling</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.4; color: #8b8983">Tool calling · <time datetime="2026-12-12">December 12, 2026</time></p>
 <h2 style="margin: 0; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(26px, min(2.5vw, 4.8vh), 46px); font-weight: 400; line-height: 1.1; letter-spacing: -0.005em; text-wrap: balance"><a class="title" href="/research/how-small-can-a-tool-calling-model-be">How small can a tool-calling model be?</a></h2>
 <p style="margin: 0; max-width: 32em; font-family: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; font-size: clamp(17px, min(1.15vw, 2.4vh), 23px); line-height: 1.38; color: #a9a7a0; text-wrap: pretty">A small language model learns a tool interface through task-specific post-training. We look at how model size, training data, scoring and serving costs change the result.</p>
 </div>
 </article>
+</div>
 
 
 </main>
@@ -187,5 +196,21 @@
 <a href="/privacy">Privacy</a>
 </footer>
 </div>
+<script>
+(function () {
+  var list = document.getElementById('ithil-list'), buttons = document.querySelectorAll('[data-sort]');
+  if (!list || !buttons.length) return;
+  function sort(order) {
+    var items = Array.prototype.slice.call(list.children);
+    items.sort(function (a, b) {
+      var x = a.getAttribute('data-date') || '', y = b.getAttribute('data-date') || '';
+      return x === y ? 0 : (x < y) === (order === 'oldest') ? -1 : 1;
+    });
+    items.forEach(function (item) { list.appendChild(item); });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-sort') === order)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { sort(b.getAttribute('data-sort')); }); });
+})();
+</script>
 </body>
 </html>

@@ -58,6 +58,10 @@ a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-
 .link { color: var(--text); text-decoration: underline; text-decoration-color: rgba(237, 234, 227, .35); text-underline-offset: 6px; transition: text-decoration-color .2s; }
 .link:hover { text-decoration-color: var(--text); }
 .title:hover { text-decoration: underline; text-decoration-color: rgba(237, 234, 227, .5); text-underline-offset: 6px; }
+.sort { display: flex; align-items: center; gap: 4px 14px; font-size: 13.5px; line-height: 1.4; color: #8b8983; }
+.sort button { margin: 0; padding: 12px 2px; border: 0; background: none; font: inherit; color: #8b8983; cursor: pointer; }
+.sort button:hover { color: #edeae3; }
+.sort button[aria-pressed="true"] { color: #edeae3; text-decoration: underline; text-decoration-color: rgba(237, 234, 227, .5); text-underline-offset: 6px; }
 .skip { position: absolute; left: 16px; top: -60px; z-index: 5; padding: 10px 14px; border-radius: 6px; background: var(--text); color: var(--ground); font-size: 14px; }
 .skip:focus { top: 12px; }
 
