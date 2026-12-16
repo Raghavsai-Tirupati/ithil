@@ -18,11 +18,11 @@ UPDATED = "2026-12-09"
 BOOKING_URL = "https://calendly.com/shivamkanodia77/ai-spend-audit-call"
 
 ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Ithil Labs", "alternateName": ["Ithil", "ithillabs"], "url": f"{SITE}/",
-       "logo": f"{SITE}/logo.png", "email": "hello@ithillabs.com",
+       "logo": f"{SITE}/logo.png",
        "description": "Ithil Labs post-trains smaller open-weight language models on a company's existing workload, builds the automation around them, and verifies them against the current frontier model before deployment.",
        "disambiguatingDescription": "Language model post-training and fine-tuning company based in College Station, Texas. Not a space, satellite or blockchain company.",
        "address": {"@type": "PostalAddress", "addressLocality": "College Station", "addressRegion": "TX", "addressCountry": "US"},
-       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": "hello@ithillabs.com", "url": f"{SITE}/audit"},
+       "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "url": f"{SITE}/contact"},
        "knowsAbout": ["language model post-training", "LLM fine-tuning", "model distillation",
                       "open-weight language models", "LLM evaluation", "AI automation", "inference cost reduction",
                       "small language models", "LoRA", "function calling", "structured output", "LLM API cost reduction"]}
@@ -184,7 +184,7 @@ def closer(heading="<span class=\"line\">Running a frontier model?</span> <em cl
 TEAM = [
     dict(name="Shivam Kanodia", initials="SK", photo="/assets/img/team/shivam.webp",
          school="Industrial Eng. + M.S. Finance, Texas A&amp;M",
-         roles=['CMO'],
+         roles=['COO'],
          links=[("LinkedIn", "https://www.linkedin.com/in/shivamkanodia19/")]),
     dict(name="Amritaraj Nair", initials="AN", photo="/assets/img/team/amrit.webp",
          school="Computer Science + Math, Texas A&amp;M",
@@ -1301,7 +1301,7 @@ listing("blog", "Blog",
     desc="Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.")
 
 glossary_page()  # defined above; called here because it needs faq_block()
-lab.build(ROOT, SITE, ORG, PAGES)  # writes the six lab pages and lists them first in the sitemap
+lab.build(ROOT, SITE, ORG, PAGES)  # writes the seven lab pages and lists them first in the sitemap
 LASTMOD.update(dict.fromkeys(lab.PAGES, lab.LASTMOD))
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>" for p in PAGES)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')

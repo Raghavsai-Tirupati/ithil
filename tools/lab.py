@@ -1,6 +1,6 @@
 """The lab pages: home, about, research, contact, terms and privacy.
 
-These six pages have their own look (assets/css/lab.css) and their own header and footer.
+These seven pages have their own look (assets/css/lab.css) and their own header and footer.
 tools/build.py calls build() from here, so `python3 tools/build.py` still builds everything.
 
 Where things live:
@@ -17,9 +17,10 @@ HERE = pathlib.Path(__file__).parent
 CONTENT = HERE / "content"
 UPDATED = "December 12, 2026"   # shown on Terms and Privacy; change it when their wording changes
 LASTMOD = "2026-12-12"         # sitemap date for these pages; change it when any of them changes
-MAIL = '<a class="link" href="mailto:hello@ithillabs.com">hello@ithillabs.com</a>'
+BOOKING = "https://calendly.com/shivamkanodia77/ai-spend-audit-call"  # the Calendly link on Contact
+CONTACT = '<a class="link" href="/contact">our contact page</a>'
 
-NAV = [("/about", "About"), ("/research", "Research"), ("/contact", "Contact")]
+NAV = [("/about", "About"), ("/team", "Team"), ("/research", "Research"), ("/contact", "Contact")]
 FOOT = [("/terms", "Terms"), ("/privacy", "Privacy")]
 
 TERMS = ("Terms", "The short version: read and share our work freely, and don’t rely on this site as a promise.", [
@@ -27,13 +28,13 @@ TERMS = ("Terms", "The short version: read and share our work freely, and don’
     ("Our content", "The writing, images and research here belong to Ithil Labs unless we say otherwise. You’re welcome to quote and link to our work with credit. Please don’t republish it in full or present it as your own."),
     ("No guarantees", "We work to keep this site accurate, but it is provided as is, without warranties of any kind. Our research describes specific experiments and isn’t a promise of the same results on your work. To the extent the law allows, Ithil Labs isn’t liable for losses that come from using this site."),
     ("Working with us", "Any project or pilot we do together is covered by its own written agreement, not by these terms."),
-    ("Changes and contact", f"We may update these terms, and the date above will change when we do. Questions go to {MAIL}."),
+    ("Changes and contact", f"We may update these terms, and the date above will change when we do. For questions, reach us through {CONTACT}."),
 ])
 PRIVACY = ("Privacy", "The short version: we only collect what you send us, and we only use it to reply to you.", [
     ("What we collect", "When you email us or fill in a form on this site, we receive what you choose to send, such as your name, email and company. Form submissions reach our inbox through our email provider, Resend. If you book a call, the booking is handled by Calendly under its own privacy policy."),
     ("Analytics", "We use Vercel Web Analytics to count visits and see which pages are read. It uses no cookies and doesn’t identify you. Our host, Vercel, keeps standard server logs, such as IP addresses and pages requested, to run and secure the site."),
     ("How we use it", "We use what you send to reply to you and to work with you. We don’t sell your information or share it with anyone for marketing. Data you share during a pilot is covered by the agreement for that pilot."),
-    ("Your choices", f"To see, correct or delete what we have about you, email {MAIL}."),
+    ("Your choices", f"To see, correct or delete what we have about you, reach us through {CONTACT}."),
 ])
 
 SERIF = "'Instrument Serif', 'Iowan Old Style', Georgia, serif"
@@ -173,10 +174,10 @@ SORT = '''<script>
 </script>
 '''  # Newest / Oldest on the Research page: reorders the entries by their data-date
 
-PAGES = ["index.html", "about.html", "research.html", "contact.html", "terms.html", "privacy.html"]
+PAGES = ["index.html", "about.html", "team.html", "research.html", "contact.html", "terms.html", "privacy.html"]
 
 def build(root, site, org, sitemap):
-    """Write the six lab pages into root and put them at the front of the sitemap list."""
+    """Write the seven lab pages into root and put them at the front of the sitemap list."""
     part = lambda name: (CONTENT / f"lab-{name}.html").read_text()
     sea = "<script>\n" + (CONTENT / "lab-sea.js").read_text().strip() + "\n</script>"
     about = "Ithil is an independent research lab studying how language models specialize. We turn our research into efficient, specialized models that organizations can own."
@@ -184,7 +185,8 @@ def build(root, site, org, sitemap):
     page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home").replace("<!-- sea script -->", sea), home=True, sky=part("home-sky"))
     page(*args, "about.html", "About · Ithil Labs", about, part("about"))
     page(*args, "research.html", "Research · Ithil Labs", "How we run our experiments, and what they found, including what didn’t work.", part("research"), script=SORT)
-    page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Write to hello@ithillabs.com.", part("contact"))
+    page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Book a call with the founders.", part("contact").replace("{BOOKING}", BOOKING))
+    page(*args, "team.html", "Team · Ithil Labs", "Meet the founders of Ithil Labs: Raghavsai Tirupati, Amritaraj Nair and Shivam Kanodia.", part("team"))
     page(*args, "terms.html", "Terms · Ithil Labs", "The terms for using the Ithil Labs website.", legal(TERMS))
     page(*args, "privacy.html", "Privacy · Ithil Labs", "What Ithil Labs collects when you contact us, how we use it, and that we never sell it.", legal(PRIVACY))
     # Studies. Both are publication drafts: they are marked noindex and left out of the sitemap until they are final.
