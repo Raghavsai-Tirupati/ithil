@@ -73,8 +73,7 @@ a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-
 .site-head { padding: clamp(16px, 3.4vh, 40px) clamp(16px, 4vw, 56px) 0; }
 .site-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--text); font-family: var(--serif); font-size: clamp(26px, 1.75vw, 34px); letter-spacing: -.01em; line-height: 1; }
-/* The wordmark is drawn as outlines: letters from Uncial Antiqua (SIL Open Font License), set 45% taller, with larger initials and the L's foot under the a. */
-.brand .wordmark { display: block; flex: none; width: 2.972em; height: 1.22em; margin: -0.31em 0; fill: currentColor; }
+.brand span { display: inline-block; margin: -.1em 0; font-size: .8em; letter-spacing: .005em; transform: scaleY(1.4); transform-origin: 50% 58%; } /* the wordmark: the site serif, drawn 40% taller */
 .brand img { display: block; height: .56em; width: auto; filter: invert(var(--inv, 0)); }
 .nav { display: flex; flex-wrap: wrap; font-family: var(--serif); font-size: 15px; line-height: 1.6; }
 .nav a, .mode { padding: 12px 0; color: var(--muted); }
