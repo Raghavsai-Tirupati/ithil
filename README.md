@@ -9,9 +9,9 @@ python3 tools/serve.py     # preview at http://localhost:4321 (clean URLs, like 
 
 - Styles: `assets/css/site.css`. Fonts and images: `assets/`.
 
-## Lab pages (home, about, research, contact, terms, privacy)
+## Lab pages (home, about, team, research, contact, terms, privacy)
 
-These six pages have their own look and are written by `tools/lab.py`, which `tools/build.py` calls.
+These seven pages have their own look and are written by `tools/lab.py`, which `tools/build.py` calls.
 
 - Each page's words and layout: `tools/content/lab-<page>.html`. Terms and Privacy wording: `TERMS` and
   `PRIVACY` in `tools/lab.py`.
