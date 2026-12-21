@@ -1,6 +1,6 @@
 """The lab pages: home, about, research, contact, terms and privacy.
 
-These seven pages have their own look (assets/css/lab.css) and their own header and footer.
+These six pages have their own look (assets/css/lab.css) and their own header and footer.
 tools/build.py calls build() from here, so `python3 tools/build.py` still builds everything.
 
 Where things live:
@@ -20,7 +20,7 @@ LASTMOD = "2026-12-12"         # sitemap date for these pages; change it when an
 BOOKING = "https://calendly.com/shivamkanodia77/ai-spend-audit-call"  # the Calendly link on Contact
 CONTACT = '<a class="link" href="/contact">our contact page</a>'
 
-NAV = [("/about", "About"), ("/team", "Team"), ("/research", "Research"), ("/contact", "Contact")]
+NAV = [("/about", "About"), ("/research", "Research"), ("/contact", "Contact")]
 FOOT = [("/terms", "Terms"), ("/privacy", "Privacy")]
 
 TERMS = ("Terms", "The short version: read and share our work freely, and don’t rely on this site as a promise.", [
@@ -174,10 +174,10 @@ SORT = '''<script>
 </script>
 '''  # Newest / Oldest on the Research page: reorders the entries by their data-date
 
-PAGES = ["index.html", "about.html", "team.html", "research.html", "contact.html", "terms.html", "privacy.html"]
+PAGES = ["index.html", "about.html", "research.html", "contact.html", "terms.html", "privacy.html"]
 
 def build(root, site, org, sitemap):
-    """Write the seven lab pages into root and put them at the front of the sitemap list."""
+    """Write the six lab pages into root and put them at the front of the sitemap list."""
     part = lambda name: (CONTENT / f"lab-{name}.html").read_text()
     sea = "<script>\n" + (CONTENT / "lab-sea.js").read_text().strip() + "\n</script>"
     about = "Ithil is an independent research lab studying how language models specialize. We turn our research into efficient, specialized models that organizations can own."
@@ -186,7 +186,6 @@ def build(root, site, org, sitemap):
     page(*args, "about.html", "About · Ithil Labs", about, part("about"))
     page(*args, "research.html", "Research · Ithil Labs", "How we run our experiments, and what they found, including what didn’t work.", part("research"), script=SORT)
     page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Book a call with the founders.", part("contact").replace("{BOOKING}", BOOKING))
-    page(*args, "team.html", "Team · Ithil Labs", "Meet the founders of Ithil Labs: Raghavsai Tirupati, Amritaraj Nair and Shivam Kanodia.", part("team"))
     page(*args, "terms.html", "Terms · Ithil Labs", "The terms for using the Ithil Labs website.", legal(TERMS))
     page(*args, "privacy.html", "Privacy · Ithil Labs", "What Ithil Labs collects when you contact us, how we use it, and that we never sell it.", legal(PRIVACY))
     # Studies. Both are publication drafts: they are marked noindex and left out of the sitemap until they are final.

@@ -14,7 +14,6 @@ Full text of every article and FAQ: https://www.ithillabs.com/llms-full.txt
 - [Free AI spend audit](https://www.ithillabs.com/audit): Ithil Labs trains a small model on 200 to 500 of a company's past examples, compares accuracy with the current model on held-out examples, and reports modeled monthly savings; book a 20-minute call
 - [AI spend calculator](https://www.ithillabs.com/ai-spend-calculator): enter monthly requests, tokens and API prices to get a modeled monthly cost for a fine-tuned small model
 - [Pilots](https://www.ithillabs.com/pilots): the one-month pilot, then buy or lease
-- [Team](https://www.ithillabs.com/team): who builds Ithil Labs
 - [FAQ](https://www.ithillabs.com/faq): common questions about replacing frontier models with fine-tuned smaller models
 - [Guide: when to replace GPT or Claude with a smaller fine-tuned model](https://www.ithillabs.com/guide-replace-frontier-model): checklist, when not to, and how to test before switching
 - [Start a pilot](https://www.ithillabs.com/request): contact form and email

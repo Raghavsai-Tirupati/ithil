@@ -33,7 +33,7 @@ CROSS = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8
 PLUS = '<svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
 
 NAV = [("pilots.html", "Pilots", [("audit.html", "Free AI spend audit"), ("ai-spend-calculator.html", "Cost calculator")]),
-       ("/research", "Research", [("/blog", "Blog")]), ("team.html", "Team", []), ("faq.html", "FAQ", [])]
+       ("/research", "Research", [("/blog", "Blog")]), ("faq.html", "FAQ", [])]
 
 def audit_btn(where, label="Book your free audit", arrow=True, cls="btn"):
     """The one primary call to action. data-cta feeds the audit_cta_click analytics event (assets/js/site.js)."""
@@ -74,7 +74,6 @@ FOOTER = '''  <footer class="site-footer">
           <ul>
             <li><a href="audit.html" data-cta="footer">Free AI spend audit</a></li>
             <li><a href="pilots.html">Pilots</a></li>
-            <li><a href="team.html">Team</a></li>
           </ul>
         </div>
         <div>
@@ -180,42 +179,6 @@ def closer(heading="<span class=\"line\">Running a frontier model?</span> <em cl
       </div>
     </section>'''
 
-# ---------------------------------------------------------------- team data
-TEAM = [
-    dict(name="Shivam Kanodia", initials="SK", photo="/assets/img/team/shivam.webp",
-         school="Industrial Eng. + M.S. Finance, Texas A&amp;M",
-         roles=['COO'],
-         links=[("LinkedIn", "https://www.linkedin.com/in/shivamkanodia19/")]),
-    dict(name="Amritaraj Nair", initials="AN", photo="/assets/img/team/amrit.webp",
-         school="Computer Science + Math, Texas A&amp;M",
-         roles=['CTO'],
-         links=[("LinkedIn", "https://www.linkedin.com/in/amritnair1/"), ("GitHub", "https://github.com/amritnair")]),
-    dict(name="Raghavsai Tirupati", initials="RT", photo="/assets/img/team/raghav.webp",
-         school="Computer Science + Applied Math, Texas A&amp;M",
-         roles=['CEO'],
-         links=[("LinkedIn", "https://www.linkedin.com/in/raghavsait/"), ("GitHub", "https://github.com/Raghavsai-Tirupati")]),
-]
-
-def person(p, compact=False, hl="h3"):
-    img = (f'<img src="{p["photo"]}" alt="{p["name"]}" width="560" height="560" loading="lazy" decoding="async">' if p["photo"]
-           else f'<span class="person__initials" aria-hidden="true">{p["initials"]}</span>')
-    links = " ".join(f'<a class="link" href="{u}" rel="noopener">{t}</a>' for t, u in p["links"])
-    return f'''        <article class="person">
-          <div class="person__photo">{img}</div>
-          <{hl} class="person__name">{p["name"]}</{hl}>
-          <p class="person__school">{p["school"]}</p>
-          <ul class="person__roles">{"".join(f"<li>{r}</li>" for r in p["roles"])}</ul>
-          <p class="person__links">{links}</p>
-        </article>'''
-
-def team_grid(compact=False, hl="h3"):
-    cls = "team team--compact" if compact else "team"
-    return f'      <div class="{cls}">\n' + "\n".join(person(p, compact, hl) for p in TEAM) + "\n      </div>"
-
-def crew():
-    items = "\n".join(f'''            <li><img src="{p["photo"]}" alt="" width="72" height="72" loading="lazy" decoding="async"><span><strong>{p["name"]}</strong>{p["roles"][0]}</span></li>''' for p in TEAM)
-    return f'          <ul class="crew">\n{items}\n          </ul>'
-
 # ---------------------------------------------------------------- FAQ data
 FAQ = [
     ("What does Ithil Labs do?",
@@ -319,16 +282,6 @@ home = f'''  <main id="main" class="home">
         <div>
         <p class="lede">Repeated tasks with a clear right answer: tickets, documents, routing, summaries.</p>
         <p class="more"><a class="link" href="guide-replace-frontier-model.html">When to replace a frontier model</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--rule" id="team">
-      <div class="wrap row">
-        <h2>Who we are</h2>
-        <div>
-{crew()}
-        <p class="more"><a class="link" href="team.html">Meet the team</a></p>
         </div>
       </div>
     </section>
@@ -780,29 +733,6 @@ def glossary_page():
          "Plain definitions of small language models, fine-tuning, LoRA, distillation, function calling, constrained decoding, held-out tests and LLM cost per 1,000 requests.",
          main, schema=[terms, crumbs, faqpage])
 
-
-# ================================================================= TEAM
-founders = [{"@type": "Person", "name": p["name"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Texas A&M University"},
-             "sameAs": [u for _, u in p["links"]], "worksFor": {"@id": f"{SITE}/#org"}} for p in TEAM]
-team = f'''  <main id="main">
-    <section class="page-head page-head--glow">
-      <div class="wrap">
-        <h1>The team</h1>
-        <p class="lede">Ithil Labs is built by three engineers at Texas A&amp;M. We’ve built AI that physicians use, and data systems for startups in legal tech and clinic billing.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-{team_grid(hl="h2")}
-      </div>
-    </section>
-
-{closer(heading="<span class=\"line\">Want to work with us?</span> <em class=\"line\">Start with a pilot.</em>", lede="Tell us about the workload, and we’ll get back to you about next steps.")}
-  </main>'''
-page("team.html", "Team · Ithil Labs",
-     "Meet the Ithil Labs team: Shivam Kanodia, Amritaraj Nair and Raghavsai Tirupati, engineers at Texas A&M building task-specific language models.",
-     team, current="team.html", schema=[{"@type": "AboutPage", "url": f"{SITE}/team", "about": {"@id": f"{SITE}/#org"}, "mentions": founders}])
 
 # ================================================================= FAQ
 faq_items = "\n".join(
@@ -1301,7 +1231,7 @@ listing("blog", "Blog",
     desc="Plain guides to post-training smaller models, deciding when they can replace a frontier model, and testing them before they do.")
 
 glossary_page()  # defined above; called here because it needs faq_block()
-lab.build(ROOT, SITE, ORG, PAGES)  # writes the seven lab pages and lists them first in the sitemap
+lab.build(ROOT, SITE, ORG, PAGES)  # writes the six lab pages and lists them first in the sitemap
 LASTMOD.update(dict.fromkeys(lab.PAGES, lab.LASTMOD))
 urls = "\n".join(f"  <url><loc>{SITE}/{'' if p == 'index.html' else p[:-5]}</loc><lastmod>{LASTMOD.get(p, UPDATED)}</lastmod></url>" for p in PAGES)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n')

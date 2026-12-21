@@ -9,9 +9,9 @@ python3 tools/serve.py     # preview at http://localhost:4321 (clean URLs, like 
 
 - Styles: `assets/css/site.css`. Fonts and images: `assets/`.
 
-## Lab pages (home, about, team, research, contact, terms, privacy)
+## Lab pages (home, about, research, contact, terms, privacy)
 
-These seven pages have their own look and are written by `tools/lab.py`, which `tools/build.py` calls.
+These six pages have their own look and are written by `tools/lab.py`, which `tools/build.py` calls.
 
 - Each page's words and layout: `tools/content/lab-<page>.html`. Terms and Privacy wording: `TERMS` and
   `PRIVACY` in `tools/lab.py`.
@@ -24,7 +24,7 @@ These seven pages have their own look and are written by `tools/lab.py`, which `
   The tool-calling study is a publication draft, so it is built with `noindex=True` and is not in the sitemap;
   drop that flag and add its path to the sitemap when it is final.
 
-The older pages (blog, studies, audit, pilots, calculator, team, FAQ, glossary) are unchanged and still
+The older pages (blog, studies, audit, pilots, calculator, FAQ, glossary) are unchanged and still
 use `site.css`. The new header does not link to them.
 - `llms.txt` and `robots.txt` are edited by hand.
 - Social preview images: edit the titles in `tools/og.py`, then run

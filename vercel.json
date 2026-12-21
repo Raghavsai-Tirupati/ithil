@@ -3,7 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/approach", "destination": "/", "permanent": true },
-    { "source": "/use-cases", "destination": "/", "permanent": true }
+    { "source": "/use-cases", "destination": "/", "permanent": true },
+    { "source": "/team", "destination": "/about", "permanent": true }
   ],
   "headers": [
     {
