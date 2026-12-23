@@ -8,15 +8,14 @@ Where things live:
 - Terms and Privacy wording:     TERMS and PRIVACY below
 - header, footer, <head>:        this file
 - a study's article:             tools/content/lab-study-<name>.html, added in build() below
-- the home page's sky and sun:    tools/content/lab-home-sky.html (sits behind the page)
-- the home page's water, sunrise and day/night switch: tools/content/lab-sea.js (inlined into the home page)
+- the home page's photo, logo lockup and layout: the "Home" section of assets/css/lab.css
 """
 import json, html, pathlib
 
 HERE = pathlib.Path(__file__).parent
 CONTENT = HERE / "content"
 UPDATED = "December 12, 2026"   # shown on Terms and Privacy; change it when their wording changes
-LASTMOD = "2026-12-12"         # sitemap date for these pages; change it when any of them changes
+LASTMOD = "2026-12-23"         # sitemap date for these pages; change it when any of them changes
 BOOKING = "https://calendly.com/shivamkanodia77/ai-spend-audit-call"  # the Calendly link on Contact
 CONTACT = '<a class="link" href="/contact">our contact page</a>'
 
@@ -63,8 +62,13 @@ def legal(doc):
 def links(items, current):
     return "\n".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in items)
 
-def head(site, org, url, title, desc, noindex=False):
+def head(site, org, url, title, desc, noindex=False, home=False):
     t, d = html.escape(title), html.escape(desc)
+    # Home paints a photo: fetch it and the subline's font early, and tint the browser bar like its sky.
+    theme = "#cfbf91" if home else "#1c1c1c"
+    early = '''
+  <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/img/home-sea-1920.webp 1x, /assets/img/home-sea-3840.webp 2x" fetchpriority="high">
+  <link rel="preload" href="/assets/fonts/inter-300-latin.woff2" as="font" type="font/woff2" crossorigin>''' if home else ""
     robots = '\n  <meta name="robots" content="noindex, nofollow">' if noindex else ''
     og = f"{site}/assets/img/og.jpg"
     ld = json.dumps({"@context": "https://schema.org", "@graph": [org, {"@type": "WebPage", "url": url, "name": title, "description": desc, "isPartOf": {"@type": "WebSite", "@id": f"{site}/#website", "url": f"{site}/", "name": "Ithil Labs", "publisher": {"@id": f"{site}/#org"}}}]}, indent=2, ensure_ascii=False)
@@ -76,7 +80,7 @@ def head(site, org, url, title, desc, noindex=False):
   <title>{t}</title>
   <meta name="description" content="{d}">
   <link rel="canonical" href="{url}">{robots}
-  <meta name="theme-color" content="#1c1c1c">
+  <meta name="theme-color" content="{theme}">
   <meta property="og:url" content="{url}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ithil Labs">
@@ -95,7 +99,7 @@ def head(site, org, url, title, desc, noindex=False):
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
   <link rel="preload" href="/assets/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/instrument-serif-400-latin.woff2" as="font" type="font/woff2" crossorigin>{early}
   <link rel="stylesheet" href="/assets/css/lab.css">
   <script type="speculationrules">{{"prefetch": [{{"where": {{"selector_matches": ".site-head a, .site-foot a"}}, "eagerness": "moderate"}}]}}</script>
   <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
@@ -105,31 +109,25 @@ def head(site, org, url, title, desc, noindex=False):
   </script>
 </head>'''
 
-MODE = '''<button class="mode" id="ithil-mode" type="button" aria-label="Switch to day" aria-pressed="false" hidden>
-<svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-<g id="ithil-icon-sun"><circle cx="10" cy="10" r="3.4"></circle><path d="M10 2.2v2M10 15.8v2M2.2 10h2M15.8 10h2M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M4.5 15.5l1.4-1.4M14.1 5.9l1.4-1.4"></path></g>
-<g id="ithil-icon-moon" opacity="0"><path d="M15.6 12.2A6.4 6.4 0 0 1 7.8 4.4a6.4 6.4 0 1 0 7.8 7.8Z"></path></g>
-</svg>
-</button>'''  # the day and night switch; only the home page has a day version so far
+# The header's logo. Inner pages set the mark beside the wordmark as live text; Home uses the white lockup as one image.
+BRAND = '<a class="brand" href="/" aria-label="Ithil Labs home"><img src="/assets/img/ithil-mark.png" alt="" width="271" height="118"><span>Ithil Labs</span></a>'
+BRAND_HOME = '<a class="brand" href="/" aria-label="Ithil Labs home"><img src="/assets/img/ithil-logo-white.png" alt="" width="1400" height="259"></a>'
 
-# On every other page an empty slot of the same size keeps About, Research and Contact exactly where they sit on Home.
-MODE_SPACE = '<span class="mode-space" aria-hidden="true"></span>'
-
-def page(root, site, org, path, title, desc, main, home=False, sky="", section=None, noindex=False, script=""):
+def page(root, site, org, path, title, desc, main, home=False, section=None, noindex=False, script=""):
     """section: the nav entry to mark as current for a page that lives under it (an article under /research)."""
     current = "/" if path == "index.html" else "/" + path[:-5]
     url = f"{site}/" if home else f"{site}{current}"
     assert main.lstrip().startswith("<main "), path
     main = main.strip().replace("<main ", '<main id="main" ', 1)
-    out = f'''{head(site, org, url, title, desc, noindex)}
+    out = f'''{head(site, org, url, title, desc, noindex, home)}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page{" page--home" if home else ""}">
-{sky}<header class="site-head">
+<header class="site-head">
 <div class="site-head__row">
-<a class="brand" href="/" aria-label="Ithil Labs home"><img src="/assets/img/ithil-mark.png" alt="" width="271" height="118"><span>Ithil Labs</span></a>
+{BRAND_HOME if home else BRAND}
 <nav class="nav" aria-label="Primary">
-{links(NAV, section or current)}{chr(10) + (MODE if home else MODE_SPACE)}
+{links(NAV, section or current)}
 </nav>
 </div>
 </header>
@@ -179,10 +177,9 @@ PAGES = ["index.html", "about.html", "research.html", "contact.html", "terms.htm
 def build(root, site, org, sitemap):
     """Write the six lab pages into root and put them at the front of the sitemap list."""
     part = lambda name: (CONTENT / f"lab-{name}.html").read_text()
-    sea = "<script>\n" + (CONTENT / "lab-sea.js").read_text().strip() + "\n</script>"
     about = "Ithil is an independent research lab studying how language models specialize. We turn our research into efficient, specialized models that organizations can own."
     args = (root, site, org)
-    page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home").replace("<!-- sea script -->", sea), home=True, sky=part("home-sky"))
+    page(*args, "index.html", "Ithil Labs: an independent AI research lab", about, part("home"), home=True)
     page(*args, "about.html", "About · Ithil Labs", about, part("about"))
     page(*args, "research.html", "Research · Ithil Labs", "How we run our experiments, and what they found, including what didn’t work.", part("research"), script=SORT)
     page(*args, "contact.html", "Contact · Ithil Labs", "Want to work with Ithil Labs, or curious about our research? Book a call with the founders.", part("contact").replace("{BOOKING}", BOOKING))

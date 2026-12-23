@@ -1,6 +1,6 @@
 /* Ithil Labs — the lab pages (home, about, research, contact, terms, privacy)
-   World: warm charcoal, ivory type, one coral note that only lives in the painted light.
-   Instrument Serif carries the voice; Inter is for the small print.
+   World: warm charcoal, ivory type and one coral note on the inner pages; Home is a sea photograph with white type.
+   Instrument Serif carries the voice; Inter is for the small print and Home's subline.
    The older pages (blog, studies, audit, pilots…) still use site.css. */
 
 /* ---------- Fonts (self-hosted) ---------- */
@@ -30,6 +30,11 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
+  font-family: "Inter"; font-style: normal; font-weight: 300; font-display: swap;
+  src: url("../fonts/inter-300-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
   font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("../fonts/inter-400-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -53,7 +58,7 @@
 html { background: var(--ground); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 4px; }
+a:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 4px; }
 ::selection { background: rgba(240, 154, 102, .3); }
 .link { color: var(--text); text-decoration: underline; text-decoration-color: rgba(237, 234, 227, .35); text-underline-offset: 6px; transition: text-decoration-color .2s; }
 .link:hover { text-decoration-color: var(--text); }
@@ -67,39 +72,93 @@ a:focus-visible, .mode:focus-visible { outline: 2px solid var(--coral); outline-
 
 /* ---------- Frame ---------- */
 .page { box-sizing: border-box; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-/* Home is one screen: the painted sea always ends at the fold. */
-.page--home { height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; }
 
 .site-head { padding: clamp(16px, 3.4vh, 40px) clamp(16px, 4vw, 56px) 0; }
 .site-head__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
 .brand { display: flex; align-items: center; gap: 12px; padding: 8px 0; color: var(--text); font-family: var(--serif); font-size: clamp(26px, 1.75vw, 34px); letter-spacing: -.01em; line-height: 1; }
 .brand span { display: inline-block; margin: -.13em 0; font-size: .86em; transform: scaleY(1.25); transform-origin: 50% 58%; } /* the wordmark: the site serif, drawn 25% taller */
-.brand img { display: block; height: .56em; width: auto; filter: invert(var(--inv, 0)); }
+.brand img { display: block; height: .56em; width: auto; }
 .nav { display: flex; flex-wrap: wrap; font-family: var(--serif); font-size: 15px; line-height: 1.6; }
-.nav a, .mode { padding: 12px 0; color: var(--muted); }
-.nav a:hover, .nav a[aria-current], .mode:hover { color: var(--text); }
-.mode { display: inline-flex; align-items: center; margin: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-.mode[hidden] { display: none; }
-.mode svg { display: block; }
-.mode-space { display: inline-block; box-sizing: content-box; width: 17px; height: 17px; padding: 12px 0; visibility: hidden; }
+.nav a { padding: 12px 0; color: var(--muted); }
+.nav a:hover, .nav a[aria-current] { color: var(--text); }
 .site-head .nav { align-items: center; gap: 0 clamp(18px, 2.2vw, 40px); font-style: italic; }
 .site-foot { justify-content: center; gap: 0 36px; padding: clamp(4px, 1.2vh, 14px) 24px clamp(8px, 2vh, 22px); }
 
-/* ---------- Home: night and day ----------
-   Behind the page sit two skies (dawn, then day) that fade in over the night ground, and the sun, which is
-   clipped at the horizon so it can sink into the water. The sea has a night painting and a day painting
-   stacked. tools/content/lab-sea.js moves the sun and sets every opacity; the colours of the text follow
-   through --text, --muted and --inv, which it sets on .page--home. */
-.page--home { position: relative; }
-.page--home > header, .page--home > main, .page--home > footer { position: relative; }
-.home-sky { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
-.home-sky--dawn { background: linear-gradient(180deg, #2b2a3d 0%, #5c4a61 36%, #b87a74 57%, #eda97b 66%, #8f6a74 75%, #3d3446 100%); }
-.home-sky--day { background: linear-gradient(180deg, #d9e6ee 0%, #e8eeec 38%, #f5efe3 66%, #f5efe3 100%); }
-.home-sunbox { position: absolute; left: 0; right: 0; top: 0; height: 0; overflow: hidden; pointer-events: none; }
-.home-sun { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
-.home-sun__part { position: absolute; will-change: opacity; }
-.home-sea { position: relative; flex: 0 0 auto; height: clamp(220px, 48vh, 620px); touch-action: pan-y; }
-.home-sea > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; will-change: transform, opacity; }
+/* ---------- Home ----------
+   One screen. The sea photograph runs edge to edge. The header keeps the padding it has on every other page, so
+   the white lockup and About, Research and Contact sit exactly where those pages put them. The headline and
+   subline sit low on the left over the water, in line with the lockup's left edge, and Terms and Privacy are
+   centred along the bottom.
+   Sizes are in --u: one hundredth of the widest 16:9 frame that fits the window. The layout was drawn on a
+   16:9 frame, so it keeps those proportions in any landscape window. Upright windows get their own --u below. */
+.page--home {
+  --u: min(1vw, 1.7778vh);
+  --edge: clamp(16px, 4vw, 56px);    /* the header's side padding (.site-head), so the headline lines up under the lockup */
+  --row: calc(3.4 * var(--u));       /* sets how far the headline and subline sit above the bottom */
+  --logo: calc(12.5 * var(--u));     /* width of the lockup */
+  --title: calc(3.7 * var(--u));     /* headline size: quiet, well under the lockup */
+  --sub: max(15px, calc(1.4 * var(--u)));
+  --stretch: 1.25;                   /* the wordmark is Instrument Serif drawn 25% taller; the headline matches it */
+  position: relative; isolation: isolate; height: 100vh; height: 100svh; min-height: 320px; overflow: hidden;
+  background: #667260; color: #fff;   /* shows until the photograph arrives, or if it never does: white type reads on it at 5:1 */
+}
+/* The photograph, with a little shade along the bottom under the links. */
+.page--home::before {
+  content: ""; position: absolute; inset: 0; z-index: -2;
+  background: linear-gradient(to top, rgba(34, 46, 38, .3), rgba(34, 46, 38, 0) 38%), image-set(url("../img/home-sea-1920.webp") 1x, url("../img/home-sea-3840.webp") 2x) 68% 50% / cover no-repeat;
+}
+/* Fine grain over the photograph: it was enlarged from a small original, and grain keeps it from looking too smooth. */
+.page--home::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .34; mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.33 .33 .33 0 0 .33 .33 .33 0 0 .33 .33 .33 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.page--home ::selection { background: rgba(28, 34, 28, .5); }
+.page--home a:focus-visible { outline-color: #fff; }
+
+.page--home .site-head { view-transition-name: none; }
+/* White type on a pale sky and a hazy sea: each piece carries a close shadow for its edges and a wide, faint one
+   for the ground behind it, tinted from the photograph. */
+.page--home .brand img { width: var(--logo); height: auto; filter: drop-shadow(0 1px 1px rgba(84, 70, 30, .2)) drop-shadow(0 2px calc(.8 * var(--u)) rgba(84, 70, 30, .28)); }
+
+.page--home .nav { font-size: clamp(14px, calc(1.15 * var(--u)), 15px); }
+.page--home .nav a { color: #fff; text-decoration-thickness: 1px; text-underline-offset: .32em; }
+.page--home .nav a:hover { text-decoration-line: underline; }
+.page--home .site-head .nav a { text-shadow: 0 1px 1px rgba(46, 42, 34, .5), 0 1px 4px rgba(46, 42, 34, .45), 0 3px 14px rgba(46, 42, 34, .4); }   /* over the sky: a shadow close behind the letters and a wider one under them */
+.page--home .site-foot { position: absolute; left: 0; right: 0; bottom: clamp(8px, 2vh, 22px); padding: 0 24px; }
+.page--home .site-foot a { text-shadow: 0 1px 1.5px rgba(34, 46, 38, .3), 0 1px 1em rgba(34, 46, 38, .35); }   /* over the water */
+
+.home { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--edge) max(calc(9.84 * var(--u)), calc(var(--row) + 68px)); }
+/* The headline is set --stretch times larger and then pressed back to its width, which leaves the letters that
+   much taller, like the wordmark. Its box is widened by the same amount so lines still wrap at the margin. */
+.home__title {
+  margin: 0 0 0 -.035em; width: calc(100% * var(--stretch));   /* pulled left by the S's side bearing, so its ink meets the margin */
+  font-family: var(--serif); font-size: var(--title); font-weight: 400; line-height: 1.17; letter-spacing: -.005em;
+  -webkit-text-stroke: .009em currentColor; paint-order: stroke fill;   /* a little weight, so the thin strokes hold over the photograph */
+  text-shadow: 0 .012em .03em rgba(40, 50, 38, .34), 0 .03em .55em rgba(40, 50, 38, .42);
+  transform: scaleX(calc(1 / var(--stretch))); transform-origin: 0 50%;
+}
+.home__title em { font-style: italic; }
+.home__sub { margin: calc(.34 * var(--title)) 0 0; font-family: var(--sans); font-size: var(--sub); font-weight: 300; line-height: 1.3; letter-spacing: -.004em; text-wrap: balance; text-shadow: 0 1px 1.5px rgba(34, 46, 38, .3), 0 1px 1em rgba(34, 46, 38, .4); }
+
+/* Upright windows: a larger unit, and the photograph enlarged and held to its bottom edge so the horizon
+   rises and the two boats sit between the lockup and the headline. */
+@media (max-aspect-ratio: 1/1) {
+  .page--home { --u: min(1.66vw, .92vh); --row: calc(3 * var(--u)); --logo: calc(16.5 * var(--u)); --title: calc(4.7 * var(--u)); --sub: max(15px, calc(2.1 * var(--u))); }
+  .page--home::before { background-size: auto, auto 125%; background-position: 0 0, 75% 100%; }
+}
+
+/* Arriving: the photograph comes into focus, then the words rise. */
+@media (prefers-reduced-motion: no-preference) {
+  .page--home::before { animation: home-focus 1.8s var(--ease) both; }
+  .page--home .brand, .home__title, .home__sub, .page--home .nav { animation: home-rise 1s var(--ease) both; }
+  .home { animation: none; }
+  .page--home .brand { animation-delay: .1s; }
+  .home__title { animation-delay: .3s; }
+  .home__sub { animation-delay: .45s; }
+  .page--home .nav { animation-delay: .6s; }
+}
+@keyframes home-focus { from { opacity: 0; filter: blur(14px); scale: 1.05; } }
+@keyframes home-rise { from { opacity: 0; translate: 0 10px; } }
 
 /* ---------- Research articles ----------
    Long-form studies: serif body, figures between hairlines with an italic title and caption, a collapsible

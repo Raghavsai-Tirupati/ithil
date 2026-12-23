@@ -16,9 +16,11 @@ These six pages have their own look and are written by `tools/lab.py`, which `to
 - Each page's words and layout: `tools/content/lab-<page>.html`. Terms and Privacy wording: `TERMS` and
   `PRIVACY` in `tools/lab.py`.
 - Header, footer and `<head>`: `tools/lab.py`. Styles and page-to-page transitions: `assets/css/lab.css`.
-- The home page's water, sunrise and day/night switch: `tools/content/lab-sea.js`, inlined into the page at build
-  time. Its sky and sun sit behind the page in `tools/content/lab-home-sky.html`. Only the home page has a day
-  version so far; the choice is remembered in the browser (`localStorage`, key `ithil-mode`).
+- The home page is one screen over a sea photograph (`assets/img/home-sea-1920.webp` and `home-sea-3840.webp`) with the white logo lockup
+  (`assets/img/ithil-logo-white.png`). Its words are in `tools/content/lab-home.html`; its layout is the "Home"
+  section of `assets/css/lab.css`, sized in `--u` so it keeps the proportions of the 16:9 frame it was drawn on.
+  The photograph was enlarged 4x from a 960px original with Real-ESRGAN, so its fine detail is reconstructed;
+  replace both files from the full-size original when there is one.
 - To add a study to `/research`, copy the `<article>` block in `tools/content/lab-research.html`.
 - A study's own page: `tools/content/lab-study-<name>.html`, registered at the end of `build()` in `tools/lab.py`.
   The tool-calling study is a publication draft, so it is built with `noindex=True` and is not in the sitemap;
